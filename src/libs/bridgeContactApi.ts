@@ -1,4 +1,4 @@
-import type { BridgeLocale } from '../pages/bridge/bridgeRouting'
+import type { SiteLocale } from '@/lib/site/locales'
 
 export type BridgeContactPayload = {
   name: string
@@ -8,7 +8,7 @@ export type BridgeContactPayload = {
   volume: string
   message: string
   consent: boolean
-  language: BridgeLocale
+  language: SiteLocale
   website: string
 }
 
@@ -21,8 +21,6 @@ export class BridgeContactError extends Error {
     this.status = status
   }
 }
-
-const apiBaseUrl = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '')
 
 export function createBridgeSubmissionId(): string {
   if (typeof crypto.randomUUID === 'function') return crypto.randomUUID()
@@ -45,7 +43,7 @@ export async function submitBridgeContact(
 ): Promise<void> {
   let response: Response
   try {
-    response = await fetch(`${apiBaseUrl}/api/bridge/contact`, {
+    response = await fetch('/api/bridge/contact', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),

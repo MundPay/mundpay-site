@@ -1,5 +1,6 @@
 import type { ComponentProps } from 'react'
 import PhoneInput from 'react-phone-number-input'
+import flags from 'react-phone-number-input/flags'
 import 'react-phone-number-input/style.css'
 import { cn } from '../../lib/utils'
 import { AppPhoneCountrySelect } from './AppPhoneCountrySelect'
@@ -10,6 +11,7 @@ export function AppPhoneInput({ className, ...props }: AppPhoneInputProps) {
   return (
     <PhoneInput
       addInternationalOption={false}
+      flags={flags}
       countrySelectComponent={AppPhoneCountrySelect}
       className={cn(
         'h-13 rounded-[9px] border border-[#EAEEE4]/15 bg-black/20 px-3.5 text-[#EAEEE4] transition-[color,box-shadow,border-color] focus-within:border-[#A2D035]/65 focus-within:ring-[3px] focus-within:ring-[#A2D035]/15',

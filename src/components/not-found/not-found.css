@@ -1,0 +1,33 @@
+.not-found-digit-column {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.not-found-digit-column-up {
+  animation: not-found-zero-up 9s linear infinite;
+}
+
+.not-found-digit-column-down {
+  animation: not-found-four-down 9s linear infinite;
+}
+
+@keyframes not-found-zero-up {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(0, -300px, 0);
+  }
+}
+
+@keyframes not-found-four-down {
+  from {
+    transform: translate3d(0, -300px, 0);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "second-brain": {
+      "type": "http",
+      "url": "https://mcp.vpn.mundpay.com.br/mcp",
+      "headers": {
+        "Authorization": "Bearer ${SECOND_BRAIN_MCP_TOKEN}"
+      }
+    }
+  }
+}

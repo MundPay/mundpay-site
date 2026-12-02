@@ -1,5 +1,5 @@
-import aiToolsAnimation from '../../../assets/lottie/ai-tools.json'
-import type { SupportedLanguage } from '../../../i18n/resources'
+import aiToolsAnimation from "@/assets/animations/ai-tools-animation.json"
+import type { Language } from '@/lib/site/locales'
 
 const fontName = 'SpaceGrotesk-Regular'
 const amountRows = [
@@ -19,7 +19,7 @@ function textDocument(text: string, size: number, color: number[]) {
 
 // Keep the original chart, glow, badge and amount-scroll curves. Only the
 // English version replaces outlined Portuguese text with native Lottie text.
-export function createAiToolsAnimation(language: SupportedLanguage, earningsLabel: string) {
+export function createAiToolsAnimation(language: Language, earningsLabel: string) {
   const animation = structuredClone(aiToolsAnimation)
   // Lottie mutates and completes the supplied data. Never give either locale
   // the imported source object: the next language must start from clean data.

@@ -1,5 +1,9 @@
+"use client"
+
 import { useTranslation } from 'react-i18next'
-import { Logo } from '../../brand/Logo'
+import { SiteLogo } from '@/components/site/SiteLogo'
+import { localizeHref } from '@/lib/site/routes'
+import { normalizeLanguage, defaultLanguage } from '@/lib/site/locales'
 import { DashboardGridIcon } from '../../icons/DashboardGridIcon'
 import { FinancialWalletIcon } from '../../icons/FinancialWalletIcon'
 import { IntegrationsNodesIcon } from '../../icons/IntegrationsNodesIcon'
@@ -25,11 +29,11 @@ const menuItems = [
 ] as const
 
 export function DashboardSidebar() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
 
   return (
     <aside className="hidden w-[178px] shrink-0 border-r border-mundpay-border bg-mundpay-panel-muted p-4 md:block">
-      <Logo />
+      <SiteLogo href={localizeHref("/", normalizeLanguage(i18n.resolvedLanguage) ?? defaultLanguage)} className="h-6 w-auto" />
       <div className="mt-8 space-y-2">
         {menuItems.map(({ Icon, key }, index) => (
           <div

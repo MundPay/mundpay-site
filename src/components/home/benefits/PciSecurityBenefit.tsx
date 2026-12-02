@@ -1,7 +1,9 @@
+"use client"
+
 import { useTranslation } from 'react-i18next'
 import { BenefitCard } from './BenefitCard'
 import { BenefitLottie } from './BenefitLottie'
-import pciSecurityAnimation from '../../../assets/lottie/pci-security.json'
+import pciSecurityAnimation from "@/assets/animations/pci-security-animation.json"
 
 export function PciSecurityBenefit() {
   const { t } = useTranslation()

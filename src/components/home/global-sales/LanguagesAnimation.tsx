@@ -1,5 +1,8 @@
+"use client"
+
+import { HomeAssetImage } from '@/components/home/HomeAssetImage'
 import { useTranslation } from 'react-i18next'
-import cursorIcon from '../../../assets/image/f70d7b7b02-2zc2T1c7G9S0q2bV9CIwfQk2aYQ.svg'
+const cursorIcon = "/assets/home/global-sales/cursor-icon.svg"
 import { languageChips } from './globalSalesData'
 
 const languageRows = [
@@ -20,7 +23,7 @@ export function LanguagesAnimation() {
               key={chip.id}
               className="flex items-center gap-[5px] rounded-full border border-white/10 bg-[#ffffff0f] py-1 pl-1 pr-2 font-space-grotesk text-[12px] font-semibold leading-none text-white/70 shadow-[0_0_20px_rgba(162,208,53,0.04)] min-[811px]:pr-3 min-[811px]:text-[14px]"
             >
-              <img
+              <HomeAssetImage
                 src={chip.flag}
                 alt=""
                 aria-hidden="true"
@@ -44,7 +47,7 @@ export function LanguagesAnimation() {
           ))}
         </div>
       ))}
-      <img
+      <HomeAssetImage
         src={cursorIcon}
         alt=""
         aria-hidden="true"

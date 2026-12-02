@@ -1,3 +1,5 @@
+"use client"
+
 import type { CSSProperties } from 'react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'

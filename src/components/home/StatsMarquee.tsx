@@ -1,3 +1,4 @@
+import { HomeAssetImage } from '@/components/home/HomeAssetImage'
 import { mundpayAssets } from '../../assets/mundpayAssets'
 
 const stats = [
@@ -31,7 +32,7 @@ export function StatsMarquee() {
             <li key={`${item.label}-${index}`} className="flex h-12 shrink-0 items-center gap-6">
               <div className="flex h-12 shrink-0 items-center gap-3 rounded-[32px] border border-[#EAEEE305] px-4">
                 <span className="relative size-6 shrink-0 select-none opacity-70">
-                  <img
+                  <HomeAssetImage
                     src={item.icon}
                     alt=""
                     className="absolute inset-0 size-full object-cover object-center"

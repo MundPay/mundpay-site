@@ -1,132 +1,53 @@
-# Mundpay Landing Page
+# Site institucional da Mundpay
 
-Landing page institucional da Mundpay criada com React + Vite. O projeto recria a experiência visual da página de referência com componentes React próprios, suporte a internacionalização e seções reutilizáveis para a home, página de ajuda, documentos legais e página 404.
+Aplicação Next.js com App Router. O ambiente local usa Node.js 22.
 
-## Tecnologias
-
-- React 19
-- TypeScript
-- Vite
-- Tailwind CSS 4
-- React Router
-- i18next / react-i18next
-- Motion
-- Lottie React
-- Lenis
-- ESLint
-
-## Como rodar
-
-Instale as dependências:
+## Desenvolvimento local
 
 ```bash
-npm install
-```
-
-Rode o ambiente local:
-
-```bash
+npm ci
+npm run setup
 npm run dev
 ```
 
-Gere a build de produção:
+Abra http://localhost:3000. A home é pública. `npm run setup` cria o `.env` a partir de `.env.example` quando ele ainda não existe. O site pode rodar localmente sem login, Docker, banco de dados ou cache.
 
-```bash
-npm run build
-```
+## Variáveis do ambiente
 
-Rode o lint:
+Preencha o `.env` da raiz usando o [`.env.example`](.env.example). Use `VITE_TURNSTILE_SITE_KEY` do Vite para preencher `TURNSTILE_SITE_KEY`. Se configurava `VITE_SITE_URL`, use `SITE_URL`, que é o endereço público usado no SEO. Os formulários usam a origem da página e dispensam `VITE_API_URL`. O Next define `NODE_ENV` e a porta é escolhida no comando que inicia o preview.
+
+O Google Tag Manager usa `GTM_CONTAINER_ID`. Deixe o campo vazio para manter o tracking desligado no preview.
+
+## Sitemap e roteamento
+
+O Next gera os arquivos públicos [sitemap.xml](src/app/sitemap.ts) e [robots.txt](src/app/robots.ts) nas mesmas URLs do Vite. O sitemap mantém as URLs e prioridades institucionais. O robots lista também o sitemap do Marketplace.
+
+As regras de roteamento do Vite estão integradas ao Next. [next.config.ts](next.config.ts) redireciona as páginas e o sitemap do Marketplace e mantém a compatibilidade de `/api/marketplace/*` e `/images/*` com o serviço de pedidos. O [proxy](src/proxy.ts) aplica `X-Robots-Tag` à Bridge nos idiomas suportados. O App Router cuida dos recursos de `/_next/` e resolve as páginas institucionais e o 404.
+
+## Verificações
 
 ```bash
 npm run lint
+npm run typecheck
+npm test
 ```
 
-Visualize a build localmente:
+`npm test` roda o build e os testes HTTP em portas temporárias, com serviços simulados e sem usar credenciais reais. Para alterações na interface, siga o [guia de fidelidade visual e validação](docs/fidelidade-e-validacao.md).
 
-```bash
-npm run preview
-```
+`GET /api/health` verifica se o diretório do rodízio de leads pode ser lido e gravado.
 
-## Mapa do projeto
+## Captação de leads
 
-### Entrada e rotas
+A barra da home e os CTAs da `/lp` usam `POST /api/leads`. O padrão local é `DATACRAZY_MOCK=true`, com o rodízio de uma instância gravado em `data/assignment-state.json`. O arquivo guarda apenas o próximo atendente. `ASSIGNMENT_STATE_PATH` permite indicar outro diretório local.
 
-- `src/main.tsx`: inicializa React, Router e i18n.
-- `src/App.tsx`: define as rotas principais.
-- `src/pages/home/HomePage.tsx`: compõe a home a partir das seções.
-- `src/pages/help/HelpPage.tsx`: página de ajuda em `/help` (inglês), `/me-ajuda` (português) e no alias `/ajuda`.
-- `src/pages/legal/**`: documentos legais.
-- As páginas legais aceitam aliases históricos definidos em `src/pages/legal/legalRoutes.ts`.
-- `src/pages/not-found/**`: página 404.
+O limite é de 10 requisições por minuto por padrão. Sem um cabeçalho de IP confiável, o limite é compartilhado pelo processo. `FORMS_TRUSTED_IP_HEADER` deve ser usado somente quando o proxy de entrada sobrescreve esse cabeçalho com o IP do cliente.
 
-### Home
+## Template interno
 
-- `src/components/layout/SiteShell.tsx`: base visual da home.
-- `src/components/home/AnnouncementBar.tsx`: barra superior.
-- `src/components/home/HeroSection.tsx`: hero, navbar, mockup e modal inicial.
-- `src/components/home/benefits/**`: benefícios principais.
-- `src/components/home/features/**`: tabs e conteúdo da seção de recursos.
-- `src/components/home/loyalty-security/**`: painéis e animações de segurança/fidelização.
-- `src/components/home/earnings-cta/**`: CTA verde.
-- `src/components/home/global-sales/**`: vendas globais, idiomas, moedas e métodos de pagamento.
-- `src/components/home/pricing/**`: tabela de taxas.
-- `src/components/home/awards/**`: prêmios.
-- `src/components/home/success-platform/**`: cards da plataforma.
-- `src/components/home/integrations/**`: grade de integrações.
-- `src/components/home/customer-stories/**`: depoimentos e carrossel.
-- `src/components/home/app-download/**`: download do app e botões de loja.
-- `src/components/home/blog-carousel/**`: carrossel de posts.
-- `src/components/home/footer/**`: footer principal.
+`template-interno/` guarda o código e as instruções originais do template, incluindo Authentik, login, usuários, Redis, conectores internos e telas de exemplo. O App Router carrega as rotas em `src/app/`. A configuração local de Docker e Drizzle do template também fica arquivada. O Dockerfile e os arquivos de migração que ele referencia ficaram na raiz para revisão na etapa de deploy.
 
-### Página de ajuda
+O Second Brain continua disponível para tarefas de desenvolvimento que envolvam dados, regras de negócio ou a API interna da Mundpay.
 
-- `src/pages/help/HelpNavbar.tsx`: navbar da página de ajuda.
-- `src/pages/help/HelpHero.tsx`: conteúdo principal, contatos e CTA de chat.
-- `src/pages/help/HelpFooter.tsx`: footer específico da ajuda, alinhado visualmente ao footer da home.
-- `src/pages/help/helpData.ts`: links, contatos e dados estruturais da página.
+## Formulário da Bridge
 
-### Internacionalização
-
-- `src/i18n/index.ts`: configuração do i18n.
-- `src/i18n/resources.ts`: idiomas suportados.
-- `src/i18n/locales/en/**`: traduções em inglês.
-- `src/i18n/locales/pt-BR/**`: traduções em português.
-
-### Assets e UI compartilhada
-
-- `src/assets/mundpayAssets.ts`: mapa central dos assets usados pelos componentes.
-- `src/assets/image/**`: imagens, SVGs importados e marcas.
-- `src/assets/media/**`: vídeos.
-- `src/assets/lottie/**`: animações Lottie.
-- `src/assets/font/**`: fontes locais.
-- `src/components/icons/**`: componentes de ícones SVG.
-- `src/components/brand/Logo.tsx`: logo reutilizável.
-
-## Workflows de agentes
-
-A pasta `.agents` guarda instruções operacionais para auditoria e manutenção do projeto.
-
-- `.agents/rules.md`: regras gerais do projeto. Use como referência principal antes de criar ou alterar componentes, seções, assets, traduções ou padrões de código.
-- `.agents/validate-project.md`: workflow de auditoria geral. Use quando for necessário revisar o projeto inteiro e gerar um relatório de problemas críticos, médios e melhorias recomendadas.
-- `.agents/pre-commit-review.md`: checklist final antes de concluir uma tarefa ou preparar commit. Use para validar build, TypeScript, acessibilidade, i18n, componentização, responsividade e ausência de código morto.
-- `.agents/recreate-section.md`: workflow para recriar uma seção visual a partir de referência. Use quando a tarefa for implementar ou refinar uma seção inspirada em um layout externo, sem copiar HTML ou fazer scraping.
-- `.agents/create-component.md`: arquivo reservado para um workflow de criação de componentes. No momento está vazio.
-
-## SEO e otimizações iniciais
-
-O projeto inclui uma base leve de SEO para a revisão inicial:
-
-- `index.html`: metadados principais, canonical, Open Graph, Twitter card, favicon, theme color, preconnect para LottieLab e JSON-LD de organização.
-- `src/seo/routeSeo.ts`: configuração central de títulos, descrições, canonicals e regras de indexação por rota.
-- `src/seo/Seo.tsx`: atualiza metadados de navegação no client-side conforme a rota atual do React Router.
-- `public/robots.txt` e `public/sitemap.xml`: arquivos públicos básicos para descoberta e indexação.
-
-Por enquanto, a URL canônica padrão é `https://mundpay.com`. Se o domínio final mudar, atualize `VITE_SITE_URL`, `public/robots.txt` e `public/sitemap.xml`.
-
-Como a aplicação é uma SPA em Vite, a próxima etapa para SEO mais robusto deve considerar prerender, SSG ou SSR, principalmente antes de campanhas e indexação ampla.
-
-## Observações
-
-- Textos exibidos ao usuário devem passar pelo i18n quando fizer sentido.
-- SVG inline deve ficar em `src/components/icons`.
-- A home deve continuar sendo composta por seções em `HomePage.tsx`, sem concentrar a landing inteira em um único arquivo.
+Copie para o ambiente as opções da Bridge em .env.example. A chave pública TURNSTILE_SITE_KEY é enviada ao navegador pela página da Bridge. O token é validado no servidor antes de enviar a mensagem pelo Resend. Informe os hostnames do site que hospeda o widget, sem porta, caminho ou protocolo. Cada formulário tem seu próprio limite de requisições.

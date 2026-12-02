@@ -1,35 +1,5 @@
-import { useEffect, useRef, type ComponentProps } from 'react'
-import * as LottieReact from 'lottie-react'
-import type { LottieRefCurrentProps } from 'lottie-react'
+"use client"
 
-const Lottie = (LottieReact.default as unknown as { default: typeof LottieReact.default }).default
-const benefitLottieSpeed = 0.82
+import dynamic from 'next/dynamic'
 
-type BenefitLottieProps = Omit<
-  ComponentProps<typeof Lottie>,
-  'autoplay' | 'loop' | 'rendererSettings' | 'lottieRef'
->
-
-export function BenefitLottie({ onDOMLoaded, ...props }: BenefitLottieProps) {
-  const lottieRef = useRef<LottieRefCurrentProps | null>(null)
-
-  useEffect(() => {
-    lottieRef.current?.setSpeed(benefitLottieSpeed)
-  }, [])
-
-  return (
-    <Lottie
-      autoplay
-      loop
-      lottieRef={lottieRef}
-      onDOMLoaded={(event) => {
-        lottieRef.current?.setSpeed(benefitLottieSpeed)
-        onDOMLoaded?.(event)
-      }}
-      rendererSettings={{
-        preserveAspectRatio: 'xMidYMid slice',
-      }}
-      {...props}
-    />
-  )
-}
+export const BenefitLottie = dynamic(() => import('./BenefitLottiePlayer').then(({ BenefitLottiePlayer }) => BenefitLottiePlayer), { ssr: false })

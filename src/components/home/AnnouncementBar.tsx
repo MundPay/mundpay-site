@@ -1,3 +1,5 @@
+"use client"
+
 import { mundpayAssets } from '../../assets/mundpayAssets'
 import { useTranslation } from 'react-i18next'
 

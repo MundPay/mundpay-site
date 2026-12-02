@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://mundpay.com/sitemap.xml
-Sitemap: https://mundpay.com/marketplace/sitemap.xml

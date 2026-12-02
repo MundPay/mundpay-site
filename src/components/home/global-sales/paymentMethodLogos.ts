@@ -1,43 +1,17 @@
-import { fallbackPaymentMethods, paymentBrandOrder } from './globalSalesData'
-
-type PaymentMethodLogo = {
-  path: string
-  label: string
-  src: string
-}
-
-const brandLogoModules = import.meta.glob('../../../assets/image/brands/*.svg', {
-  eager: true,
-  import: 'default',
-  query: '?url',
-}) as Record<string, string>
-
-const brandLogoSources = Object.entries(brandLogoModules)
-  .sort(([a], [b]) => a.localeCompare(b))
-  .map(([path, src]) => ({
-    path,
-    label:
-      path
-        .split('/')
-        .pop()
-        ?.replace(/\.svg$/i, '')
-        .replace(/[-_]+/g, ' ') ?? 'payment method',
-    src,
-  }))
-
-const orderedBrandLogoSources = paymentBrandOrder
-  .map((brand) => {
-    const logo = brandLogoSources.find((source) => source.path.includes(brand.fileId))
-
-    return logo ? { ...logo, label: brand.label } : null
-  })
-  .filter((logo): logo is PaymentMethodLogo => Boolean(logo))
-
-export const paymentMethodLogos =
-  orderedBrandLogoSources.length > 0
-    ? orderedBrandLogoSources
-    : fallbackPaymentMethods.map((label) => ({
-        path: '',
-        label,
-        src: '',
-      }))
+export const paymentMethodLogos = [
+  { label: "Boleto", src: "/assets/home/payment-methods/boleto.svg" },
+  { label: "Pix", src: "/assets/home/payment-methods/pix.svg" },
+  { label: "SEPA", src: "/assets/home/payment-methods/sepa.svg" },
+  { label: "Discover", src: "/assets/home/payment-methods/discover.svg" },
+  { label: "Mastercard", src: "/assets/home/payment-methods/mastercard.svg" },
+  { label: "Apple Pay", src: "/assets/home/payment-methods/apple-pay.svg" },
+  { label: "Google Pay", src: "/assets/home/payment-methods/google-pay.svg" },
+  { label: "Visa", src: "/assets/home/payment-methods/visa.svg" },
+  { label: "NuPay", src: "/assets/home/payment-methods/nu-pay.svg" },
+  { label: "Nequi", src: "/assets/home/payment-methods/nequi.svg" },
+  { label: "OXXO", src: "/assets/home/payment-methods/oxxo.svg" },
+  { label: "PicPay", src: "/assets/home/payment-methods/pic-pay.svg" },
+  { label: "Elo", src: "/assets/home/payment-methods/elo.svg" },
+  { label: "SPEI", src: "/assets/home/payment-methods/spei.svg" },
+  { label: "PayPal", src: "/assets/home/payment-methods/pay-pal.svg" },
+] as const

@@ -1,13 +1,13 @@
-import arabFlag from '../../../assets/image/flags/Arab.avif'
-import englishFlag from '../../../assets/image/flags/English.png'
-import frenchFlag from '../../../assets/image/flags/French.png'
-import germanFlag from '../../../assets/image/flags/German.png'
-import hindiFlag from '../../../assets/image/flags/Hindi.png'
-import italianFlag from '../../../assets/image/flags/Italian.png'
-import japaneseFlag from '../../../assets/image/flags/Japanese.avif'
-import mandarinFlag from '../../../assets/image/flags/Mandarin.avif'
-import portugueseFlag from '../../../assets/image/flags/Portuguese.avif'
-import spanishFlag from '../../../assets/image/flags/Spanish.png'
+const arabFlag = "/assets/home/global-sales/arab-flag.avif"
+const englishFlag = "/assets/home/global-sales/english-flag.png"
+const frenchFlag = "/assets/home/global-sales/french-flag.png"
+const germanFlag = "/assets/home/global-sales/german-flag.png"
+const hindiFlag = "/assets/home/global-sales/hindi-flag.png"
+const italianFlag = "/assets/home/global-sales/italian-flag.png"
+const japaneseFlag = "/assets/home/global-sales/japanese-flag.avif"
+const mandarinFlag = "/assets/home/global-sales/mandarin-flag.avif"
+const portugueseFlag = "/assets/home/global-sales/portuguese-flag.avif"
+const spanishFlag = "/assets/home/global-sales/spanish-flag.png"
 
 export const globalSalesLotties = {
   countries: {
@@ -51,35 +51,3 @@ export const paymentLogoSlots = [
   { x: 394, y: 126, drop: 10, opacity: 0.34 },
 ]
 
-export const paymentBrandOrder = [
-  { label: 'Boleto', fileId: 'boleto' },
-  { label: 'Pix', fileId: 'ddaa685a' },
-  { label: 'SEPA', fileId: 'd51a1b64' },
-  { label: 'Discover', fileId: '363ade18' },
-  { label: 'Mastercard', fileId: 'ac20aab2' },
-  { label: 'Apple Pay', fileId: '9248690c' },
-  { label: 'Google Pay', fileId: '0655aec7' },
-  { label: 'Visa', fileId: '121d28f2' },
-  { label: 'NuPay', fileId: 'eaf035de' },
-  { label: 'Nequi', fileId: '161fe2f7' },
-  { label: 'OXXO', fileId: '6dac7082' },
-  { label: 'PicPay', fileId: '0ee5aff9' },
-  { label: 'Elo', fileId: '0abd5f2c' },
-  { label: 'SPEI', fileId: 'b4c30c65' },
-  { label: 'PayPal', fileId: '662494a3' },
-]
-
-export const fallbackPaymentMethods = [
-  'SEPA',
-  'Apple Pay',
-  'Discover',
-  'PayPal',
-  'Pix',
-  'G Pay',
-  'Visa',
-  'Nequi',
-  'NuPay',
-  'OXXO',
-  'PicPay',
-  'SPEI',
-]

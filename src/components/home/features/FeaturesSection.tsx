@@ -1,3 +1,5 @@
+"use client"
+
 import type { CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FeatureContent } from './FeatureContent'

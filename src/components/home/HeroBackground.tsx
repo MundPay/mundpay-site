@@ -1,3 +1,4 @@
+import { HomeAssetImage } from '@/components/home/HomeAssetImage'
 import { mundpayAssets } from '../../assets/mundpayAssets'
 import type { CSSProperties } from 'react'
 
@@ -29,7 +30,7 @@ export function HeroBackground() {
       <div className="absolute inset-x-0 top-0 z-0 h-48 bg-[linear-gradient(180deg,#050700_0%,rgba(5,7,0,0.96)_34%,rgba(5,7,0,0.72)_68%,transparent_100%)]" />
       <div className="absolute inset-x-0 bottom-0 z-0 h-64 bg-[linear-gradient(0deg,#050700_0%,rgba(5,7,0,0.8)_42%,transparent_100%)]" />
       <div className="absolute left-1/2 top-10 z-0 h-[548px] w-[min(1230px,calc(100vw-32px))] -translate-x-1/2 overflow-hidden">
-        <img
+        <HomeAssetImage
           src={mundpayAssets.logoMark}
           alt=""
           className="absolute left-1/2 -top-[96px] h-[1580px] w-[1580px] max-w-none -translate-x-1/2 opacity-[0.024] mix-blend-screen"

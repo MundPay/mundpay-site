@@ -1,3 +1,5 @@
+"use client"
+
 import type { ComponentType, ReactNode, SVGProps } from 'react'
 import { useTranslation } from 'react-i18next'
 

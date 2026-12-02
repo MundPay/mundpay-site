@@ -1,3 +1,6 @@
+"use client"
+
+import { HomeAssetImage } from '@/components/home/HomeAssetImage'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { mundpayAssets } from '../../assets/mundpayAssets'
@@ -29,7 +32,7 @@ export function LeadCaptureModal({ isOpen, onClose }: LeadCaptureModalProps) {
       description={t('home.lp.modal.description')}
       hideIntro={isSubmitted}
       headerContent={
-        <img
+        <HomeAssetImage
           src={mundpayAssets.logoWhite}
           alt="Mundpay"
           className="mb-2 h-7 w-auto"

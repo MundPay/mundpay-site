@@ -1,3 +1,5 @@
+"use client"
+
 import { useTranslation } from 'react-i18next'
 import { ArrowRightIcon } from '../../icons/ArrowRightIcon'
 import { EarningsCtaImage } from './EarningsCtaImage'

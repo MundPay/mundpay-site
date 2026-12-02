@@ -1,6 +1,9 @@
+"use client"
+
 import {
   type ComponentType,
   type FocusEventHandler,
+  useId,
   useDeferredValue,
   useMemo,
   useState,
@@ -89,6 +92,7 @@ export function AppPhoneCountrySelect({
   const [isOpen, setIsOpen] = useState(false)
   const [search, setSearch] = useState('')
   const deferredSearch = useDeferredValue(search)
+  const countryListId = useId()
 
   const countryOptions = useMemo<SearchableCountryOption[]>(
     () =>
@@ -140,6 +144,7 @@ export function AppPhoneCountrySelect({
           type="button"
           role="combobox"
           aria-expanded={isOpen}
+          aria-controls={countryListId}
           aria-label={selectedOption?.label}
           disabled={disabled || readOnly}
           className={cn(
@@ -162,6 +167,7 @@ export function AppPhoneCountrySelect({
       </PopoverTrigger>
 
       <PopoverContent
+        id={countryListId}
         align="start"
         sideOffset={8}
         data-lenis-prevent

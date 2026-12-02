@@ -1,7 +1,9 @@
+"use client"
+
 import { useTranslation } from 'react-i18next'
 import { BenefitCard } from './BenefitCard'
 import { BenefitLottie } from './BenefitLottie'
-import sellGloballyAnimation from '../../../assets/lottie/sell-globally.json'
+import sellGloballyAnimation from "@/assets/animations/sell-globally-animation.json"
 
 export function SellGloballyBenefit() {
   const { t } = useTranslation()

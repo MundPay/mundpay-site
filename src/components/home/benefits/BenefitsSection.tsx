@@ -1,3 +1,5 @@
+"use client"
+
 import { useTranslation } from 'react-i18next'
 import { AiToolsBenefit } from './AiToolsBenefit'
 import { FastCheckoutBenefit } from './FastCheckoutBenefit'

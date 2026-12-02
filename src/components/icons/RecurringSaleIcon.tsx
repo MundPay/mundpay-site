@@ -1,3 +1,5 @@
+"use client"
+
 import { useId } from 'react'
 
 // Original gradient and logo contours from recurring-payment.json.
