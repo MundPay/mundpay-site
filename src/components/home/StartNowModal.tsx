@@ -1,9 +1,12 @@
+"use client"
+
+import { HomeAssetImage } from '@/components/home/HomeAssetImage'
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import closeIcon from "../../assets/image/e3ed09eaf7-G939BVW7HdEqLMLKjDFkYMIyqZg.svg";
-import buyerIcon from "../../assets/image/ucrdUw5fOYlcHF2SqVOqwU6IMQ.svg";
-import sellerIcon from "../../assets/image/9OHlTMVAEgceHueHFOC3oGe3eY.svg";
-import affiliateIcon from "../../assets/image/9N73fUbWx8v7I8xE5uxLAqDcdDM.svg";
+const closeIcon = "/assets/home/start-now/close.svg"
+const buyerIcon = "/assets/home/start-now/buyer.svg"
+const sellerIcon = "/assets/home/start-now/seller.svg"
+const affiliateIcon = "/assets/home/start-now/affiliate.svg"
 import { withCampaignParams } from "../../libs/campaignParams";
 
 type StartNowModalProps = {
@@ -74,7 +77,7 @@ export function StartNowModal({ isOpen, onClose }: StartNowModalProps) {
           onClick={onClose}
           className="absolute right-4 hover:cursor-pointer top-4 flex size-8 items-center justify-center rounded-full bg-[#EAEEE4]/[0.05] transition hover:bg-[#EAEEE4]/10"
         >
-          <img src={closeIcon} alt="" className="size-4" />
+          <HomeAssetImage src={closeIcon} alt="" className="size-4" />
         </button>
 
         <div className="pr-12">
@@ -100,7 +103,7 @@ export function StartNowModal({ isOpen, onClose }: StartNowModalProps) {
             >
               <span className="flex items-center justify-center border-r border-[#EAEEE4]/[0.05]">
                 <span className="flex size-14 items-center justify-center rounded-full border border-[#EAEEE4]/[0.05] text-[#EAEEE4]/70 transition group-hover:border-[#EAEEE4]/[0.09] group-hover:text-[#EAEEE4]">
-                  <img
+                  <HomeAssetImage
                     src={option.icon}
                     alt=""
                     className="size-7 object-contain"

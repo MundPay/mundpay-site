@@ -1,0 +1,102 @@
+:where(.catalog-page) .vsx__copy .h2 { max-width: 13ch; margin-bottom: 20px; }
+:where(.catalog-page) .vsx__pl { margin-bottom: 12px; color: var(--t3); font-size: 14px; }
+:where(.catalog-page) .vsx__pl b {
+  font: 700 28px/1 var(--display);
+  letter-spacing: -.03em;
+  color: var(--osso);
+  font-variant-numeric: tabular-nums;
+}
+
+:where(.catalog-page) .vsx input[type="range"] {
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--lima) var(--p), var(--b2) var(--p));
+  cursor: pointer;
+}
+:where(.catalog-page) .vsx input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--osso);
+  border: 5px solid var(--lima);
+  box-shadow: 0 0 0 6px var(--l12);
+}
+:where(.catalog-page) .vsx input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--osso);
+  border: 5px solid var(--lima);
+}
+:where(.catalog-page) .vsx input[type="range"]:focus-visible { outline: 2px solid var(--osso); outline-offset: 8px; }
+:where(.catalog-page) .vsx__ticks button {
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--b1);
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--t2);
+  font-variant-numeric: tabular-nums;
+}
+:where(.catalog-page) .vsx__ticks button.on { border-color: var(--lima); color: var(--lima); }
+
+:where(.catalog-page) .vsx__card {
+  background: radial-gradient(70% 60% at 100% 0%, rgba(162, 208, 53, .1), transparent 60%), linear-gradient(180deg, #0c1007, #070903);
+  box-shadow: 0 40px 80px -40px #000;
+}
+:where(.catalog-page) .vsx__row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "logo net" "fee net" "bar bar";
+  gap: 4px 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--b1);
+}
+:where(.catalog-page) .vsx__logo { grid-area: logo; }
+:where(.catalog-page) .vsx__logo img { width: auto; height: 22px; max-width: 90px; }
+:where(.catalog-page) .vsx__logo b { font-family: var(--display); font-size: 17px; letter-spacing: -.02em; }
+:where(.catalog-page) .vsx__row--mp .vsx__logo b,
+:where(.catalog-page) .vsx__row--mp .vsx__net b { color: var(--lima); }
+:where(.catalog-page) .vsx__row--x .vsx__logo img {
+  width: 26px;
+  height: 26px;
+  padding: 3px;
+  border-radius: 7px;
+  background: #fff;
+  object-fit: contain;
+}
+:where(.catalog-page) .vsx__row--x .vsx__logo.wm img { width: auto; padding: 5px 8px; }
+:where(.catalog-page) .vsx__fee { grid-area: fee; font-size: 13px; color: var(--t3); font-variant-numeric: tabular-nums; }
+:where(.catalog-page) .vsx__bar { grid-area: bar; height: 8px; margin-top: 10px; border-radius: 99px; background: var(--b1); overflow: hidden; }
+:where(.catalog-page) .vsx__bar i { display: block; height: 100%; border-radius: inherit; background: var(--t3); transition: width .6s var(--ease); }
+:where(.catalog-page) .vsx__row--mp .vsx__bar i { background: linear-gradient(90deg, var(--oliva), var(--lima)); box-shadow: 0 0 16px var(--l40); }
+:where(.catalog-page) .vsx__net { grid-area: net; }
+:where(.catalog-page) .vsx__net small { font-size: 11.5px; color: var(--t3); }
+:where(.catalog-page) .vsx__net b { font: 700 26px/1.1 var(--display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+
+:where(.catalog-page) .vsx__hero > span { font-size: 13px; color: var(--t3); }
+:where(.catalog-page) .vsx__hero b {
+  font: 800 clamp(40px, 6vw, 60px)/1 var(--display);
+  letter-spacing: -.05em;
+  color: var(--lima);
+  font-variant-numeric: tabular-nums;
+}
+:where(.catalog-page) .vsx__hero small { font-size: 14px; color: var(--t2); }
+:where(.catalog-page) .vsx__plus { background: rgba(234, 237, 228, .035); }
+:where(.catalog-page) .vsx__plus p { font-size: 13.5px; color: var(--t2); line-height: 1.5; }
+:where(.catalog-page) .vsx__plus p b { color: var(--osso); font-weight: 600; }
+:where(.catalog-page) .vsx__ring { background: conic-gradient(var(--lima) 97%, var(--b1) 0); }
+:where(.catalog-page) .vsx__ring::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: #0a0d06; }
+:where(.catalog-page) .vsx__ring b { position: relative; font: 700 15px/1 var(--display); }
+
+@media (max-width: 349px) {
+  :where(.catalog-page) .vsx__card { padding-inline: 13px; }
+  :where(.catalog-page) .vsx__ticks button { padding-inline: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.catalog-page) .vsx__bar i { transition: none; }
+}

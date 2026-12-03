@@ -1,3 +1,5 @@
+"use client"
+
 import { motion, type Transition } from "motion/react";
 import { useTranslation } from "react-i18next";
 import { CheckMarkIcon } from "../../icons/CheckMarkIcon";

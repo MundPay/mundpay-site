@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://goauthentik.io/blueprints/schema.json
+#
+# Blueprint aplicado automaticamente pelo Authentik na subida.
+# Cria:
+#   - Provider OAuth2/OIDC "mundpay-app" (client_id/secret vindos do .env)
+#   - Application "mundpay-app" (issuer: http://localhost:9000/application/o/mundpay-app/)
+#   - Usuário de desenvolvimento (e-mail/senha vindos do .env)
+#
+# Valores vêm das variáveis MUNDPAY_* definidas no docker-compose.yml.
+version: 1
+metadata:
+  name: MundPay - Aplicação do template
+  labels:
+    blueprints.goauthentik.io/description: "App OIDC + usuário dev do template MundPay"
+context:
+  app_url: !Env [MUNDPAY_APP_URL, "http://localhost:3000"]
+  client_id: !Env MUNDPAY_OIDC_CLIENT_ID
+  client_secret: !Env MUNDPAY_OIDC_CLIENT_SECRET
+  dev_email: !Env [MUNDPAY_DEV_USER_EMAIL, "dev@mundpay.local"]
+  dev_password: !Env MUNDPAY_DEV_USER_PASSWORD
+entries:
+  # Garante que os fluxos e escopos padrão já existam antes de referenciá-los
+  - model: authentik_blueprints.metaapplyblueprint
+    attrs:
+      identifiers:
+        name: Default - Provider authorization flow (implicit consent)
+      required: true
+  - model: authentik_blueprints.metaapplyblueprint
+    attrs:
+      identifiers:
+        name: Default - Invalidation flow
+      required: true
+  - model: authentik_blueprints.metaapplyblueprint
+    attrs:
+      identifiers:
+        name: System - OAuth2 Provider - Scopes
+      required: true
+
+  - model: authentik_providers_oauth2.oauth2provider
+    id: mundpay-provider
+    identifiers:
+      name: mundpay-app
+    attrs:
+      client_type: confidential
+      grant_types:
+        - authorization_code
+        - refresh_token
+      client_id: !Context client_id
+      client_secret: !Context client_secret
+      authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+      # Logout completo: encerra também a sessão no Authentik (não só na aplicação)
+      invalidation_flow: !Find [authentik_flows.flow, [slug, default-invalidation-flow]]
+      signing_key: !Find [authentik_crypto.certificatekeypair, [name, "authentik Self-signed Certificate"]]
+      include_claims_in_id_token: true
+      sub_mode: hashed_user_id
+      issuer_mode: per_provider
+      redirect_uris:
+        - matching_mode: strict
+          url: !Format ["%s/api/auth/callback/authentik", !Context app_url]
+          redirect_uri_type: authorization
+        # Para onde o Authentik volta depois do logout
+        - matching_mode: strict
+          url: !Format ["%s/login", !Context app_url]
+          redirect_uri_type: logout
+      property_mappings:
+        - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-openid]]
+        - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-email]]
+        - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-profile]]
+
+  - model: authentik_core.application
+    identifiers:
+      slug: mundpay-app
+    attrs:
+      name: MundPay App
+      provider: !KeyOf mundpay-provider
+      meta_launch_url: !Context app_url
+      policy_engine_mode: any
+
+  # Usuário para testar o login localmente
+  - model: authentik_core.user
+    state: created
+    identifiers:
+      username: dev
+    attrs:
+      name: Dev MundPay
+      email: !Context dev_email
+      type: internal
+      is_active: true
+      password: !Context dev_password

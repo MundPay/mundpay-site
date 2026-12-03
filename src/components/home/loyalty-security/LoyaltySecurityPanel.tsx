@@ -1,3 +1,5 @@
+"use client"
+
 import { AnimatePresence, motion } from "motion/react";
 import { useTranslation } from "react-i18next";
 import type { LoyaltySecurityTab } from "./loyaltySecurityData";

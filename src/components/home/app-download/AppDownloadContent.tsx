@@ -1,3 +1,5 @@
+"use client"
+
 import { useTranslation } from 'react-i18next'
 import { appStoreLinks } from './appDownloadData'
 import { StoreButton } from './StoreButton'

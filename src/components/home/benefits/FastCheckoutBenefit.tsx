@@ -1,7 +1,9 @@
+"use client"
+
 import { useTranslation } from 'react-i18next'
 import { BenefitCard } from './BenefitCard'
 import { BenefitLottie } from './BenefitLottie'
-import fastestCheckoutAnimation from '../../../assets/lottie/fastest-checkout.json'
+import fastestCheckoutAnimation from "@/assets/animations/fastest-checkout-animation.json"
 
 export function FastCheckoutBenefit() {
   const { t } = useTranslation()

@@ -1,0 +1,5 @@
+export const apiExamples = {
+  "curl": "curl https://api.mundpay.com/v1/charges \\\n  -H \"Authorization: Bearer sk_test_exemplo\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"amount\": 4700,\n    \"currency\": \"EUR\",\n    \"country\": \"PT\",\n    \"payment_methods\": [\"mb_way\", \"card\"],\n    \"customer\": { \"email\": \"ana@exemplo.pt\" },\n    \"metadata\": { \"app_user_id\": \"usr_8841\" }\n  }'",
+  "node": "import Mundpay from '@mundpay/node';\nconst mundpay = new Mundpay(process.env.MUNDPAY_KEY);\n\nconst charge = await mundpay.charges.create({\n  amount: 4700,\n  currency: 'EUR',\n  country: 'PT',\n  payment_methods: ['mb_way', 'card'],\n  customer: { email: 'ana@exemplo.pt' },\n  metadata: { app_user_id: 'usr_8841' },\n});",
+  "py": "import os, mundpay\nmundpay.api_key = os.environ[\"MUNDPAY_KEY\"]\n\ncharge = mundpay.Charge.create(\n    amount=4700,\n    currency=\"EUR\",\n    country=\"PT\",\n    payment_methods=[\"mb_way\", \"card\"],\n    customer={\"email\": \"ana@exemplo.pt\"},\n    metadata={\"app_user_id\": \"usr_8841\"},\n)"
+} as const;

@@ -1,0 +1,26 @@
+export const hubFeatures = [
+  { key: "checkout", icon: "checkout", title: "Checkout global",
+    description: "Na língua, na moeda e no método de quem compra. Carrega em menos de 1 segundo, em 190+ países.", href: "/checkout" },
+  { key: "routing", icon: "target", title: "Fluxo sob medida",
+    description: "Um especialista desenha a ordem das adquirentes e as regras de nova tentativa para a sua operação.", href: "/direct-response" },
+  { key: "retry", icon: "multitry", title: "Smart Multitry",
+    description: "Recusou numa adquirente, tenta na outra em milissegundos. É assim que a aprovação chega a 97%.", href: "/smart-multitry" },
+  { key: "upsell", icon: "bump", title: "Order bump e upsell",
+    description: "Oferta extra no checkout e upsell de 1 clique no obrigado, sem o comprador digitar o cartão de novo.", href: "/order-bump-e-upsell" },
+  { key: "funnel", icon: "conversion-funnel", title: "Funil de vendas",
+    description: "Página, checkout, upsell e downsell ligados, com o vazamento de cada etapa à vista.", href: "/funil-de-vendas" },
+  { key: "marketplace", icon: "store", title: "Marketplace com AEO/GEO",
+    description: "Seu produto aparece no Google e nas respostas do ChatGPT, do Gemini e do Perplexity.", href: "/marketplace-publico" },
+  { key: "subscriptions", icon: "recurring", title: "Assinaturas",
+    description: "Cobrança recorrente em qualquer moeda, com renovação e nova tentativa automáticas.", href: "/assinaturas" },
+  { key: "affiliates", icon: "affiliates", title: "Afiliados e coprodução",
+    description: "A comissão se divide na hora entre produtor, coprodutor e afiliado, de qualquer país.", href: "/afiliados-e-coproducao" },
+  { key: "members", icon: "members", title: "Área de membros",
+    description: "O acesso chega no segundo da aprovação, com a sua marca e na língua do aluno.", href: "/area-de-membros" },
+  { key: "reports", icon: "report", title: "Relatórios sob medida",
+    description: "Escolha o dado e o painel se monta sozinho. Chega no seu e-mail toda segunda.", href: "/relatorios" },
+  { key: "ai", icon: "ai", title: "IA no ChatGPT e no Claude",
+    description: "Crie oferta, leia as vendas e ajuste o checkout conversando com a IA.", href: "/ia" },
+] as const;
+
+export type HubFeature = typeof hubFeatures[number]["key"];

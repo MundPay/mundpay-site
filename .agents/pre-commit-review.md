@@ -1,30 +1,13 @@
-# Workflow: Revisão Final
+# Revisão final
 
-Antes de considerar uma tarefa concluída:
+Use este checklist antes de concluir mudanças no site.
 
-Verificar:
+- [ ] Componentes com responsabilidade clara, reutilização adequada e imports usados.
+- [ ] Semântica, títulos, acessibilidade por teclado e foco conferidos.
+- [ ] Textos traduzidos nos idiomas da rota e links localizados.
+- [ ] Layout, assets, efeitos e interações conferidos nas larguras relevantes.
+- [ ] TypeScript estrito, efeitos necessários e ícones no lugar previsto pelas regras.
+- [ ] `npm run typecheck` e `npm run lint` passaram para alterações de código.
+- [ ] `npm test` passou nas mudanças que afetam comportamento, formulários ou metadados. Esse comando executa o build e os testes com provedores simulados em portas temporárias.
 
-* Build funcionando.
-* Typescript sem erros.
-* Componentização correta.
-* Semântica HTML.
-* Acessibilidade.
-* Traduções.
-* Responsividade.
-* Performance.
-* Reutilização.
-
-Checklist:
-
-[ ] Sem any
-[ ] Sem SVG espalhado
-[ ] Sem useEffect desnecessário
-[ ] Sem HTML copiado
-[ ] Sem código morto
-[ ] Sem componentes gigantes
-[ ] Sem textos hardcoded
-[ ] Sem classes arbitrárias desnecessárias
-
-Gerar relatório final.
-
-Não realizar novas alterações nesta etapa sem aprovação explícita.
+No fechamento, informe as verificações que você executou, as diferenças visuais relevantes e as validações que ainda dependem de credenciais, infraestrutura ou revisão manual. Finalize as correções previstas no pedido e registre os achados fora do escopo.

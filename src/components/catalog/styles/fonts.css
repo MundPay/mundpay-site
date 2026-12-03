@@ -1,0 +1,31 @@
+@font-face {
+  font-family: "Catalog Bebas Neue";
+  src: url("/assets/catalog/fonts/bebas-neue.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Catalog Instrument Serif";
+  src: url("/assets/catalog/fonts/instrument-serif.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Catalog Inter";
+  src: url("/assets/catalog/fonts/inter.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Catalog Syne";
+  src: url("/assets/catalog/fonts/syne.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+}

@@ -1,22 +1,10 @@
 import type { CSSProperties } from 'react'
-import integrationNoiseTexture from '../../../assets/image/8050a6e0a7-6mcf62RlDfRfU61Yg5vb2pefpi4.avif'
-
-const integrationMarkMask = new URL('../../../assets/image/5889a4f457-qdPijIAtlbtQqN6SPUOq9ds26U.svg', import.meta.url).href
-
-const integrationLogoModules = import.meta.glob('../../../assets/image/integrations/*.svg', {
-  eager: true,
-  import: 'default',
-  query: '?url',
-}) as Record<string, string>
-
-export const integrationLogoById = Object.fromEntries(
-  Object.entries(integrationLogoModules).map(([path, src]) => [path.split('/').pop()?.replace('.svg', '') ?? path, src]),
-)
+import { mundpayAssets } from '@/assets/mundpayAssets'
 
 export const integrationsBackgroundMarkStyle = {
-  '--integrations-mark-mask': `url("${integrationMarkMask}")`,
+  '--integrations-mark-mask': `url("${mundpayAssets.heroMask}")`,
   backgroundColor: 'rgba(234, 238, 228, 0.92)',
-  backgroundImage: `url(${integrationNoiseTexture}), linear-gradient(#EAEEE4, #EAEEE4)`,
+  backgroundImage: `url(${mundpayAssets.noiseTexture}), linear-gradient(#EAEEE4, #EAEEE4)`,
   backgroundBlendMode: 'multiply, normal',
   backgroundPosition: 'left top',
   backgroundRepeat: 'repeat',

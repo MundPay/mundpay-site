@@ -1,5 +1,5 @@
+import { HomeAssetImage } from '@/components/home/HomeAssetImage'
 import type { CSSProperties } from 'react'
-import { integrationLogoById } from './integrationAssets'
 import type { IntegrationCardData } from './integrationsData'
 
 type IntegrationCardProps = IntegrationCardData & {
@@ -41,10 +41,10 @@ export function IntegrationCard({ label, logo, iconBg, col, row, index }: Integr
             className="flex size-7 shrink-0 items-center justify-center overflow-hidden rounded-[8px] min-[1201px]:size-8"
             style={{ backgroundColor: iconBg }}
           >
-            <img src={integrationLogoById[logo]} alt="" className="block size-5 object-contain min-[1201px]:size-[22px]" loading="lazy" />
+            <HomeAssetImage src={logo} alt="" className="block size-5 object-contain min-[1201px]:size-[22px]" loading="lazy" />
           </span>
         ) : (
-          <img src={integrationLogoById[logo]} alt="" className="block size-7 rounded-[8px] object-contain min-[1201px]:size-8" loading="lazy" />
+          <HomeAssetImage src={logo} alt="" className="block size-7 rounded-[8px] object-contain min-[1201px]:size-8" loading="lazy" />
         )}
         <span className="font-space-grotesk text-[13px] font-normal leading-[1.5] tracking-[-0.04em] text-[#EAEEE4] min-[811px]:text-[14px] min-[1201px]:text-[16px]">
           {label}

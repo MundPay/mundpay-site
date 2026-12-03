@@ -36,6 +36,7 @@ export function AppDrawer({
     <Drawer open={open} onOpenChange={onOpenChange} direction={direction}>
       <DrawerTrigger asChild>{trigger}</DrawerTrigger>
       <DrawerContent
+        aria-describedby={undefined}
         className={cn(
           'border-[#EAEEE4]/10 bg-[linear-gradient(180deg,rgb(11,11,14)_0%,#050700_100%)] text-[#EAEEE4] shadow-[0_16px_48px_rgba(0,0,0,0.28)]',
           'data-[vaul-drawer-direction=bottom]:max-h-[85dvh] data-[vaul-drawer-direction=bottom]:rounded-t-[32px] data-[vaul-drawer-direction=bottom]:border-x-0 data-[vaul-drawer-direction=bottom]:border-b-0 data-[vaul-drawer-direction=bottom]:px-4 data-[vaul-drawer-direction=bottom]:pb-[max(24px,env(safe-area-inset-bottom))] data-[vaul-drawer-direction=bottom]:pt-0',

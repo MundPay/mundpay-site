@@ -1,7 +1,10 @@
+"use client"
+
+import { HomeAssetImage } from '@/components/home/HomeAssetImage'
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import { useTranslation } from "react-i18next";
-import mobileDashboardPreview from "../../../assets/image/4f77ba2cb7-hMeehyqPXp5lo8i2VTcjrOiy1k.png";
+const mobileDashboardPreview = "/assets/home/dashboard/dashboard-mobile.avif"
 import { CalendarIcon } from "../../icons/CalendarIcon";
 import { GridIcon } from "../../icons/GridIcon";
 import { DashboardSidebar } from "./DashboardSidebar";
@@ -151,7 +154,7 @@ export function DashboardPreview() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.22, ease: "easeOut" }}
       >
-        <img
+        <HomeAssetImage
           src={mobileDashboardPreview}
           alt={t('home.dashboard.title')}
           className="block h-auto max-h-[180px] w-full object-contain"

@@ -1,3 +1,6 @@
+"use client"
+
+import { HomeAssetImage } from '@/components/home/HomeAssetImage'
 import { useState, type CSSProperties } from 'react'
 import { paymentLogoSlots } from './globalSalesData'
 import { paymentMethodLogos } from './paymentMethodLogos'
@@ -38,18 +41,12 @@ export function PaymentMethodsAnimation() {
               className="absolute flex h-[28px] w-[48px] items-center justify-center transition-[filter,opacity,transform] duration-150 ease-out"
               style={getPaymentLogoStyle(slot, isHovering)}
             >
-              {method.src ? (
-                <img
-                  src={method.src}
-                  alt=""
-                  className="block h-[28px] w-[48px] object-contain drop-shadow-[0_8px_18px_rgba(0,0,0,0.34)]"
-                  loading="lazy"
-                />
-              ) : (
-                <span className="rounded-[7px] bg-[#F5F5F0] px-[7px] py-[6px] font-space-grotesk text-[9px] font-bold leading-none tracking-[-0.04em] text-[#050700] shadow-[0_8px_18px_rgba(0,0,0,0.36)]">
-                  {method.label}
-                </span>
-              )}
+              <HomeAssetImage
+                src={method.src}
+                alt=""
+                className="block h-[28px] w-[48px] object-contain drop-shadow-[0_8px_18px_rgba(0,0,0,0.34)]"
+                loading="lazy"
+              />
             </div>
           )
         })}

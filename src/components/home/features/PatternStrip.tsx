@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import { twMerge } from 'tailwind-merge'
-import featurePattern from '../../../assets/image/423250d82e-zkZcqLYKrbf3IcoLGmkQF4odXvY.svg'
+const featurePattern = "/assets/home/textures/diagonal-lines.svg"
 
 const patternStyle = {
   backgroundImage: `url("${featurePattern}")`,

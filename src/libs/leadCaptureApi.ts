@@ -2,11 +2,12 @@ export type LeadPayload = {
   name: string
   email: string
   whatsapp: string
+} & ({
   revenue: string
   platform: string
   source: 'lp'
   language: 'pt-BR' | 'en'
-}
+} | { source: 'diagnostic' })
 
 type LeadSuccessResponse = {
   success: true
@@ -31,11 +32,6 @@ export class LeadSubmissionError extends Error {
     this.status = options.status
   }
 }
-
-const configuredApiBaseUrl = import.meta.env.VITE_API_URL ?? ""
-const apiBaseUrl = configuredApiBaseUrl.endsWith("/")
-  ? configuredApiBaseUrl.slice(0, -1)
-  : configuredApiBaseUrl
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null
@@ -65,7 +61,7 @@ export async function submitLead(payload: LeadPayload) {
   let response: Response
 
   try {
-    response = await fetch(`${apiBaseUrl}/api/leads`, {
+    response = await fetch('/api/leads', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -77,9 +73,9 @@ export async function submitLead(payload: LeadPayload) {
   }
 
   const result: unknown = await response.json().catch(() => null)
-  const requestId = getRequestId(result)
+  const requestId = response.headers.get('x-request-id') ?? getRequestId(result)
 
-  if (import.meta.env.DEV && requestId) {
+  if (process.env.NODE_ENV === 'development' && requestId) {
     console.info('[lead-capture] Request ID:', requestId)
   }
 

@@ -1,3 +1,5 @@
+"use client"
+
 import type { ReactNode } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useTranslation } from 'react-i18next'

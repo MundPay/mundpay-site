@@ -1,3 +1,5 @@
+"use client"
+
 import { useTranslation } from 'react-i18next'
 import { withCampaignParams } from '../../../libs/campaignParams'
 import { PrimaryCtaLink } from '../../layout/PrimaryCtaLink'

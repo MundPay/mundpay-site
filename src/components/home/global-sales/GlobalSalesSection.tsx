@@ -1,3 +1,5 @@
+"use client"
+
 import { useTranslation } from 'react-i18next'
 import { GlobalCard } from './GlobalCard'
 import { globalSalesLotties } from './globalSalesData'

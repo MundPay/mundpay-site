@@ -1,5 +1,5 @@
-import appleStoreIcon from "../../../assets/image/5e1d165ded-Qe5MP2KJNw6OeZxLNU5qWIkI.svg";
-import googleStoreIcon from "../../../assets/image/556cb882aa-O2mX1v1SBcExEKhlIP4CA21ZJaI.svg";
+const appleStoreIcon = "/assets/home/app-download/apple-store-icon.svg"
+const googleStoreIcon = "/assets/home/app-download/google-store-icon.svg"
 
 type StoreButtonProps = {
   label: string;
@@ -30,8 +30,9 @@ export function StoreButton({ label, type, href }: StoreButtonProps) {
         {label}
       </span>
       <span className="absolute right-4 top-1/2 z-[1] flex size-5 -translate-y-1/2 items-center justify-center min-[1201px]:right-[18px] min-[1201px]:size-6">
-        <img src={icon} alt="" className="block size-5 min-[1201px]:size-6" loading="lazy" />
+        <HomeAssetImage src={icon} alt="" className="block size-5 min-[1201px]:size-6" loading="lazy" />
       </span>
     </a>
   );
-}
+}import { HomeAssetImage } from '@/components/home/HomeAssetImage'
+

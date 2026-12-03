@@ -1,3 +1,6 @@
+"use client"
+
+import { HomeAssetImage } from '@/components/home/HomeAssetImage'
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { mundpayAssets } from "../../../assets/mundpayAssets";
@@ -108,7 +111,7 @@ export function CustomerStoriesSection() {
             </button>
 
             <div className="flex min-h-[104px] flex-col items-start justify-center gap-3 bg-[#A2D035] px-5 py-5 text-[#050700] min-[811px]:h-[84px] min-[811px]:min-h-0 min-[811px]:flex-row min-[811px]:items-center min-[811px]:justify-between min-[811px]:gap-6 min-[811px]:px-[32px] min-[811px]:py-0">
-              <img
+              <HomeAssetImage
                 src={mundpayAssets.logoBlack}
                 alt="mundpay"
                 className="h-[25px] w-[130px] min-[811px]:h-[29px] min-[811px]:w-[150px]"

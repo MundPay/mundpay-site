@@ -1,10 +1,12 @@
+"use client"
+
 import { useState, type FormEvent } from 'react'
 import { isPossiblePhoneNumber, type Value as PhoneValue } from 'react-phone-number-input'
 import enPhoneLabels from 'react-phone-number-input/locale/en.json'
 import ptBrPhoneLabels from 'react-phone-number-input/locale/pt-BR.json'
 import { useTranslation } from 'react-i18next'
-import { normalizeLanguage, withLanguagePrefix } from '../../i18n/languageRouting'
-import { defaultLanguage } from '../../i18n/resources'
+import { localizeHref } from '@/lib/site/routes'
+import { defaultLanguage, normalizeLanguage } from '@/lib/site/locales'
 import { LeadSubmissionError, submitLead } from '../../libs/leadCaptureApi'
 import { CheckIcon } from '../icons/CheckIcon'
 import { AppButton } from '../shared/AppButton'
@@ -60,8 +62,8 @@ export function LeadCaptureForm({ onClose, onSuccess }: LeadCaptureFormProps) {
 
   const currentLanguage = normalizeLanguage(i18n.resolvedLanguage) ?? defaultLanguage
   const phoneLabels = currentLanguage === 'en' ? enPhoneLabels : ptBrPhoneLabels
-  const privacyHref = withLanguagePrefix('/politica-de-privacidade', currentLanguage)
-  const termsHref = withLanguagePrefix('/termos-de-uso', currentLanguage)
+  const privacyHref = localizeHref('/politica-de-privacidade', currentLanguage)
+  const termsHref = localizeHref('/termos-de-uso', currentLanguage)
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()

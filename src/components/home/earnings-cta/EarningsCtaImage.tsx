@@ -1,3 +1,6 @@
+"use client"
+
+import { HomeAssetImage } from '@/components/home/HomeAssetImage'
 import { useTranslation } from 'react-i18next'
 import { mundpayAssets } from '../../../assets/mundpayAssets'
 
@@ -10,7 +13,7 @@ export function EarningsCtaImage() {
   const image = isEnglish ? mundpayAssets.ctaWomanEn : mundpayAssets.ctaWoman
 
   return (
-    <img
+    <HomeAssetImage
       src={image}
       alt=""
       className={imageClassName}

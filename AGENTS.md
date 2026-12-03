@@ -1,33 +1,21 @@
-# Guia Para Agentes
+<!-- BEGIN:nextjs-agent-rules -->
 
-Este projeto possui instruções auxiliares na pasta `.agents`. Use este arquivo como índice rápido para saber quais instruções ler antes de atuar.
+## This is NOT the Next.js you know
 
-## `.agents/rules.md`
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
-Regras gerais do projeto React + Vite. Cobre componentização, semântica HTML, acessibilidade, i18n, Tailwind, performance, hooks, assets, ícones, animações e TypeScript.
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
-Leitura obrigatória antes de qualquer alteração de código. Sempre leia este arquivo antes de implementar, refatorar, revisar, criar componente, alterar visual, ajustar comportamento ou mexer em arquivos existentes.
+<!-- END:nextjs-agent-rules -->
 
-## `.agents/recreate-section.md`
+## Site institucional da Mundpay
 
-Workflow para recriar uma seção visual a partir de referência. Reforça que não se deve copiar HTML, fazer scraping ou depender do código do Framer, e orienta a identificar estrutura, espaçamentos, hierarquia, animações, traduções, responsividade e acessibilidade.
+Para recriar seções e validar fidelidade visual e comportamento, siga o [guia do projeto](docs/fidelidade-e-validacao.md).
 
-Leia quando a tarefa envolver criar ou reconstruir uma seção da landing page baseada em referência visual.
+### Instruções de manutenção
 
-## `.agents/validate-project.md`
-
-Workflow para auditar o projeto inteiro contra as regras de `.agents/rules.md`. Orienta revisar estrutura, componentes, seções, assets, traduções, tipagem, acessibilidade e semântica, gerando relatório de problemas críticos, médios e melhorias recomendadas.
-
-Leia quando o pedido for validar, auditar ou revisar o projeto de forma geral. Corrija problemas somente após aprovação explícita.
-
-## `.agents/pre-commit-review.md`
-
-Checklist de revisão final antes de concluir uma tarefa. Inclui build, TypeScript, componentização, semântica, acessibilidade, traduções, responsividade, performance, reutilização, ausência de `any`, SVGs espalhados, código morto e textos hardcoded.
-
-Leia antes de finalizar tarefas maiores ou antes de preparar mudanças para commit. Nesta etapa, não faça novas alterações sem aprovação explícita.
-
-## `.agents/create-component.md`
-
-Arquivo reservado para instruções de criação de componentes. Atualmente está vazio.
-
-Leia quando a tarefa for criar um componente novo, caso o arquivo passe a ter conteúdo no futuro. Enquanto estiver vazio, siga `.agents/rules.md` e os padrões existentes do projeto.
+- Leia as [regras do site](.agents/rules.md) antes de alterar ou revisar código. Elas cobrem componentização, semântica, acessibilidade, traduções, Tailwind, hooks, imagens e ícones, animações e TypeScript. Use essas regras e os componentes existentes como referência para criar novos componentes.
+- Use nomes em inglês para arquivos, pastas, assets e identificadores do código. Preserve nomes próprios e os slugs públicos definidos para cada rota.
+- Use o workflow [Recriar uma seção](.agents/recreate-section.md) quando a tarefa envolver reconstruir uma seção com referência visual.
+- Use o workflow [Validar o projeto](.agents/validate-project.md) quando a tarefa envolver uma revisão geral ou auditoria.
+- Confira o checklist de [Revisão final](.agents/pre-commit-review.md) antes de concluir alterações no site.

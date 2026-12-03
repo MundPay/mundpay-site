@@ -1,0 +1,350 @@
+.diagnostic-page {
+  --diag-background: #050700;
+  --diag-panel: #0A0D05;
+  --diag-surface: #11160a;
+  --diag-accent: #A2D035;
+  --diag-accent-hover: #B8E24F;
+  --diag-foreground: #EAEDE4;
+  --diag-error: #E5735C;
+  --diag-text-muted: rgba(234,237,228,.68);
+  --diag-text-soft: rgba(234,237,228,.46);
+  --diag-text-dim: rgba(234,237,228,.22);
+  --diag-border-soft: rgba(234,237,228,.08);
+  --diag-border: rgba(234,237,228,.14);
+  --diag-border-strong: rgba(234,237,228,.26);
+  --diag-accent-wash: rgba(162,208,53,.12);
+  --diag-accent-border: rgba(162,208,53,.26);
+  --diag-heading-font: var(--rethink-sans),system-ui,sans-serif;
+  --diag-body-font: var(--space-grotesk),system-ui,sans-serif;
+  --diag-accent-font: var(--instrument-serif),Georgia,serif;
+  --diag-ease: cubic-bezier(.22,.68,.2,1);
+  --diag-gutter: 20px;
+  --diag-max-width: 1200px;
+}
+
+@media (min-width:760px) {
+  .diagnostic-page {
+    --diag-gutter: 40px;
+  }
+}
+
+:where(.diagnostic-page) *::before,
+:where(.diagnostic-page) *::after {
+  box-sizing: content-box;
+}
+
+:where(.diagnostic-page) [hidden] {
+  display: none !important;
+}
+
+html:has(.diagnostic-page) {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+.diagnostic-page {
+  background: var(--diag-background);
+  color: var(--diag-foreground);
+  font: 400 16px/1.6 var(--diag-body-font);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+:where(.diagnostic-page) img {
+  display: block;
+  max-width: 100%;
+}
+
+:where(.diagnostic-page) a {
+  color: inherit;
+}
+
+:where(.diagnostic-page) button,
+:where(.diagnostic-page) input {
+  font: inherit;
+  color: inherit;
+}
+
+:where(.diagnostic-page) .diagnostic-wrap {
+  max-width: var(--diag-max-width);
+  padding: 0 var(--diag-gutter);
+}
+
+:where(.diagnostic-page) .text-lime {
+  color: var(--diag-accent);
+}
+
+:where(.diagnostic-page) .section-title em,
+:where(.diagnostic-page) .hero-title em {
+  font-family: var(--diag-accent-font);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--diag-accent);
+  letter-spacing: -.01em;
+}
+
+:where(.diagnostic-page) .section-label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font: 500 12px/1 var(--diag-body-font);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--diag-text-soft);
+}
+
+:where(.diagnostic-page) .section-label b {
+  color: var(--diag-accent);
+  font-weight: 600;
+}
+
+:where(.diagnostic-page) .section-label::after {
+  content: "";
+  height: 1px;
+  width: 48px;
+  background: var(--diag-border);
+}
+
+:where(.diagnostic-page) .section-title {
+  font: 700 clamp(32px,4.8vw,58px)/1.02 var(--diag-heading-font);
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+
+:where(.diagnostic-page) .section-title em {
+  font-size: 1.08em;
+  line-height: .9;
+}
+
+:where(.diagnostic-page) .section-description {
+  color: var(--diag-text-muted);
+  font-size: clamp(16px,1.5vw,18px);
+  max-width: 56ch;
+  text-wrap: pretty;
+}
+
+:where(.diagnostic-page) .diagnostic-section {
+  padding: clamp(88px,12vw,152px) 0;
+}
+
+:where(.diagnostic-page) .section-alternate {
+  background: var(--diag-panel);
+  border-block: 1px solid var(--diag-border-soft);
+}
+
+:where(.diagnostic-page) .section-heading {
+  margin-bottom: clamp(44px,6vw,72px);
+  max-width: 820px;
+}
+
+/* botões */
+
+:where(.diagnostic-page) .diagnostic-button {
+  min-height: 56px;
+  padding: 0 28px;
+  border-radius: 999px;
+  border: 0;
+  cursor: pointer;
+  font: 600 15.5px/1 var(--diag-body-font);
+  letter-spacing: .01em;
+  text-decoration: none;
+  transition: transform .25s var(--diag-ease),background .25s,box-shadow .25s,border-color .25s,color .25s;
+}
+
+:where(.diagnostic-page) .button-primary {
+  background: var(--diag-accent);
+  color: var(--diag-background);
+}
+
+:where(.diagnostic-page) .button-primary:hover {
+  background: var(--diag-accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 40px -14px rgba(162,208,53,.7);
+}
+
+:where(.diagnostic-page) .button-outline {
+  border: 1px solid var(--diag-border-strong);
+  color: var(--diag-foreground);
+  background: transparent;
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 14px;
+}
+
+:where(.diagnostic-page) .button-outline:hover {
+  border-color: var(--diag-accent);
+  color: var(--diag-accent);
+}
+
+:where(.diagnostic-page) .diagnostic-button svg {
+  width: 14px;
+  height: 10px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:where(.diagnostic-page) .diagnostic-button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+:where(.diagnostic-page) .diagnostic-button:focus-visible,
+:where(.diagnostic-page) .form-option input:focus-visible+span,
+:where(.diagnostic-page) .form-field input:focus-visible {
+  outline: 2px solid var(--diag-accent);
+  outline-offset: 3px;
+}
+
+/* barra do topo */
+
+:where(.diagnostic-page) .diagnostic-header {
+  padding: 22px 0;
+}
+
+:where(.diagnostic-page) .header-logo {
+  height: 24px;
+  width: auto;
+}
+
+:where(.diagnostic-page) .header-tag {
+  font-size: 13px;
+  color: var(--diag-text-soft);
+  display: none;
+}
+
+@media (min-width:980px) {
+  :where(.diagnostic-page) .header-tag {
+    display: block;
+  }
+}
+
+:where(.diagnostic-page) .diagnostic-header .diagnostic-button {
+  display: none;
+}
+
+@media (min-width:760px) {
+  :where(.diagnostic-page) .diagnostic-header .diagnostic-button {
+    display: inline-flex;
+  }
+}
+
+/* DOBRA 1 · promessa + filtro + início do formulário */
+
+:where(.diagnostic-page) .diagnostic-hero {
+  padding: 104px 0 72px;
+}
+
+:where(.diagnostic-page) .hero-background img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% 40%;
+  opacity: .5;
+}
+
+:where(.diagnostic-page) .hero-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,var(--diag-background) 20%,rgba(5,7,0,.75) 55%,rgba(5,7,0,.4)),linear-gradient(0deg,var(--diag-background),transparent 45%);
+}
+
+@media (min-width:1000px) {
+  :where(.diagnostic-page) .diagnostic-hero {
+    padding: 140px 0 104px;
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
+  }
+
+  :where(.diagnostic-page) .hero-layout {
+    grid-template-columns: minmax(0,1.12fr) minmax(0,.88fr);
+    gap: 72px;
+  }
+}
+
+:where(.diagnostic-page) .hero-copy {
+  gap: 26px;
+}
+
+:where(.diagnostic-page) .hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: start;
+  padding: 8px 14px 8px 10px;
+  border: 1px solid var(--diag-accent-border);
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--diag-foreground);
+  background: rgba(162,208,53,.06);
+}
+
+:where(.diagnostic-page) .hero-badge i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--diag-accent);
+  box-shadow: 0 0 0 4px var(--diag-accent-wash);
+}
+
+:where(.diagnostic-page) .hero-title {
+  font: 800 clamp(42px,6vw,78px)/.98 var(--diag-heading-font);
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+
+:where(.diagnostic-page) .hero-title em {
+  display: block;
+  font-size: 1.06em;
+  line-height: 1;
+  margin-top: .06em;
+}
+
+:where(.diagnostic-page) .hero-description {
+  font-size: clamp(17px,1.7vw,19.5px);
+  color: var(--diag-text-muted);
+  max-width: 48ch;
+  text-wrap: pretty;
+}
+
+:where(.diagnostic-page) .hero-description b {
+  color: var(--diag-foreground);
+  font-weight: 600;
+}
+
+:where(.diagnostic-page) .hero-metrics {
+  border-top: 1px solid var(--diag-border);
+  max-width: 560px;
+}
+
+:where(.diagnostic-page) .hero-metrics div {
+  padding: 18px 14px 0 0;
+  display: grid;
+  gap: 6px;
+}
+
+:where(.diagnostic-page) .hero-metrics div+div {
+  padding-left: 16px;
+  border-left: 1px solid var(--diag-border-soft);
+}
+
+:where(.diagnostic-page) .hero-metrics dt {
+  font: 700 clamp(28px,3.4vw,40px)/1 var(--diag-heading-font);
+  letter-spacing: -.03em;
+}
+
+:where(.diagnostic-page) .hero-metrics dd {
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--diag-text-soft);
+}
+
+html:has(.diagnostic-page) .crisp-client {
+  display: none !important;
+}
