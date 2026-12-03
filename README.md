@@ -22,7 +22,7 @@ O Google Tag Manager usa `GTM_CONTAINER_ID`. Deixe o campo vazio para manter o t
 
 O Next gera os arquivos públicos [sitemap.xml](src/app/sitemap.ts) e [robots.txt](src/app/robots.ts) nas mesmas URLs do Vite. O sitemap mantém as URLs e prioridades institucionais. O robots lista também o sitemap do Marketplace.
 
-As regras de roteamento do Vite estão integradas ao Next. [next.config.ts](next.config.ts) redireciona as páginas e o sitemap do Marketplace e mantém a compatibilidade de `/api/marketplace/*` e `/images/*` com o serviço de pedidos. O [proxy](src/proxy.ts) aplica `X-Robots-Tag` à Bridge nos idiomas suportados. O App Router cuida dos recursos de `/_next/` e resolve as páginas institucionais e o 404.
+As regras de roteamento do Vite estão integradas ao Next. [next.config.ts](next.config.ts) encaminha as páginas e o sitemap do Marketplace ao serviço de pedidos preservando o endereço do site. Também encaminha a API, as imagens do Marketplace e os arquivos em `/_next/static/` ausentes no build local. O [proxy](src/proxy.ts) aplica `X-Robots-Tag` à Bridge nos idiomas suportados. O App Router resolve as páginas institucionais e o 404.
 
 ## Verificações
 
