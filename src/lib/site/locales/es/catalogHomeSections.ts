@@ -618,8 +618,6 @@ export const catalogHomeSections = {
     globalCreator: "Creador global de productos digitales",
     previous: "Anterior",
     next: "Siguiente",
-    saleApproved: "Venta aprobada",
-    now: "ahora",
   },
   comparison: {
     compareWith: "Comparar con",

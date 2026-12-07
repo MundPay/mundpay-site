@@ -616,8 +616,6 @@ export const catalogHomeSections = {
     globalCreator: "Infoprodutor global",
     previous: "Anterior",
     next: "Próximo",
-    saleApproved: "Venda aprovada",
-    now: "agora",
   },
   comparison: {
     compareWith: "Comparar com",

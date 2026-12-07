@@ -121,16 +121,6 @@ export function SellerCarousel() {
           </span>
           <button type="button" id="slNext" aria-label={localized.next} onClick={() => select(current + 1)}>→</button>
         </div>
-        <div className="people__tick" aria-hidden="true">
-          <span className="toast__ic">
-            <img src="/assets/catalog/brand/symbol-lime.svg" alt="" />
-          </span>
-          <div>
-            <p>{localized.saleApproved}</p>
-            <small id="tokyoD">JP · ¥367,059</small>
-          </div>
-          <em>{localized.now}</em>
-        </div>
       </div>
     </section>
   );
