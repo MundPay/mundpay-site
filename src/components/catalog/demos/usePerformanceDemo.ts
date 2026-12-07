@@ -2,12 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { ComparisonSlug } from "@/lib/catalog/comparisons";
-import { platforms } from "./performance";
+import { platforms, type PlatformKey } from "./performance";
 import { useDemoVisibility } from "./useDemoAutoplay";
 
 type Cursor = { x: number; y: number; active: boolean; followingSlider?: boolean };
 type DemoControls = {
-  choose: (platform: string) => void;
+  choose: (platform: PlatformKey) => void;
   setRevenue: (value: number) => void;
   setApproval: (value: number) => void;
   initialPlatform?: ComparisonSlug;

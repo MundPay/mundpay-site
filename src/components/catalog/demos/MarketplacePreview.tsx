@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- Cover crops and icons are defined by the mockups. */
+import { useCatalogDemoCopy } from "../CatalogHomeTranslations";
 import { Fragment } from "react";
 import { marketplaceExamples, marketplaceLabels, marketplaceModels, marketplaceProducts } from "@/lib/catalog/marketplace-examples";
 
@@ -47,13 +48,14 @@ export function ProductCover({ product }: { product: Product }) {
 }
 
 export function MarketplaceSearch({ search, mode, onOpen }: { search: Search; mode: "g" | "ai"; onOpen: () => void }) {
+  const copy = useCatalogDemoCopy("marketplacePreview");
   const product = marketplaceProducts.find((item) => item.key === search.product)!;
   if (mode === "ai") {
     return (
       <div className="aa">
         <div className="aa__scroll">
           <p className="aa__q on">{search.query}</p>
-          <div className="aa__who"><i />Resposta de IA <span>{marketplaceModels.map((model, index) => <em className={index === 0 ? "on" : undefined} key={model}>{model}</em>)}</span></div>
+          <div className="aa__who"><i />{copy.aiAnswer + " "}<span>{marketplaceModels.map((model, index) => <em className={index === 0 ? "on" : undefined} key={model}>{model}</em>)}</span></div>
           <div className="aa__txt in">
             {search.answer.map((text, index) => index % 2 ? <b key={index}>{text}</b> : <Fragment key={index}>{text}</Fragment>)}
           </div>

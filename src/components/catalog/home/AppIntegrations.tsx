@@ -1,3 +1,5 @@
+import { localizeHref } from "@/lib/site/routes";
+import type { SiteLocale } from "@/lib/site/locales";
 import { catalogHomeSections, type CatalogHomeSections } from "@/lib/site/locales/pt-BR/catalogHomeSections";
 import Image from "next/image";
 import Link from "next/link";
@@ -15,7 +17,7 @@ const integrations = [
   ],
 ] as const;
 
-function StoreLinks({ localized = catalogHomeSections.appIntegrations }: { localized?: CatalogHomeSections["appIntegrations"] }) {
+function StoreLinks({ localized = catalogHomeSections.appIntegrations }: { localized?: CatalogHomeSections["appIntegrations"]; locale?: SiteLocale }) {
   return (
     <div className="stores">
       <a className="store" href={appStoreHref}>
@@ -30,7 +32,7 @@ function StoreLinks({ localized = catalogHomeSections.appIntegrations }: { local
   );
 }
 
-function IntegrationLogos({ localized = catalogHomeSections.appIntegrations }: { localized?: CatalogHomeSections["appIntegrations"] }) {
+function IntegrationLogos({ localized = catalogHomeSections.appIntegrations }: { localized?: CatalogHomeSections["appIntegrations"]; locale?: SiteLocale }) {
   return (
     <div className="logos" aria-label={localized.integrations}>
       {integrations.map((row, rowIndex) => (
@@ -51,7 +53,7 @@ function IntegrationLogos({ localized = catalogHomeSections.appIntegrations }: {
   );
 }
 
-export function AppIntegrations({ localized = catalogHomeSections.appIntegrations }: { localized?: CatalogHomeSections["appIntegrations"] }) {
+export function AppIntegrations({ locale = "pt-BR", localized = catalogHomeSections.appIntegrations }: { localized?: CatalogHomeSections["appIntegrations"]; locale?: SiteLocale }) {
   return (
     <section className="stack" aria-labelledby="home-app-title">
       <div className="wrap stack__grid">
@@ -67,7 +69,7 @@ export function AppIntegrations({ localized = catalogHomeSections.appIntegration
         <article className="integ spot rv">
           <p className="serif eyebrow">{localized.integrationEyebrow}</p>
           <h2 className="h3">{localized.integrationTitle}<br />{localized.integrationAccent}</h2>
-          <p>{localized.integrationDescription + " "}<Link href="/developers" prefetch={false}>{localized.api}</Link>{localized.rest}</p>
+          <p>{localized.integrationDescription + " "}<Link href={localizeHref("/developers", locale)} prefetch={false}>{localized.api}</Link>{localized.rest}</p>
           <IntegrationLogos localized={localized} />
         </article>
       </div>

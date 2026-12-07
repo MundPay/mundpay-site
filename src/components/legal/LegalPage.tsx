@@ -34,5 +34,5 @@ export async function LegalPage({ language, path }: { language: Language; path: 
     legal: { routes: legal.routes, footer: legal.footer, pages: document.key ? { [document.key]: legal.pages[document.key] } : {} },
   };
 
-  return <SiteTranslations key={language + path} language={language} messages={messages}><Document /></SiteTranslations>;
+  return <SiteTranslations key={language + path} language={language} messages={messages}><Document language={language} /></SiteTranslations>;
 }

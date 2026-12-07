@@ -33,19 +33,19 @@ export async function generateMetadata({ params }: PublicPageProps): Promise<Met
   }
   if (route.kind === "catalog") {
     const { createCatalogMetadata } = await import("@/lib/catalog/metadata");
-    return createCatalogMetadata(route.path);
+    return createCatalogMetadata(route.path, locale);
   }
   if (route.kind === "market") {
     const { createMarketMetadata } = await import("@/lib/catalog/metadata");
-    return createMarketMetadata(route.path);
+    return createMarketMetadata(route.path, locale);
   }
   if (route.kind === "paymentMethod") {
     const { createPaymentMethodMetadata } = await import("@/lib/catalog/metadata");
-    return createPaymentMethodMetadata(route.path);
+    return createPaymentMethodMetadata(route.path, locale);
   }
   if (route.kind === "comparison") {
     const { createComparisonMetadata } = await import("@/lib/catalog/metadata");
-    return createComparisonMetadata(route.path);
+    return createComparisonMetadata(route.path, locale);
   }
   return createPageMetadata(pathname, route, locale);
 }
@@ -77,20 +77,20 @@ export default async function PublicPage({ params, searchParams }: PublicPagePro
     return <DiagnosticPage />;
   }
   if (route.kind === "catalog") {
-    const { CatalogPage } = await import("@/components/catalog/CatalogPage");
-    return <CatalogPage slug={route.path.slice(1)} />;
+    const [{ CatalogPage }, query] = await Promise.all([import("@/components/catalog/CatalogPage"), searchParams]);
+    return <><DocumentLanguage locale={locale} /><CatalogPage slug={route.path.slice(1)} locale={locale} query={query} /></>;
   }
   if (route.kind === "market") {
-    const { MarketPage } = await import("@/components/catalog/markets/MarketPage");
-    return <MarketPage path={route.path} />;
+    const [{ MarketPage }, query] = await Promise.all([import("@/components/catalog/markets/MarketPage"), searchParams]);
+    return <><DocumentLanguage locale={locale} /><MarketPage path={route.path} locale={locale} query={query} /></>;
   }
   if (route.kind === "paymentMethod") {
-    const { PaymentMethodPage } = await import("@/components/catalog/payment-methods/PaymentMethodPage");
-    return <PaymentMethodPage path={route.path} />;
+    const [{ PaymentMethodPage }, query] = await Promise.all([import("@/components/catalog/payment-methods/PaymentMethodPage"), searchParams]);
+    return <><DocumentLanguage locale={locale} /><PaymentMethodPage path={route.path} locale={locale} query={query} /></>;
   }
   if (route.kind === "comparison") {
-    const { ComparisonPage } = await import("@/components/catalog/comparisons/ComparisonPage");
-    return <ComparisonPage path={route.path} />;
+    const [{ ComparisonPage }, query] = await Promise.all([import("@/components/catalog/comparisons/ComparisonPage"), searchParams]);
+    return <><DocumentLanguage locale={locale} /><ComparisonPage path={route.path} locale={locale} query={query} /></>;
   }
   if (route.kind === "help") {
     const { HelpPage } = await import("@/components/help/HelpPage");

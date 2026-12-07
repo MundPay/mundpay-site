@@ -2,6 +2,7 @@ import type { CatalogEntry } from "@/lib/catalog/types";
 
 export const comparisonCopy = {
   eyebrow: "Comparativo",
+  breadcrumb: "Comparativos",
   heading: (name: string): [string, string] => ["Mundpay × " + name + ".", "Mais em cada venda."],
   introduction: "Compare a taxa pública das duas no cartão, venda por venda. Depois coloque a sua aprovação de hoje na calculadora e veja quanto a mais chega no mês.",
   cta: "Criar conta grátis",
@@ -17,9 +18,12 @@ export const comparisonCopy = {
   feesNote: "Simulação de uma venda nacional no cartão, à vista. Valor exibido = preço menos a taxa da venda. Não inclui impostos, comissão de afiliado, antecipação ou condições negociadas. Taxas públicas consultadas em 16/09/2026:",
   title: (name: string) => "Mundpay × " + name + ": compare taxas e quanto chega | Mundpay",
   pageName: (name: string) => "Mundpay × " + name + ": comparativo de taxas",
-  description: (name: string, difference: string) =>
-    "Mundpay ou " + name + "? A mesma venda no cartão nas duas plataformas, com a taxa pública de cada uma, e uma calculadora com a sua aprovação. Em 100 vendas de R$ 997, " +
-    difference + " a mais na Mundpay.",
+  description: (name: string, difference: string, price: string) =>
+    "Mundpay ou " + name + "? A mesma venda no cartão nas duas plataformas, com a taxa pública de cada uma, e uma calculadora com a sua aprovação. Em 100 vendas de " +
+    price + ", " + difference + " a mais na Mundpay.",
+  differenceFact: (price: string) => "a mais numa venda de " + price,
+  approvalFact: "de aprovação",
+  countriesFact: "países",
   faq: (name: string): CatalogEntry["faq"] => [
     ["A comparação considera a aprovação?",
       "A tabela de cima compara só a taxa pública no cartão. A aprovação a " + name +
@@ -47,3 +51,8 @@ export const comparisonCopy = {
     ],
   } satisfies NonNullable<CatalogEntry["steps"]>,
 };
+
+export type ComparisonPageCopy = Pick<typeof comparisonCopy,
+  "eyebrow" | "breadcrumb" | "heading" | "introduction" | "cta" | "title" | "pageName" | "description"
+  | "differenceFact" | "approvalFact" | "countriesFact" | "faq" | "benefits" | "steps"
+>;

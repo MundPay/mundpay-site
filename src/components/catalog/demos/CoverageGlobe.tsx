@@ -7,6 +7,7 @@ import { useState } from "react";
 import { checkoutLabels, checkoutMarkets, checkoutRegions, currencyNames } from "@/lib/catalog/checkout-examples";
 import { marketsByCode } from "@/lib/catalog/markets";
 import { marketDisplayName } from "@/lib/catalog/home-details";
+import { localizeHref } from "@/lib/site/routes";
 import { marketPath } from "@/lib/catalog/paths";
 import { checkoutAmount, checkoutCountryCodes, CheckoutMethods, type CheckoutCountryCode } from "./CheckoutMethods";
 import { GlobeCanvas } from "./GlobeCanvas";
@@ -14,7 +15,7 @@ import { GlobeCanvas } from "./GlobeCanvas";
 import { SplitHeading } from "../SplitHeading";
 
 export function CoverageGlobe({ footer }: { footer?: React.ReactNode }) {
-  const { sections, details } = useCatalogHomeCopy();
+  const { sections, details, locale } = useCatalogHomeCopy();
   const localized = sections.coverage;
   const [code, setCode] = useState<CheckoutCountryCode>("MX");
   const [spinning, setSpinning] = useState(true);
@@ -125,7 +126,7 @@ export function CoverageGlobe({ footer }: { footer?: React.ReactNode }) {
               </div>
               <p className="gcard__k">{localized.howTheyPay}</p>
               <div className="gmethods" id="gMethods"><CheckoutMethods code={code} links /></div>
-              <Link prefetch={false} className="gcard__go" id="gGo" href={country ? marketPath(country.slug) : "#paises"}>
+              <Link prefetch={false} className="gcard__go" id="gGo" href={country ? localizeHref(marketPath(country.slug), locale) : "#paises"}>
                 <span>{localized.howToSell} {countryName}</span>
                 <svg viewBox="0 0 14 10" aria-hidden="true">
                   <path d="M1 5h12M9 1l4 4-4 4" />

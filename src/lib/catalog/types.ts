@@ -28,6 +28,20 @@ export type CatalogEntry = {
   steps?: { heading: [string, string]; items: Array<{ title: string; description: string }> };
 };
 
+type CatalogPageText = Pick<CatalogEntry,
+  "name" | "summary" | "title" | "description" | "eyebrow" | "heading" | "introduction" | "facts" | "faq" | "cta"
+> & {
+  benefits?: Omit<NonNullable<CatalogEntry["benefits"]>, "items"> & {
+    items: Pick<NonNullable<CatalogEntry["benefits"]>["items"][number], "title" | "description">[];
+  };
+  steps?: CatalogEntry["steps"];
+};
+
+type CatalogPath = (typeof import("./paths").catalogPaths)[number];
+type CatalogSlug = CatalogPath extends `/${infer Slug}` ? Slug : never;
+
+export type CatalogPageTranslations = Record<CatalogSlug, CatalogPageText>;
+
 export type Market = {
   article: "" | "o" | "a" | "os" | "as";
   slug: string;

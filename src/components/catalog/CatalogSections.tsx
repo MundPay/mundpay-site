@@ -1,9 +1,12 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { CSSProperties } from "react";
+import { getCatalogPageUi } from "@/lib/catalog/page-ui";
+import { localizeHref } from "@/lib/site/routes";
+import type { SiteLocale } from "@/lib/site/locales";
 import { contactHref } from "@/lib/catalog/links";
 import { catalogBySlug, catalogGroupLabels } from "@/lib/catalog/pages";
-import type { CatalogEntry } from "@/lib/catalog/types";
+import type { CatalogEntry, CatalogGroup } from "@/lib/catalog/types";
 import { Arrow } from "./CatalogHero";
 import { SplitHeading } from "./SplitHeading";
 
@@ -14,7 +17,7 @@ function FeatureIcon({ name }: { name: string }) {
   return <span className="why__ic" aria-hidden="true"><span className="size-[22px] bg-current [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain]" style={{ maskImage }} /></span>;
 }
 
-export function CatalogBenefits({ benefits }: { benefits: NonNullable<CatalogEntry["benefits"]> }) {
+export function CatalogBenefits({ benefits, locale }: { benefits: NonNullable<CatalogEntry["benefits"]>; locale?: SiteLocale }) {
   return (
     <section className="why" aria-labelledby="catalog-benefits-title">
       <div className="wrap">
@@ -25,7 +28,7 @@ export function CatalogBenefits({ benefits }: { benefits: NonNullable<CatalogEnt
           {benefits.items.map(({ title, description, icon, href }, index) => {
             const Tag = href ? "a" : "div";
             return (
-              <Tag key={title} href={href?.replace(/\/$/, "")} className="why__c spot rv" style={stagger(index * 90)}>
+              <Tag key={title} href={href && (locale ? localizeHref(href.replace(/\/$/, ""), locale) : href.replace(/\/$/, ""))} className="why__c spot rv" style={stagger(index * 90)}>
                 <FeatureIcon name={icon} />
                 <h3 className="why__t">{title}</h3><p className="why__d">{description}</p>
                 {href && <span className="why__go" aria-hidden="true">→</span>}
@@ -38,12 +41,12 @@ export function CatalogBenefits({ benefits }: { benefits: NonNullable<CatalogEnt
   );
 }
 
-export function CatalogSteps({ steps }: { steps: NonNullable<CatalogEntry["steps"]> }) {
+export function CatalogSteps({ steps, eyebrow = "Como funciona" }: { steps: NonNullable<CatalogEntry["steps"]>; eyebrow?: string }) {
   return (
     <section className="how" aria-labelledby="catalog-steps-title">
       <div className="wrap">
         <div className="sec-head sec-head--center">
-          <p className="serif eyebrow rv">— Como funciona —</p>
+          <p className="serif eyebrow rv">— {eyebrow} —</p>
           <SplitHeading id="catalog-steps-title" lines={steps.heading} />
         </div>
         <ol className="how__rail" data-how="">
@@ -59,24 +62,26 @@ export function CatalogSteps({ steps }: { steps: NonNullable<CatalogEntry["steps
   );
 }
 
-export function CatalogRelated({ slugs }: { slugs: string[] }) {
-  const entries = slugs.flatMap((slug) => {
-    const entry = catalogBySlug.get(slug);
-    return entry ? [entry] : [];
-  });
+type RelatedProps = { locale?: SiteLocale; groups?: Record<CatalogGroup, string> }
+  & ({ entries: CatalogEntry[]; slugs?: never } | { slugs: string[]; entries?: never });
+
+export function CatalogRelated({ slugs, entries, locale, groups }: RelatedProps) {
+  const related = entries ?? slugs.flatMap((slug) => catalogBySlug.get(slug) ?? []);
+  const copy = getCatalogPageUi(locale ?? "pt-BR");
+  const link = (href: string) => locale ? localizeHref(href, locale) : href;
 
   return (
     <section className="next" aria-labelledby="catalog-related-title">
       <div className="wrap">
         <div className="next__head">
-          <p className="serif eyebrow rv">— Continue explorando —</p>
-          <h2 id="catalog-related-title" className="h3 rv">Um motor puxa o outro.</h2>
-          <Link prefetch={false} className="next__all rv" href="/checkout">Ver tudo o que a Mundpay faz <span aria-hidden="true">→</span></Link>
+          <p className="serif eyebrow rv">— {copy.keepExploring} —</p>
+          <h2 id="catalog-related-title" className="h3 rv">{copy.relatedHeading}</h2>
+          <Link prefetch={false} className="next__all rv" href={link("/checkout")}>{copy.viewAll} <span aria-hidden="true">→</span></Link>
         </div>
         <div className="next__grid">
-          {entries.map((entry, index) => (
-            <Link prefetch={false} className="next__c spot rv" href={"/" + entry.slug} key={entry.slug} style={stagger(index * 90)}>
-              <span className="next__top"><FeatureIcon name={entry.icon} /><small>{catalogGroupLabels[entry.group]}</small></span>
+          {related.map((entry, index) => (
+            <Link prefetch={false} className="next__c spot rv" href={link("/" + entry.slug)} key={entry.slug} style={stagger(index * 90)}>
+              <span className="next__top"><FeatureIcon name={entry.icon} /><small>{groups?.[entry.group] ?? catalogGroupLabels[entry.group]}</small></span>
               <b>{entry.name}</b><span className="next__d">{entry.summary}</span>
               <span className="next__go" aria-hidden="true"><Arrow /></span>
             </Link>
@@ -88,36 +93,40 @@ export function CatalogRelated({ slugs }: { slugs: string[] }) {
 }
 
 const pricing = [
-  { sale: "Pix no Brasil", rate: "5,99% + R$ 1,50", receiving: "No mesmo dia", gross: "R$ 100,00", net: "R$ 92,51", local: true },
-  { sale: "Cartão no Brasil", rate: "7,99% + R$ 1,50", receiving: "Em até 2 dias", gross: "R$ 100,00", net: "R$ 90,51", local: true },
-  { sale: "Venda internacional", rate: "9,90% + US$ 0,50", receiving: "Em até 3 dias", gross: "US$ 100,00", net: "US$ 89,60", local: false },
-];
+  { sale: "pix", rate: 5.99, fixed: 1.5, timing: "pixTiming", net: 92.51, currency: "R$" },
+  { sale: "card", rate: 7.99, fixed: 1.5, timing: "cardTiming", net: 90.51, currency: "R$" },
+  { sale: "international", rate: 9.90, fixed: .5, timing: "internationalTiming", net: 89.60, currency: "US$" },
+] as const;
 
-export function PricingTable() {
+export function PricingTable({ locale }: { locale: SiteLocale }) {
+  const { pricing: copy } = getCatalogPageUi(locale);
+  const decimal = new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const formatMoney = (currency: string, amount: number) => currency + (locale === "en" ? "" : " ") + decimal.format(amount);
   return (
     <section className="tbl" aria-labelledby="catalog-pricing-title">
       <div className="wrap">
         <div className="sec-head sec-head--row">
-          <div><p className="serif eyebrow rv">— Tabela de taxas —</p><SplitHeading id="catalog-pricing-title" lines={["Três taxas.", "Nenhuma surpresa."]} /></div>
-          <p className="lede rv">Sem mensalidade, sem adesão e sem taxa de setup. A taxa só existe quando a venda existe.</p>
+          <div><p className="serif eyebrow rv">— {copy.eyebrow} —</p><SplitHeading id="catalog-pricing-title" lines={copy.heading} /></div>
+          <p className="lede rv">{copy.description}</p>
         </div>
-        <div className="tbl__wrap rv" tabIndex={0} role="region" aria-label="Tabela de taxas">
+        <div className="tbl__wrap rv" tabIndex={0} role="region" aria-label={copy.eyebrow}>
           <table className="tbl__t">
-            <thead><tr><th scope="col">Venda</th><th scope="col">Taxa</th><th scope="col">Recebimento</th><th scope="col">Exemplo: venda de 100</th></tr></thead>
+            <thead><tr><th scope="col">{copy.sale}</th><th scope="col">{copy.fee}</th><th scope="col">{copy.payout}</th><th scope="col">{copy.example}</th></tr></thead>
             <tbody>
               {pricing.map((row) => (
-                <tr key={row.sale} className={row.local ? undefined : "is-lima"}>
+                <tr key={row.sale} className={row.currency === "R$" ? undefined : "is-lima"}>
                   <th scope="row">
-                    {row.local ? <Image src="/assets/catalog/flags/br.svg" alt="" width={20} height={14} /> : <span className="tbl__globe" aria-hidden="true" />}
-                    {row.sale}
+                    {row.currency === "R$" ? <Image src="/assets/catalog/flags/br.svg" alt="" width={20} height={14} /> : <span className="tbl__globe" aria-hidden="true" />}
+                    {copy[row.sale]}
                   </th>
-                  <td><b>{row.rate}</b></td><td>{row.receiving}</td><td>{row.gross} → <b>{row.net}</b></td>
+                  <td><b>{decimal.format(row.rate)}{locale === "es" ? " %" : "%"} + {formatMoney(row.currency, row.fixed)}</b></td>
+                  <td>{copy[row.timing]}</td><td>{formatMoney(row.currency, 100)} → <b>{formatMoney(row.currency, row.net)}</b></td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p className="fine tbl__fine rv">Operação acima de US$ 100 mil por mês tem taxa negociada sob medida. <a href={contactHref}>Fale com o time.</a></p>
+        <p className="fine tbl__fine rv">{copy.custom} <a href={contactHref}>{copy.contact}</a></p>
       </div>
     </section>
   );

@@ -3,6 +3,8 @@ import { markets, marketsBySlug, paymentMethods, paymentMethodsBySlug, regions }
 import { catalogBySlug, catalogEntries, catalogGroupLabels } from "./pages";
 import { comparisonPath, marketPath, paymentMethodPath } from "./paths";
 import { paymentTypeCopy } from "@/lib/site/locales/pt-BR/paymentMethodTypes";
+import type { SiteLocale } from "@/lib/site/locales";
+import { localizedPaymentMethodName } from "./page-ui";
 import type { PaymentMethod } from "./types";
 import { marketDisplayName, type CatalogHomeDetails } from "./home-details";
 
@@ -76,7 +78,7 @@ export const centralSuggestions = [
   ["Recusa no cartão", "/smart-multitry"], ["Mundpay × Hotmart", "/vs/hotmart"],
 ] as const;
 
-export function localizeCentralIndex(copy: CatalogHomeDetails | undefined): CentralSearchItem[] {
+export function localizeCentralIndex(copy: CatalogHomeDetails | undefined, locale: SiteLocale): CentralSearchItem[] {
   if (!copy) return centralIndex;
   return centralIndex.map((item) => {
     const slug = item.href.split("/").at(-1) ?? "";
@@ -89,7 +91,7 @@ export function localizeCentralIndex(copy: CatalogHomeDetails | undefined): Cent
       const countries = method.countries.slice(0, 3).map((key) => marketsBySlug.get(key)).filter((market) => market !== undefined);
       const group = copy.paymentTypes[method.type];
       const where = method.global ? copy.worldwide : countries.map((market) => marketDisplayName(market, copy)).join(", ");
-      return { ...item, group, detail: group + " · " + where };
+      return { ...item, name: localizedPaymentMethodName(method, locale), group, detail: group + " · " + where };
     }
     const entry = catalogBySlug.get(slug);
     if (!entry) return { ...item, group: copy.comparisonGroup, detail: copy.comparisonResult };

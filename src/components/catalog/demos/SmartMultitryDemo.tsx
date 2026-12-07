@@ -1,15 +1,18 @@
 /* eslint-disable @next/next/no-img-element -- These illustration assets are sized by the demo layout. */
 "use client";
 
+import { useCatalogDemoCopy } from "../CatalogHomeTranslations";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { multitryExamples } from "@/lib/catalog/multitry-examples";
 
 type Scenario = keyof typeof multitryExamples;
-const titles = { idle: "aguardando", busy: "analisando", no: "recusada", ok: "aprovada", skip: "não precisou" };
+
 
 import { SplitHeading } from "../SplitHeading";
 
 export function SmartMultitryDemo() {
+  const copy = useCatalogDemoCopy("smartMultitryDemo");
+  const titles = { idle: copy.idle, busy: copy.busy, no: copy.declined, ok: copy.approved, skip: copy.notNeeded };
   const [scenario, setScenario] = useState<Scenario>("us");
   const [run, setRun] = useState(0);
   const [stage, setStage] = useState(0);
@@ -59,35 +62,35 @@ export function SmartMultitryDemo() {
     <section className="multi" id="multitry" aria-labelledby="multiT">
       <div className="wrap multi__grid">
         <div className="multi__copy">
-          <p className="serif eyebrow rv">— Smart Multitry —</p>
-          <SplitHeading id="multiT" lines={["Um cartão recusado.", "Uma venda salva."]} />
-          <p className="lede rv">Quando um banco recusa o cartão, a Mundpay reprocessa a transação em outra adquirente em milissegundos, antes de o comprador desistir. E o antifraude com IA separa o golpista do cliente legítimo, para você não perder venda boa por excesso de cuidado.</p>
+          <p className="serif eyebrow rv">{copy.eyebrow}</p>
+          <SplitHeading id="multiT" lines={[copy.heading, copy.headingAccent]} />
+          <p className="lede rv">{copy.description}</p>
           <div className="chips rv" role="tablist" id="scen">
             <button role="tab" aria-selected={scenario === "us"} onClick={() => start("us")}>
               <img src="/assets/catalog/flags/us.svg" alt="" />
-              Cartão nos EUA
+              {copy.unitedStates}
             </button>
             <button role="tab" aria-selected={scenario === "mx"} onClick={() => start("mx")}>
               <img src="/assets/catalog/flags/mx.svg" alt="" />
-              Cartão no México
+              {copy.mexico}
             </button>
             <button role="tab" aria-selected={scenario === "pt"} onClick={() => start("pt")}>
               <img src="/assets/catalog/flags/pt.svg" alt="" />
-              Cartão em Portugal
+              {copy.portugal}
             </button>
           </div>
         </div>
         <div className="net rv" id="net" ref={demo}>
           <div className="net__head">
             <span>
-              {"transação "}
+              {copy.transaction}
               <b id="txId">tx_8f3a21</b>
             </span>
             <button type="button" id="runMulti" onClick={() => start(scenario)}>
               <svg viewBox="0 0 12 12" aria-hidden="true">
                 <path d="M10 6a4 4 0 11-1.2-2.8M10 1.5V4H7.5" />
               </svg>
-              Rodar de novo
+              {copy.replay}
             </button>
           </div>
           <div className="net__map">
@@ -108,17 +111,17 @@ export function SmartMultitryDemo() {
             </div>
             <div className={"node node--acq " + status(0)} style={{"--x":"79%","--y":"19%"} as CSSProperties}>
               <span className="node__dot" />
-              <b>Adquirente A</b>
+              <b>{copy.acquirerA}</b>
               <i>{titles[status(0)]}</i>
             </div>
             <div className={"node node--acq " + status(1)} style={{"--x":"79%","--y":"50%"} as CSSProperties}>
               <span className="node__dot" />
-              <b>Adquirente B</b>
+              <b>{copy.acquirerB}</b>
               <i>{titles[status(1)]}</i>
             </div>
             <div className={"node node--acq " + status(2)} style={{"--x":"79%","--y":"81%"} as CSSProperties}>
               <span className="node__dot" />
-              <b>Adquirente C</b>
+              <b>{copy.acquirerC}</b>
               <i>{titles[status(2)]}</i>
             </div>
           </div>
@@ -130,17 +133,17 @@ export function SmartMultitryDemo() {
               return (
                 <li key={index}>
                   <span className="t">+{200 + (index + 1) * 250}ms</span>
-                  {progress === "busy" ? <>adquirente {"ABC"[index]} · enviando</> :
-                    <><span className={state === "ok" ? "k" : "e"}>{detail}</span>{state === "ok" ? " · acesso liberado" : " → reprocessando"}</>}
+                  {progress === "busy" ? <>adquirente {"ABC"[index]}{" " + copy.sending}</> :
+                    <><span className={state === "ok" ? "k" : "e"}>{detail}</span>{state === "ok" ? copy.accessUnlocked : copy.retrying}</>}
                 </li>
               );
             })}
           </ol>
           <div className={success ? "net__res ok" : "net__res"} id="netRes">
             <span>Resultado</span>
-            <b id="netResT">{success ? "Venda salva em " + (scenario === "us" ? "0,95 s" : "0,70 s") : run ? "processando…" : "aguardando"}</b>
+            <b id="netResT">{success ? copy.saleSaved + (scenario === "us" ? copy.longDuration : copy.shortDuration) : run ? "processando…" : "aguardando"}</b>
           </div>
-          <p className="net__fine">Simulação ilustrativa. Nenhuma transação real é feita.</p>
+          <p className="net__fine">{copy.simulation}</p>
         </div>
       </div>
     </section>

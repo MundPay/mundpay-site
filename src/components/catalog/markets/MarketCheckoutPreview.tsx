@@ -1,3 +1,4 @@
+import type { SiteLocale } from "@/lib/site/locales";
 import localFont from "next/font/local";
 import { marketCheckoutCopy } from "@/lib/catalog/market-checkout";
 import { paymentMethodsByName } from "@/lib/catalog/markets";
@@ -24,9 +25,10 @@ type CheckoutPreviewProps = {
   market: Market;
   price: string;
   highlighted?: PaymentMethod;
+  siteLocale?: SiteLocale;
 };
 
-export function MarketCheckoutPreview({ market, price, highlighted }: CheckoutPreviewProps) {
+export function MarketCheckoutPreview({ market, price, highlighted, siteLocale = "pt-BR" }: CheckoutPreviewProps) {
   const names = [
     ...(highlighted ? [highlighted.name] : []),
     ...market.methods,
@@ -43,7 +45,7 @@ export function MarketCheckoutPreview({ market, price, highlighted }: CheckoutPr
   return (
     <div className={className}>
       <MarketCheckout language={market.language} currency={market.currency} price={price}
-        copy={marketCheckoutCopy(market.language)} methods={methods} fixedMethod={Boolean(highlighted)} />
+        copy={marketCheckoutCopy(market.language)} methods={methods} fixedMethod={Boolean(highlighted)} siteLocale={siteLocale} />
     </div>
   );
 }

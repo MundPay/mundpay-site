@@ -1,3 +1,4 @@
+import { catalogDemoCopy, type CatalogDemoCopy } from "@/lib/site/locales/pt-BR/catalog-demos";
 import { AffiliateDemo } from "./AffiliateDemo";
 import { AiDemo } from "./AiDemo";
 import { AwardsGallery } from "./AwardsGallery";
@@ -44,16 +45,18 @@ const components = {
   coverage: CoverageGlobe,
   "methods-explorer": WorldPaymentsDemo,
   api: DeveloperDemo,
-  companies: CompanyOffices,
   proof: SalesProof,
   sellers: SellerCarousel,
   awards: AwardsGallery,
 };
 
-export function CatalogDemos({ demos }: { demos: string[] }) {
+export function CatalogDemos({ demos, companyOffices = catalogDemoCopy.companyOffices }: {
+  demos: string[]; companyOffices?: CatalogDemoCopy["companyOffices"];
+}) {
   return (
     <div className="demos" id="demo">
       {demos.map((name) => {
+        if (name === "companies") return <CompanyOffices key={name} copy={companyOffices} />;
         const Demo = components[name as keyof typeof components];
         return Demo ? <Demo key={name} /> : null;
       })}

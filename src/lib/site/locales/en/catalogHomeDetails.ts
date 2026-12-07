@@ -150,6 +150,8 @@ export const catalogHomeDetails = {
     "af": "Africa"
   },
   marketNames: {
+    "paises-balticos": "Baltic States",
+    "zona-sepa": "SEPA area",
     "ae": "United Arab Emirates",
     "ar": "Argentina",
     "at": "Austria",

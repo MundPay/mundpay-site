@@ -7,6 +7,7 @@ import {
   compareCardSale, comparisonExamplePrice, comparisonPlatforms, comparisonPricePresets, comparisonSlugs,
   comparisonPriceRange, formatCardFee, formatReais, mundpayCardFee, type ComparisonSlug,
 } from "@/lib/catalog/comparisons";
+import { localizeHref } from "@/lib/site/routes";
 import { comparisonPath } from "@/lib/catalog/paths";
 import { comparisonCopy } from "@/lib/site/locales/pt-BR/comparison";
 import { Arrow } from "../CatalogHero";
@@ -25,7 +26,7 @@ type SaleRowProps = {
 };
 
 function SaleRow({ name, logo, fee, net, bar, mundpay, wordmark }: SaleRowProps) {
-  const { details } = useCatalogHomeCopy();
+  const { details, locale } = useCatalogHomeCopy();
   const copy = details?.saleComparison ?? comparisonCopy;
   return (
     <div className={"vsx__row " + (mundpay ? "vsx__row--mp" : "vsx__row--x")}>
@@ -37,15 +38,16 @@ function SaleRow({ name, logo, fee, net, bar, mundpay, wordmark }: SaleRowProps)
       <span className="vsx__bar" aria-hidden="true"><i style={{ width: bar + "%" }} /></span>
       <span className="vsx__net grid content-center justify-items-end">
         <small>{copy.net}</small>
-        <b>{formatReais(net)}</b>
+        <b>{formatReais(net, false, locale)}</b>
       </span>
     </div>
   );
 }
 
 export function SaleComparison({ slug, home = false }: { slug: ComparisonSlug; home?: boolean }) {
-  const { sections, details } = useCatalogHomeCopy();
+  const { sections, details, locale } = useCatalogHomeCopy();
   const localized = sections.comparison;
+  const formatPrice = (amount: number, whole = false) => formatReais(amount, whole, locale);
   const copy = details?.saleComparison ?? comparisonCopy;
   const [selected, setSelected] = useState(slug);
   const platform = comparisonPlatforms[selected];
@@ -114,38 +116,38 @@ export function SaleComparison({ slug, home = false }: { slug: ComparisonSlug; h
           )}
           <div className="rv max-w-[460px]">
             <label htmlFor="comparison-price" className="vsx__pl flex items-baseline justify-between">
-              {copy.productPrice}<b aria-hidden="true">{formatReais(displayPrice)}</b>
+              {copy.productPrice}<b aria-hidden="true">{formatPrice(displayPrice)}</b>
             </label>
             <input type="range" id="comparison-price" min={min} max={max} step={step} value={price}
-              aria-valuetext={formatReais(price)} style={{ "--p": ((price - min) / (max - min) * 100) + "%" } as CSSProperties}
+              aria-valuetext={formatPrice(price)} style={{ "--p": ((price - min) / (max - min) * 100) + "%" } as CSSProperties}
               onChange={(event) => updatePrice(event.target.valueAsNumber)} />
             <div className="vsx__ticks mt-4 flex flex-wrap gap-1.5">
               {comparisonPricePresets.map((value) => (
                 <button key={value} type="button" aria-pressed={price === value} className={price === value ? "on" : undefined}
-                  onClick={() => updatePrice(value)}>{formatReais(value, true)}</button>
+                  onClick={() => updatePrice(value)}>{formatPrice(value, true)}</button>
               ))}
             </div>
           </div>
         </div>
 
         <div className="vsx__card rv min-w-0 rounded-[26px] border border-[var(--b2)] p-[26px]">
-          <SaleRow name="mundpay" logo="/assets/catalog/brand/symbol-lime.svg" fee={formatCardFee(mundpayCardFee)}
+          <SaleRow name="mundpay" logo="/assets/catalog/brand/symbol-lime.svg" fee={formatCardFee(mundpayCardFee, locale)}
             mundpay net={shown.mundpayNet} bar={bar(target.mundpayNet)} />
-          <SaleRow name={platform.name} logo={"/assets/catalog/platforms/" + platform.logo} fee={formatCardFee(platform)}
+          <SaleRow name={platform.name} logo={"/assets/catalog/platforms/" + platform.logo} fee={formatCardFee(platform, locale)}
             wordmark={platform.wordmark} net={shown.platformNet} bar={bar(target.platformNet)} />
           <div className="vsx__hero grid gap-0.5 pb-[18px] pt-[22px]">
             <span>{copy.hundredSales}</span>
-            <b>+ {formatReais(shown.delta * 100)}</b>
-            <small><span>+ {formatReais(shown.delta)}</span> {copy.perSale}</small>
+            <b>+ {formatPrice(shown.delta * 100)}</b>
+            <small><span>+ {formatPrice(shown.delta)}</span> {copy.perSale}</small>
           </div>
-          <span role="status" className="sr-only">{copy.hundredSales} + {formatReais(target.delta * 100)}. + {formatReais(target.delta)} {copy.perSale}.</span>
+          <span role="status" className="sr-only">{copy.hundredSales} + {formatPrice(target.delta * 100)}. + {formatPrice(target.delta)} {copy.perSale}.</span>
           <div className="vsx__plus flex items-center gap-3.5 rounded-2xl border border-[var(--b1)] p-4">
             <span className="vsx__ring relative grid size-[62px] shrink-0 place-items-center rounded-full"><b>97%</b></span>
             <p><b>{copy.recoveryTitle}</b>{" "}{copy.recovery}</p>
           </div>
           <div className="mb-3.5 mt-[18px] flex flex-wrap gap-2">
-            <a className="btn btn--lima btn--sm" href={home ? "/performance" : "#performance"}><span>{copy.performanceCta}</span><Arrow /></a>
-            {home && <a className="btn btn--ghost btn--sm" href={comparisonPath(selected)}>Mundpay × {platform.name}</a>}
+            <a className="btn btn--lima btn--sm" href={home ? localizeHref("/performance", locale) : "#performance"}><span>{copy.performanceCta}</span><Arrow /></a>
+            {home && <a className="btn btn--ghost btn--sm" href={localizeHref(comparisonPath(selected), locale)}>Mundpay × {platform.name}</a>}
           </div>
           <p className="fine">{copy.feesNote} {platform.citation}.{sourceNote ? " " + sourceNote : ""}</p>
         </div>

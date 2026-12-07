@@ -2,11 +2,16 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { funnelExamples } from "@/lib/catalog/funnel-examples";
+import type { SiteLocale } from "@/lib/site/locales";
+import type { funnelExamples } from "@/lib/catalog/funnel-examples";
 
 type Funnel = (typeof funnelExamples)[keyof typeof funnelExamples];
 
-export function FunnelGraph({ funnel }: { funnel: Funnel }) {
+export function FunnelGraph({ funnel, copy, locale }: {
+  funnel: Funnel;
+  copy: Record<string, { label: string; detail: string }>;
+  locale: SiteLocale;
+}) {
   const stage = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(1150);
   const [motion, setMotion] = useState(false);
@@ -43,7 +48,7 @@ export function FunnelGraph({ funnel }: { funnel: Funnel }) {
     const path = vertical
       ? (sameStage ? "M" + (ax + nodeWidth / 2) + "," + ay + "L" + (bx - nodeWidth / 2) + "," + by : "M" + ax + "," + (ay + 35) + "C" + ax + "," + middleY + " " + bx + "," + middleY + " " + bx + "," + (by - 35))
       : (sameStage ? "M" + ax + "," + (ay + 35) + "L" + bx + "," + (by - 35) : "M" + (ax + nodeWidth / 2) + "," + ay + "C" + middleX + "," + ay + " " + middleX + "," + by + " " + (bx - nodeWidth / 2) + "," + by);
-    return { path, label, hot: end.sale || "price" in end, x: middleX + (vertical && !sameStage ? 13 : 0), y: middleY - (vertical ? 0 : 15) };
+    return { path, label: locale === "en" ? label.replace(",", ".") : label, hot: end.sale || "price" in end, x: middleX + (vertical && !sameStage ? 13 : 0), y: middleY - (vertical ? 0 : 15) };
   }
 
   const lines = funnel.edges.map(line);
@@ -71,9 +76,9 @@ export function FunnelGraph({ funnel }: { funnel: Funnel }) {
               style={{ left, top, width: nodeWidth, "--d": index * .07 + "s" } as CSSProperties}>
               <div className="fvn__h">
                 <i>{"flag" in node ? <img src={"/assets/catalog/flags/" + node.flag + ".svg"} alt="" /> : "icon" in node ? node.icon : ""}</i>
-                <span>{node.label}</span>
+                <span>{copy[node.id].label}</span>
               </div>
-              <b className="fvn__n">{node.count.toLocaleString("pt-BR")}</b><span className="fvn__s">{node.detail}</span>
+              <b className="fvn__n">{node.count.toLocaleString(locale)}</b><span className="fvn__s">{copy[node.id].detail}</span>
             </div>
           );
         })}

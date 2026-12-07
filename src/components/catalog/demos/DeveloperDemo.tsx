@@ -1,5 +1,6 @@
 "use client";
 
+import { useCatalogDemoCopy } from "../CatalogHomeTranslations";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { apiExamples } from "@/lib/catalog/api-examples";
 
@@ -10,11 +11,7 @@ const response = JSON.stringify({
   checkout_url: "https://pay.mundpay.com/c/3Qx81mPd", payment_methods: ["mb_way", "card"],
   metadata: { app_user_id: "usr_8841" },
 }, null, 2);
-const events = [
-  ["payment.created", "pagamento gerado · € 47,00"],
-  ["payment.approved", "aprovado · MB WAY · Portugal"],
-  ["payout.scheduled", "saque em D+3 · € 42,85"],
-];
+
 
 function highlighted(source: string) {
   return source.split(/("[^"\n]*"|'[^'\n]*'|\b\d+\b|\b(?:import|from|const|new|await|curl)\b)/g).map((part, index) => {
@@ -27,6 +24,12 @@ function highlighted(source: string) {
 import { SplitHeading } from "../SplitHeading";
 
 export function DeveloperDemo() {
+  const copy = useCatalogDemoCopy("developerDemo");
+  const events = [
+    ["payment.created", copy.paymentCreated],
+    ["payment.approved", copy.paymentApproved],
+    ["payout.scheduled", copy.payoutScheduled],
+  ];
   const [language, setLanguage] = useState<Language>("curl");
   const [run, setRun] = useState(0);
   const [stage, setStage] = useState(0);
@@ -72,10 +75,10 @@ export function DeveloperDemo() {
       <div className="wrap">
         <div className="sec-head sec-head--row">
           <div>
-            <p className="serif eyebrow rv">— API para desenvolvedores —</p>
-            <SplitHeading id="apiT" lines={["Integre seu SaaS e seu app.", "Em uma tarde."]} />
+            <p className="serif eyebrow rv">{copy.eyebrow}</p>
+            <SplitHeading id="apiT" lines={[copy.heading, copy.headingAccent]} />
           </div>
-          <p className="lede rv">API REST, webhooks assinados e sandbox completo. Crie cobranças, assinaturas e checkouts de dentro do seu produto e receba cada evento em tempo real, em qualquer moeda.</p>
+          <p className="lede rv">{copy.description}</p>
         </div>
         <div className="api__ui rv" id="apiUi" ref={demo}>
           <div className="api__ed">
@@ -85,7 +88,7 @@ export function DeveloperDemo() {
                 <i />
                 <i />
               </span>
-              <div className="api__tabs" role="tablist" aria-label="Linguagem" id="apiTabs">
+              <div className="api__tabs" role="tablist" aria-label={copy.language} id="apiTabs">
                 <button role="tab" aria-selected={language === "curl"} onClick={() => { setLanguage("curl"); execute(); }}>cURL</button>
                 <button role="tab" aria-selected={language === "node"} onClick={() => { setLanguage("node"); execute(); }}>Node.js</button>
                 <button role="tab" aria-selected={language === "py"} onClick={() => { setLanguage("py"); execute(); }}>Python</button>
@@ -95,14 +98,14 @@ export function DeveloperDemo() {
                 sandbox
               </span>
             </div>
-            <pre className="api__code" id="apiCode" aria-label="Exemplo de código">{typed === null ? highlighted(code) : <>{code.slice(0, typed)}<span className="api__caret" /></>}</pre>
+            <pre className="api__code" id="apiCode" aria-label={copy.codeExample}>{typed === null ? highlighted(code) : <>{code.slice(0, typed)}<span className="api__caret" /></>}</pre>
             <div className="api__run">
               <span className="api__ep">
                 <b>POST</b>
                 {" /v1/charges"}
               </span>
               <button type="button" id="apiRun" className={run && !stage ? "press" : undefined} onClick={execute}>
-                {"Executar "}
+                {copy.run}
                 <svg viewBox="0 0 10 10" aria-hidden="true">
                   <path d="M2.5 1.5l6 3.5-6 3.5z" />
                 </svg>
@@ -124,7 +127,7 @@ export function DeveloperDemo() {
               </div>
                             <ol className="api__log" id="apiLog" aria-live="polite">
                 {events.slice(0, Math.max(0, stage - 1)).map(([event, detail], index) => (
-                  <li key={event}><time>14:02:0{index + 6}</time><b>{event}</b><em>200 OK</em><small>{detail} · assinatura HMAC ✓</small></li>
+                  <li key={event}><time>14:02:0{index + 6}</time><b>{event}</b><em>200 OK</em><small>{detail}{" " + copy.hmacSignature}</small></li>
                 ))}
               </ol>
             </div>
@@ -133,24 +136,24 @@ export function DeveloperDemo() {
         <div className="api__feats">
           <div className="rv">
             <b>REST + JSON</b>
-            <span>Cobranças, assinaturas, clientes, reembolsos e saques.</span>
+            <span>{copy.restDescription}</span>
           </div>
           <div className="rv">
-            <b>Webhooks assinados</b>
-            <span>HMAC SHA-256 em cada evento, com nova tentativa automática.</span>
+            <b>{copy.signedWebhooks}</b>
+            <span>{copy.webhooksDescription}</span>
           </div>
           <div className="rv">
-            <b>Sandbox completo</b>
-            <span>Teste qualquer país, moeda e método sem dinheiro de verdade.</span>
+            <b>{copy.sandbox}</b>
+            <span>{copy.sandboxDescription}</span>
           </div>
           <div className="rv">
-            <b>SDKs e MCP</b>
-            <span>Node.js, Python e PHP. E um servidor MCP para a sua IA operar a conta.</span>
+            <b>{copy.sdks}</b>
+            <span>{copy.sdkDescription}</span>
           </div>
         </div>
         <p className="fine rv">
-          {"Endpoints, chaves e respostas ilustrativos. "}
-          <a href="https://api.whatsapp.com/send/?phone=%2B5521988294968&text&type=phone_number&app_absent=0">Pedir acesso à documentação →</a>
+          {copy.simulation}
+          <a href="https://api.whatsapp.com/send/?phone=%2B5521988294968&text&type=phone_number&app_absent=0">{copy.requestDocs}</a>
         </p>
       </div>
     </section>

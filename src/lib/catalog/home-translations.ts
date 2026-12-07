@@ -1,6 +1,7 @@
 import "server-only";
 
 import { cache } from "react";
+import type { CatalogHomeDetails } from "./home-details";
 import type { SiteLocale } from "@/lib/site/locales";
 
 const dictionaries = {
@@ -22,11 +23,14 @@ const details = {
   es: () => import("@/lib/site/locales/es/catalogHomeDetails"),
 };
 
+export const getCatalogHomeDetails = cache(async (locale: SiteLocale): Promise<CatalogHomeDetails | undefined> =>
+  locale === "pt-BR" ? undefined : (await details[locale]()).catalogHomeDetails);
+
 export async function getCatalogHomeCopy(locale: SiteLocale) {
-  const [{ catalogHomeHero }, { catalogHomeSections }, content] = await Promise.all([
+  const [{ catalogHomeHero }, { catalogHomeSections }, details] = await Promise.all([
     getCatalogHomeDictionary(locale),
     sections[locale](),
-    locale === "pt-BR" ? undefined : details[locale](),
+    getCatalogHomeDetails(locale),
   ]);
-  return { locale, hero: catalogHomeHero, sections: catalogHomeSections, details: content?.catalogHomeDetails };
+  return { locale, hero: catalogHomeHero, sections: catalogHomeSections, details };
 }

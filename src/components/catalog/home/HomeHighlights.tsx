@@ -9,7 +9,7 @@ import { SplitHeading } from "../SplitHeading";
 import { CatalogIcon } from "./CatalogIcon";
 import { PageCard } from "./PageCard";
 
-export function PerformanceTeaser({ localized = catalogHomeSections.highlights }: { localized?: CatalogHomeSections["highlights"] }) {
+export function PerformanceTeaser({ locale = "pt-BR", localized = catalogHomeSections.highlights }: { localized?: CatalogHomeSections["highlights"]; locale?: SiteLocale }) {
   const reasons = [
     ["/smart-multitry", "Smart Multitry", localized.retry],
     ["/checkout", localized.localCheckout, localized.localCheckoutDescription],
@@ -23,8 +23,8 @@ export function PerformanceTeaser({ localized = catalogHomeSections.highlights }
           <SplitHeading id="home-performance-title" lines={[localized.performanceTitle, localized.performanceAccent]} />
           <p className="lede rv">{localized.performanceDescription}</p>
           <div className="hero__cta rv">
-            <Link href="/performance" prefetch={false} className="btn btn--lima btn--glint"><span>{localized.calculator}</span><Arrow /></Link>
-            <Link href="/taxas" prefetch={false} className="btn btn--ghost">{localized.fees}</Link>
+            <Link href={localizeHref("/performance", locale)} prefetch={false} className="btn btn--lima btn--glint"><span>{localized.calculator}</span><Arrow /></Link>
+            <Link href={localizeHref("/taxas", locale)} prefetch={false} className="btn btn--ghost">{localized.fees}</Link>
           </div>
         </div>
         <div className="pteaser__viz rv">
@@ -47,8 +47,9 @@ const awards = [
   [10, "The First Border"], [20, "The Crossing"], [100, "The Global Seller"], [200, "The World Class"],
 ] as const;
 
-export function AwardsStrip({ localized = catalogHomeSections.highlights, card }: {
+export function AwardsStrip({ locale = "pt-BR", localized = catalogHomeSections.highlights, card }: {
   localized?: CatalogHomeSections["highlights"];
+  locale?: SiteLocale;
   card?: CatalogHomeSections["pageCard"];
 }) {
   return (
@@ -59,19 +60,19 @@ export function AwardsStrip({ localized = catalogHomeSections.highlights, card }
             <p className="serif eyebrow rv">— Mundpay Awards —</p>
             <SplitHeading id="home-awards-title" lines={[localized.awardsTitle, localized.awardsAccent]} />
           </div>
-          <p className="lede rv">{localized.awardsDescription + " "}<Link href="/awards" prefetch={false}>{localized.awardsLink}</Link></p>
+          <p className="lede rv">{localized.awardsDescription + " "}<Link href={localizeHref("/awards", locale)} prefetch={false}>{localized.awardsLink}</Link></p>
         </div>
         <div className="astrip__grid">
           {awards.map(([amount, name], index) => (
             <Link className={"astrip__c rv" + (amount === 200 ? " is-gold" : "")} style={{ "--rd": index * 80 + "ms" } as CSSProperties}
-              href="/awards" prefetch={false} key={name}>
+              href={localizeHref("/awards", locale)} prefetch={false} key={name}>
               <Image src={"/assets/catalog/art/award-" + amount + ".jpg"} alt={(localized.awardAlt + " ") + name + " Awards"} width={1000} height={1339} unoptimized />
               <span className="astrip__cap"><small>{localized.milestone + " "}{String(index + 1).padStart(2, "0")}</small><b>US$ {amount}K</b><em>{name}</em></span>
             </Link>
           ))}
         </div>
       </div>
-      <PageCard slug="awards" localized={card} title={localized.fullAwards} topics={[localized.milestones, localized.plaques, localized.sellers]} />
+      <PageCard locale={locale} slug="awards" localized={card} title={localized.fullAwards} topics={[localized.milestones, localized.plaques, localized.sellers]} />
     </section>
   );
 }

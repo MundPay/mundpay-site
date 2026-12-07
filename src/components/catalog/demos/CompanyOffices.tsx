@@ -1,18 +1,19 @@
 /* eslint-disable @next/next/no-img-element -- These illustration assets are sized by the demo layout. */
+import type { CatalogDemoCopy } from "@/lib/site/locales/pt-BR/catalog-demos";
 import type { CSSProperties } from "react";
 import { CatalogClocks } from "../CatalogMotion";
 
-export function CompanyOffices() {
+export function CompanyOffices({ copy }: { copy: CatalogDemoCopy["companyOffices"] }) {
   return (
     <section className="demo sbo" aria-labelledby="sboT">
       <div className="wrap">
         <div className="sbo__tese rv">
-          <p className="serif eyebrow">— A tese —</p>
+          <p className="serif eyebrow">{copy.eyebrow}</p>
           <p className="sbo__q" id="sboT">
-            {"O seu produto já está pronto para o mundo. "}
-            <em>O que faltava era o caminho do dinheiro.</em>
+            {copy.heading}
+            <em>{copy.headingAccent}</em>
           </p>
-          <p className="lede">Em 1956, o contêiner baixou o custo de atravessar o oceano de US$ 5,83 para 15,8 centavos por tonelada sem mudar a mercadoria, o navio ou o porto. Mudou a embalagem. A Mundpay faz isso com a venda digital: o mesmo produto, num checkout que o mundo inteiro entende.</p>
+          <p className="lede">{copy.description}</p>
         </div>
         <div className="sbo__g">
           <div className="sbo__c rv" style={{"--rd":"0ms"} as CSSProperties}>
@@ -27,7 +28,7 @@ export function CompanyOffices() {
           <div className="sbo__c rv" style={{"--rd":"80ms"} as CSSProperties}>
             <span className="sbo__top">
               <img src="/assets/catalog/flags/us.svg" alt="" />
-              <small>Nova York</small>
+              <small>{copy.newYork}</small>
               <CatalogClocks zone="America/New_York" />
             </span>
             <b>Mundpay LLC</b>
@@ -36,7 +37,7 @@ export function CompanyOffices() {
           <div className="sbo__c rv" style={{"--rd":"160ms"} as CSSProperties}>
             <span className="sbo__top">
               <img src="/assets/catalog/flags/us.svg" alt="" />
-              <small>Flórida</small>
+              <small>{copy.florida}</small>
               <CatalogClocks zone="America/New_York" />
             </span>
             <b>Mund USA LLC</b>
@@ -49,7 +50,7 @@ export function CompanyOffices() {
               <CatalogClocks zone="Europe/Tallinn" />
             </span>
             <b>MundP Tech OÜ</b>
-            <span>Registro 17270502 · Ruunaoja tn 3</span>
+            <span>{copy.estoniaRegistration}</span>
           </div>
         </div>
       </div>

@@ -1,68 +1,74 @@
 import Link from "next/link";
 import type { MarketPageContent } from "@/lib/catalog/market-pages";
 import { formatMarketMoney, marketCheckoutPrice } from "@/lib/catalog/market-checkout";
+import type { MarketPageCopy } from "@/lib/catalog/market-page-copy";
+import { localizedPaymentMethodName } from "@/lib/catalog/page-ui";
 import { paymentMethodPath } from "@/lib/catalog/paths";
-import { paymentTypeCopy } from "@/lib/site/locales/pt-BR/paymentMethodTypes";
+import { localizeHref } from "@/lib/site/routes";
 import { BrandMark } from "../BrandMark";
 import { Arrow } from "../CatalogHero";
 import { SplitHeading } from "../SplitHeading";
 import { MarketCheckoutPreview } from "./MarketCheckoutPreview";
 
-const globalNet = formatMarketMoney(marketCheckoutPrice * (1 - .099) - .5, "USD");
-const usdExamplePrice = formatMarketMoney(marketCheckoutPrice, "USD");
+type ReceiptProps = Pick<MarketPageContent, "isBrazil" | "price" | "locale"> & {
+  copy: MarketPageCopy["checkout"]["receipt"];
+};
 
-function MarketReceipt({ isBrazil, price }: Pick<MarketPageContent, "isBrazil" | "price">) {
+function MarketReceipt({ isBrazil, price, locale, copy }: ReceiptProps) {
+  const globalNet = formatMarketMoney(marketCheckoutPrice * (1 - .099) - .5, "USD", locale);
+  const usdExamplePrice = formatMarketMoney(marketCheckoutPrice, "USD", locale);
+
   return (
     <div className="dx__card cpx__rcpt rv">
-      <p className="dx__k">Quanto chega de uma venda</p>
+      <p className="dx__k">{copy.title}</p>
       {isBrazil ? (
         <ul>
-          <li><span>Pix</span><b>5,99% + R$ 1,50</b><em>no mesmo dia</em></li>
-          <li><span>Cartão</span><b>7,99% + R$ 1,50</b><em>em até 2 dias</em></li>
+          <li><span>Pix</span><b>{copy.pixRate}</b><em>{copy.sameDay}</em></li>
+          <li><span>{copy.card}</span><b>{copy.cardRate}</b><em>{copy.twoDays}</em></li>
         </ul>
       ) : (
         <ul>
-          <li><span>O comprador paga</span><b>{price}</b><em>≈ {usdExamplePrice}</em></li>
-          <li><span>Taxa global</span><b>9,90% + US$ 0,50</b><em>só quando vende</em></li>
-          <li className="is-lima"><span>Você recebe</span><b>{globalNet}</b><em>em até 3 dias</em></li>
+          <li><span>{copy.buyerPays}</span><b>{price}</b><em>≈ {usdExamplePrice}</em></li>
+          <li><span>{copy.globalFee}</span><b>{copy.internationalRate}</b><em>{copy.perSale}</em></li>
+          <li className="is-lima"><span>{copy.youReceive}</span><b>{globalNet}</b><em>{copy.threeDays}</em></li>
         </ul>
       )}
-      <p className="dx__note">Câmbio ilustrativo. <Link prefetch={false} href="/taxas">Ver todas as taxas</Link></p>
+      <p className="dx__note">{copy.exchangeNote} <Link prefetch={false} href={localizeHref("/taxas", locale)}>{copy.allFees}</Link></p>
     </div>
   );
 }
 
-type CheckoutSectionProps = Pick<MarketPageContent, "market" | "location" | "price" | "methods" | "isBrazil">;
+type CheckoutSectionProps = Pick<MarketPageContent, "market" | "location" | "price" | "methods" | "isBrazil" | "locale" | "checkout">;
 
-export function MarketCheckoutSection({ market, location, price, methods, isBrazil }: CheckoutSectionProps) {
+export function MarketCheckoutSection({ market, location, price, methods, isBrazil, locale, checkout }: CheckoutSectionProps) {
   return (
     <section className="cpx" id="demo" aria-labelledby="market-checkout-title">
       <div className="wrap">
         <div className="sec-head sec-head--row">
           <div>
-            <p className="serif eyebrow rv">— O checkout {location} —</p>
-            <SplitHeading id="market-checkout-title" lines={["O que o comprador vê.", "Na língua e na moeda dele."]} />
+            <p className="serif eyebrow rv">{checkout.eyebrow(location)}</p>
+            <SplitHeading id="market-checkout-title" lines={checkout.heading} />
           </div>
-          <p className="lede rv">Clique em um método para ver como ele funciona. O mesmo link de checkout se ajusta sozinho quando alguém {location} abre a página.</p>
+          <p className="lede rv">{checkout.description(location)}</p>
         </div>
         <div className="grid items-start gap-4 min-[980px]:grid-cols-2 min-[980px]:gap-5">
           <MarketCheckoutPreview market={market} price={price} />
           <div className="grid min-w-0 gap-3.5">
             <div className="dx__card rv">
-              <p className="dx__k">Como ele paga</p>
+              <p className="dx__k">{checkout.howToPay}</p>
               <ul className="cpx__ms">
                 {methods.map((method) => (
                   <li key={method.slug}>
-                    <Link prefetch={false} href={paymentMethodPath(method.slug)} className={method.global ? "is-global" : undefined}>
+                    <Link prefetch={false} href={localizeHref(paymentMethodPath(method.slug), locale)} className={method.global ? "is-global" : undefined}>
                       <BrandMark method={method} />
-                      <span><b>{method.name}</b><small>{paymentTypeCopy[method.type].name}{method.global ? " · todos os países" : ""}</small></span>
+                      <span><b>{localizedPaymentMethodName(method, locale)}</b><small>{checkout.types[method.type]}{method.global ? " · " + checkout.worldwide : ""}</small></span>
                       <Arrow />
                     </Link>
                   </li>
                 ))}
               </ul>
             </div>
-            <MarketReceipt isBrazil={isBrazil} price={price} />
+            <MarketReceipt isBrazil={isBrazil} price={price} locale={locale} copy={checkout.receipt} />
           </div>
         </div>
       </div>

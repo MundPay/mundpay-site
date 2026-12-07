@@ -2,10 +2,11 @@
 
 import { usePathname } from "next/navigation";
 import { isCatalogPath } from "@/lib/catalog/paths";
+import { splitLocalePath } from "@/lib/site/locales";
 import { useLenis } from "@/hooks/useLenis";
 
 export function SiteSmoothScroll() {
-  const pathname = usePathname();
-  useLenis(pathname !== "/diagnostico", pathname === "/" || isCatalogPath(pathname));
+  const { path } = splitLocalePath(usePathname());
+  useLenis(path !== "/diagnostico", path === "/" || isCatalogPath(path));
   return null;
 }

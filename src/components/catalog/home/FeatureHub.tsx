@@ -3,6 +3,7 @@
 import { useCatalogHomeCopy } from "@/components/catalog/CatalogHomeTranslations";
 import Image from "next/image";
 import Link from "next/link";
+import { localizeHref } from "@/lib/site/routes";
 import { useRouter } from "next/navigation";
 import { useCallback, useState, type CSSProperties } from "react";
 import { hubFeatures } from "@/lib/site/locales/pt-BR/featureHub";
@@ -37,7 +38,7 @@ function OrbitRings({ selection }: { selection: number }) {
 }
 
 export function FeatureHub() {
-  const { sections, details } = useCatalogHomeCopy();
+  const { sections, details, locale } = useCatalogHomeCopy();
   const localized = sections.featureHub;
   const router = useRouter();
   const [position, setPosition] = useState(0);
@@ -54,7 +55,7 @@ export function FeatureHub() {
   function select(next: number) {
     const item = hubFeatures[next];
     if (window.matchMedia("(hover: hover) and (pointer: fine)").matches || next === index) {
-      router.push(item.href);
+      router.push(localizeHref(item.href, locale));
       return;
     }
     const distance = next - index;
@@ -106,7 +107,7 @@ export function FeatureHub() {
               <div className="hub__stage"><HubPreview feature={feature.key} /></div>
             </div>
             <div className="hub__foot">
-              <Link className="hub__go" href={feature.href} prefetch={false}>{localized.explore + " "}{title} <span aria-hidden="true">→</span></Link>
+              <Link className="hub__go" href={localizeHref(feature.href, locale)} prefetch={false}>{localized.explore + " "}{title} <span aria-hidden="true">→</span></Link>
               <button type="button" className="hub__next" onClick={advance}><small>{localized.next}</small><b>{details?.hub[nextFeature.key][0] ?? nextFeature.title}</b><i><Arrow /></i></button>
             </div>
           </div>

@@ -1,5 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- Logos keep their intrinsic checkout sizing. */
 import Link from "next/link";
+import { useCatalogHomeCopy } from "../CatalogHomeTranslations";
+import { localizeHref } from "@/lib/site/routes";
 import { checkoutLabels, checkoutLogos, checkoutMarkets } from "@/lib/catalog/checkout-examples";
 import { exampleExchangeRates, paymentMethods } from "@/lib/catalog/markets";
 import { paymentMethodPath } from "@/lib/catalog/paths";
@@ -25,6 +27,7 @@ export function CheckoutMethods({ code, links = false, active, onChoose }: {
   active?: number;
   onChoose?: (index: number) => void;
 }) {
+  const { locale } = useCatalogHomeCopy();
   const market = checkoutMarkets[code];
   const methods = [...market.local, "card", "Apple Pay", "Google Pay"].slice(0, 6);
   return methods.map((name, index) => {
@@ -39,7 +42,7 @@ export function CheckoutMethods({ code, links = false, active, onChoose }: {
     const method = methodsByName.get(name === "card" ? "Visa" : name);
     if (links) return (
       <Link prefetch={false} key={name} className={"gm" + (index < market.local.length ? " local" : "")} style={style}
-        href={method ? paymentMethodPath(method.slug) : "/metodos-de-pagamento"}><i aria-hidden="true">{icon}</i>{label}</Link>
+        href={localizeHref(method ? paymentMethodPath(method.slug) : "/metodos-de-pagamento", locale)}><i aria-hidden="true">{icon}</i>{label}</Link>
     );
     return (
       <button type="button" key={name} className={active === index ? "meth on" : "meth"} style={style}

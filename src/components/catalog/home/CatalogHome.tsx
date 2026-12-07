@@ -36,19 +36,19 @@ export async function CatalogHome({ locale, query }: { locale: SiteLocale; query
         <CheckoutHero home extra={<AiPrompts localized={copy.sections.aiPrompts} promptText={copy.hero.aiPrompt} />} />
         <SalesProof />
         <DirectResponseDemo home />
-        <PageCard slug="direct-response" localized={card} title={localized.customFlowTitle} topics={[localized.operationTypes, localized.specialistWork, localized.faq]} />
-        <CatalogCentral localized={copy.sections.central} details={copy.details} />
-        <AiDemo footer={<PageCard slug="ia" localized={card} title={localized.aiTitle} topics={[localized.aiCapabilities, localized.permissions, localized.connect]} />} />
+        <PageCard locale={locale} slug="direct-response" localized={card} title={localized.customFlowTitle} topics={[localized.operationTypes, localized.specialistWork, localized.faq]} />
+        <CatalogCentral locale={locale} localized={copy.sections.central} details={copy.details} />
+        <AiDemo footer={<PageCard locale={locale} slug="ia" localized={card} title={localized.aiTitle} topics={[localized.aiCapabilities, localized.permissions, localized.connect]} />} />
         <SalesSegments />
         <FeatureHub />
-        <PerformanceTeaser localized={copy.sections.highlights} />
+        <PerformanceTeaser locale={locale} localized={copy.sections.highlights} />
         <SaleComparison slug="hotmart" home />
-        <CoverageGlobe footer={<PageCard slug="cobertura" localized={card} title={localized.coverageTitle} topics={[localized.markets, localized.currencies, localized.localMethods]} />} />
-        <FeesCalculator footer={<PageCard slug="taxas" localized={card} title={localized.feesTitle} topics={[localized.feeTypes, localized.timelines, localized.saleExamples]} />} />
+        <CoverageGlobe footer={<PageCard locale={locale} slug="cobertura" localized={card} title={localized.coverageTitle} topics={[localized.markets, localized.currencies, localized.localMethods]} />} />
+        <FeesCalculator footer={<PageCard locale={locale} slug="taxas" localized={card} title={localized.feesTitle} topics={[localized.feeTypes, localized.timelines, localized.saleExamples]} />} />
         <TrustSection localized={copy.sections.highlights} locale={locale} />
-        <AwardsStrip localized={copy.sections.highlights} card={card} />
+        <AwardsStrip locale={locale} localized={copy.sections.highlights} card={card} />
         <SellerCarousel />
-        <AppIntegrations localized={copy.sections.appIntegrations} />
+        <AppIntegrations locale={locale} localized={copy.sections.appIntegrations} />
         <CatalogFaq items={catalogHomeFaq} />
       </CatalogShell>
     </CatalogHomeTranslations>

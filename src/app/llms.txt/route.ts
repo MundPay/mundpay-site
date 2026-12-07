@@ -3,16 +3,17 @@ import { markets, paymentMethods, regions } from "@/lib/catalog/markets";
 import { comparisonPath, marketPath, paymentMethodPath } from "@/lib/catalog/paths";
 import { catalogEntries, catalogGroupLabels } from "@/lib/catalog/pages";
 import { paymentTypeCopy } from "@/lib/site/locales/pt-BR/paymentMethodTypes";
+import { prefixLocalePath } from "@/lib/site/locales";
 import { siteUrl } from "@/lib/site/metadata";
 
 export function GET() {
   const links = catalogEntries.map((entry) =>
-    "- [" + entry.name + "](" + siteUrl + "/" + entry.slug + "): " + catalogGroupLabels[entry.group] + ". " + entry.summary
+    "- [" + entry.name + "](" + siteUrl + prefixLocalePath("/" + entry.slug, "pt-BR") + "): " + catalogGroupLabels[entry.group] + ". " + entry.summary
   );
 
   const comparisons = comparisonSlugs.map((slug) => {
     const platform = comparisonPlatforms[slug];
-    return "- [Mundpay × " + platform.name + "](" + siteUrl + comparisonPath(slug) + "): " +
+    return "- [Mundpay × " + platform.name + "](" + siteUrl + prefixLocalePath(comparisonPath(slug), "pt-BR") + "): " +
       platform.name + " " + formatCardFee(platform) + "; Mundpay " + formatCardFee(mundpayCardFee) + ".";
   });
 
@@ -20,7 +21,7 @@ export function GET() {
     "### " + name,
     "",
     ...markets.filter((market) => market.region === region).map((market) =>
-      "- [" + market.name + "](" + siteUrl + marketPath(market.slug) + "): " + market.currency +
+      "- [" + market.name + "](" + siteUrl + prefixLocalePath(marketPath(market.slug), "pt-BR") + "): " + market.currency +
       ", " + market.methods.join(", ") + ", cartão, Apple Pay e Google Pay."
     ),
     "",
@@ -30,7 +31,7 @@ export function GET() {
     "### " + plural,
     "",
     ...paymentMethods.filter((method) => method.type === type).map((method) =>
-      "- [" + method.name + "](" + siteUrl + paymentMethodPath(method.slug) + "): " + method.description
+      "- [" + method.name + "](" + siteUrl + prefixLocalePath(paymentMethodPath(method.slug), "pt-BR") + "): " + method.description
     ),
     "",
   ]);

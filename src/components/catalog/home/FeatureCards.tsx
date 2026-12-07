@@ -2,6 +2,7 @@
 
 import { useCatalogHomeCopy } from "@/components/catalog/CatalogHomeTranslations";
 import Link from "next/link";
+import { localizeHref } from "@/lib/site/routes";
 import { useState, type CSSProperties, type KeyboardEvent } from "react";
 import { featureGroups } from "@/lib/catalog/central-groups";
 import type { CatalogEntry, CatalogGroup } from "@/lib/catalog/types";
@@ -15,7 +16,7 @@ type Filter = CatalogGroup | "all";
 
 
 export function FeatureCards({ entries }: { entries: Feature[] }) {
-  const { sections, details } = useCatalogHomeCopy();
+  const { sections, details, locale } = useCatalogHomeCopy();
   const localized = sections.featureCards;
   const groups = featureGroups.map(([key, label]) => [key, details?.groups[key] ?? label] as const);
   const tabs = [["all", localized.all], ...groups] as const;
@@ -50,7 +51,7 @@ export function FeatureCards({ entries }: { entries: Feature[] }) {
       <p className="cxg__hint" aria-hidden="true">{localized.swipe + " "}<span>→</span></p>
       <div className={"cxg" + (visible ? " on" : "")} id="central-features" role="tabpanel" aria-labelledby={"central-filter-" + group} ref={ref}>
         {entries.map((entry, index) => (
-          <Link className="cxc spot rv" key={entry.slug} href={"/" + entry.slug} prefetch={false}
+          <Link className="cxc spot rv" key={entry.slug} href={localizeHref("/" + entry.slug, locale)} prefetch={false}
             style={{ "--rd": (index % 4) * 70 + "ms" } as CSSProperties} hidden={group !== "all" && group !== entry.group}>
             <div className="cxc__viz" aria-hidden="true"><FeaturePreview slug={entry.slug} icon={entry.icon} /></div>
             <div className="cxc__txt">

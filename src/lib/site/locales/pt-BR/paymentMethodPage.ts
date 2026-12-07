@@ -2,6 +2,16 @@ export const paymentMethodPageCopy = {
   allMarkets: "Todos os países do checkout.",
   marketsLink: "Ver os mercados",
   allMethods: "Ver todos os métodos",
+  availableIn: "Disponível em",
+  country: "País",
+  countries: "Países",
+  countryFact: "país",
+  countriesFact: "países",
+  typeFact: "tipo",
+  currencyFact: "moeda",
+  currenciesFact: "moedas",
+  methodsBreadcrumb: "Métodos",
+  benefitsHeading: "Mais gente consegue pagar.",
   demoEyebrow: "Na prática",
   demoHeading: (name: string): [string, string] => ["Onde " + name + " aparece.", "E como o comprador paga."],
   demoDescription: (name: string, location: string) =>
@@ -9,6 +19,9 @@ export const paymentMethodPageCopy = {
   eyebrowBenefits: (name: string) => "Por que oferecer " + name,
   relatedHeading: ["Outros métodos", "do mesmo tipo."] as [string, string],
   globalCoverage: "em todos os países do checkout",
+  globalTitleCoverage: "no mundo inteiro",
+  globalAudience: "para mais de 190 países",
+  audience: (coverage: string) => "para quem compra " + coverage,
   heading: (name: string): [string, string] => ["Aceite " + name, "no seu checkout."],
   introduction: (description: string, name: string, coverage: string) =>
     description + " Na Mundpay, " + name + " aparece para quem compra " + coverage + ".",
@@ -26,3 +39,5 @@ export const paymentMethodPageCopy = {
       "O comprador paga na moeda dele e o recebimento segue a moeda e as condições da sua conta, com conversão, taxa e prazo visíveis no painel antes do saque."],
   ],
 };
+
+export type PaymentMethodPageCopy = typeof paymentMethodPageCopy;

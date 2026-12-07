@@ -1,21 +1,26 @@
 /* eslint-disable @next/next/no-img-element -- These illustration assets are sized by the demo layout. */
 "use client";
 
+import { useCatalogHomeCopy, useCatalogDemoCopy } from "../CatalogHomeTranslations";
 import { useCallback, useMemo, useState } from "react";
+import { marketDisplayName } from "@/lib/catalog/home-details";
 import { DashboardChart } from "./DashboardChart";
 import { dashboardSnapshot, type DashboardCountryCode } from "./dashboardModel";
 import { formatMoney } from "./fees";
 import { useDemoAutoplay } from "./useDemoAutoplay";
 
-const columns = [["name", "País"], ["revenue", "Faturamento"], ["sales", "Vendas"], ["approval", "Aprovação"], ["method", "Método principal"]] as const;
-type SortKey = (typeof columns)[number][0];
-const number = (value: number) => Math.round(value).toLocaleString("pt-BR");
-const percent = (value: number) => value.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%";
+
 const flag = (code: string) => "/assets/catalog/flags/" + code.toLowerCase() + ".svg";
 
 import { SplitHeading } from "../SplitHeading";
 
 export function DashboardDemo() {
+  const copy = useCatalogDemoCopy("dashboardDemo");
+  const { locale, details } = useCatalogHomeCopy();
+  const number = (value: number) => Math.round(value).toLocaleString(locale);
+  const percent = (value: number) => value.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%";
+  const columns = [["name", copy.country], ["revenue", copy.revenue], ["sales", copy.sales], ["approval", copy.approval], ["method", copy.primaryMethod]] as const;
+  type SortKey = (typeof columns)[number][0];
   const [period, setPeriod] = useState(30);
   const [currency, setCurrency] = useState<"BRL" | "USD">("BRL");
   const [scope, setScope] = useState<DashboardCountryCode | null>(null);
@@ -24,17 +29,18 @@ export function DashboardDemo() {
   const advance = useCallback(() => setTick((value) => value + 1), []);
   const demo = useDemoAutoplay<HTMLDivElement>(true, 2400, advance);
   const data = useMemo(() => dashboardSnapshot(period, scope), [period, scope]);
-  const money = (value: number) => formatMoney(currency === "BRL" ? value : value / 5.35, currency, 0);
-  const rows = [...data.rows].sort((a, b) => {
+  const money = (value: number) => formatMoney(currency === "BRL" ? value : value / 5.35, currency, 0, locale);
+  const countryName = (code: string, name: string) => marketDisplayName({ flag: code, name }, details);
+  const rows = data.rows.map((row) => ({ ...row, name: countryName(row.code, row.name), method: row.method === "Cartão" ? copy.card : row.method })).sort((a, b) => {
     const left = a[sort.key];
     const right = b[sort.key];
-    const order = typeof left === "string" ? left.localeCompare(String(right), "pt-BR") : left - Number(right);
+    const order = typeof left === "string" ? left.localeCompare(String(right), locale) : left - Number(right);
     return sort.ascending ? order : -order;
   });
   const maxRevenue = Math.max(...rows.map((row) => row.revenue));
   const allMethods = data.topMethods.reduce((sum, [, amount]) => sum + amount, 0);
   const recent = Array.from({ length: Math.min(tick + 1, 3) }, (_, offset) => data.rows[(tick + 1 - offset) % data.rows.length]);
-  const delta = (value: number) => (value >= 0 ? "+" : "−") + percent(Math.abs(value)) + " vs período anterior";
+  const delta = (value: number) => (value >= 0 ? "+" : "−") + percent(Math.abs(value)) + copy.versusPrevious;
 
   function select(code: DashboardCountryCode) {
     setScope(scope === code ? null : code);
@@ -45,27 +51,27 @@ export function DashboardDemo() {
       <div className="wrap">
         <div className="sec-head sec-head--row">
           <div>
-            <p className="serif eyebrow rv">— Painel global —</p>
-            <SplitHeading id="dsT" lines={["Cada venda, de cada país.", "Em tempo real."]} />
+            <p className="serif eyebrow rv">{copy.eyebrow}</p>
+            <SplitHeading id="dsT" lines={[copy.heading, copy.headingAccent]} />
           </div>
-          <p className="lede rv">O painel da Mundpay mostra faturamento, aprovação e método de pagamento por país, na moeda que você escolher. Você vê onde a operação cresce antes de colocar mais dinheiro em anúncio.</p>
+          <p className="lede rv">{copy.description}</p>
         </div>
         <div className="dash rv" id="dash" ref={demo}>
           <div className="dash__top">
             <div className="dash__title">
               <img src="/assets/catalog/brand/symbol-lime.svg" alt="" />
               <div>
-                <b>Visão global</b>
-                <small id="dsRange">últimos {period} dias{data.country && " · " + data.country[1]}</small>
+                <b>{copy.overview}</b>
+                <small id="dsRange">{copy.last + " "}{period} dias{data.country && " · " + data.country[1]}</small>
               </div>
             </div>
             <div className="dash__filters">
-              <div className="dseg" role="tablist" aria-label="Período" id="dsPeriod">
-                <button role="tab" aria-selected={period === 7} onClick={() => { setPeriod(7); setTick(0); }}>7 dias</button>
-                <button role="tab" aria-selected={period === 30} onClick={() => { setPeriod(30); setTick(0); }}>30 dias</button>
-                <button role="tab" aria-selected={period === 90} onClick={() => { setPeriod(90); setTick(0); }}>90 dias</button>
+              <div className="dseg" role="tablist" aria-label={copy.period} id="dsPeriod">
+                <button role="tab" aria-selected={period === 7} onClick={() => { setPeriod(7); setTick(0); }}>{copy.sevenDays}</button>
+                <button role="tab" aria-selected={period === 30} onClick={() => { setPeriod(30); setTick(0); }}>{copy.thirtyDays}</button>
+                <button role="tab" aria-selected={period === 90} onClick={() => { setPeriod(90); setTick(0); }}>{copy.ninetyDays}</button>
               </div>
-              <div className="dseg" role="tablist" aria-label="Moeda" id="dsCur">
+              <div className="dseg" role="tablist" aria-label={copy.currency} id="dsCur">
                 <button role="tab" aria-selected={currency === "BRL"} onClick={() => setCurrency("BRL")}>R$</button>
                 <button role="tab" aria-selected={currency === "USD"} onClick={() => setCurrency("USD")}>US$</button>
               </div>
@@ -76,41 +82,41 @@ export function DashboardDemo() {
               </button>
               <span className="dlive">
                 <i />
-                ao vivo
+                {copy.live}
               </span>
             </div>
           </div>
           <dl className="kpis" id="dsKpis">
             <div>
-              <dt>Faturamento</dt>
+              <dt>{copy.revenue}</dt>
               <dd id="kRev">{money(data.revenue + tick * 133.75)}</dd>
               <em id="kRevD">{delta(data.revenueDelta)}</em>
             </div>
             <div>
-              <dt>Vendas aprovadas</dt>
+              <dt>{copy.approvedSales}</dt>
               <dd id="kSales">{number(data.sales + tick)}</dd>
               <em id="kSalesD">{delta(data.salesDelta)}</em>
             </div>
             <div>
-              <dt>Aprovação no cartão</dt>
+              <dt>{copy.cardApproval}</dt>
               <dd id="kAppr">{percent(data.approvals)}</dd>
-              <em id="kApprD">+0,4 p.p. vs período anterior</em>
+              <em id="kApprD">{copy.cardDelta}</em>
             </div>
             <div>
-              <dt>Receita internacional</dt>
+              <dt>{copy.international}</dt>
               <dd id="kIntl">{Math.round(data.international)}%</dd>
-              <em id="kIntlD">{scope ? "Mercado selecionado" : "+2,1 p.p. vs período anterior"}</em>
+              <em id="kIntlD">{scope ? copy.selectedMarket : copy.internationalDelta}</em>
             </div>
             <div>
-              <dt>Países com venda</dt>
+              <dt>{copy.countriesWithSales}</dt>
               <dd id="kCountries">{scope ? 1 : period === 7 ? 11 : rows.length}</dd>
-              <em id="kCountriesD">{scope ? data.country?.[1] : period === 90 ? "+3 novos no período" : "+2 novos no período"}</em>
+              <em id="kCountriesD">{scope ? data.country?.[1] : period === 90 ? copy.newLongPeriod : copy.newShortPeriod}</em>
             </div>
           </dl>
           <div className="dash__row">
             <div className="dpanel dpanel--chart">
               <div className="dpanel__h">
-                <b id="dsChartT">Faturamento por dia{data.country && " · " + data.country[1]}</b>
+                <b id="dsChartT">{copy.dailyRevenue}{data.country && " · " + data.country[1]}</b>
                 <div className="dlegend" id="dsLegend">
                   {data.series.map(({ name }, index) => <span className={scope ? "s3" : "s" + (index + 1)} key={name}><i />{name}</span>)}
                 </div>
@@ -119,11 +125,11 @@ export function DashboardDemo() {
             </div>
             <div className="dpanel dpanel--map">
               <div className="dpanel__h">
-                <b>Vendas pelo mundo</b>
-                <small>clique num país</small>
+                <b>{copy.worldSales}</b>
+                <small>{copy.selectCountry}</small>
               </div>
               <div className="dmap" id="dsMap">
-                <svg viewBox="0 0 360 138" id="dsBubbles" aria-label="Mapa de vendas por país">
+                <svg viewBox="0 0 360 138" id="dsBubbles" aria-label={copy.mapLabel}>
                   <image href="/assets/catalog/backgrounds/world-map.svg" width="360" height="138" />
                   {data.rows.map((row) => (
                     <circle className={scope === row.code ? "bub sel" : "bub"} key={row.code} cx={row.longitude + 180} cy={81 - row.latitude}
@@ -137,7 +143,7 @@ export function DashboardDemo() {
               </div>
               <ol className="dfeed" id="dsFeed" aria-live="polite">
                 {recent.map((row, index) => (
-                  <li key={tick - index}><img src={flag(row.code)} alt="" /><span>{row.code}</span><b>{money((index + 1) * 133.75)}</b><span>aprovada</span></li>
+                  <li key={tick - index}><img src={flag(row.code)} alt="" /><span>{row.code}</span><b>{money((index + 1) * 133.75)}</b><span>{copy.approved}</span></li>
                 ))}
               </ol>
             </div>
@@ -145,8 +151,8 @@ export function DashboardDemo() {
           <div className="dash__row">
             <div className="dpanel dpanel--table">
               <div className="dpanel__h">
-                <b>Por país</b>
-                <small>ordene pelas colunas</small>
+                <b>{copy.byCountry}</b>
+                <small>{copy.sortColumns}</small>
               </div>
               <div className="dtable-wrap">
                 <table className="dtable" id="dsTable">
@@ -174,8 +180,8 @@ export function DashboardDemo() {
             </div>
             <div className="dpanel dpanel--methods">
               <div className="dpanel__h">
-                <b>Métodos de pagamento</b>
-                <small id="dsMethodsS">{data.country?.[1] ?? "todos os países"}</small>
+                <b>{copy.paymentMethods}</b>
+                <small id="dsMethodsS">{data.country?.[1] ?? copy.allCountries}</small>
               </div>
                             <ol className="dbars" id="dsMethods">
                 {data.topMethods.map(([label, amount]) => (
@@ -185,7 +191,7 @@ export function DashboardDemo() {
             </div>
           </div>
         </div>
-        <p className="fine rv">Demonstração do painel com dados ilustrativos. Câmbio de referência R$ 5,35 por dólar.</p>
+        <p className="fine rv">{copy.simulation}</p>
       </div>
     </section>
   );

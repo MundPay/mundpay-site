@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- These illustration assets are sized by the demo layout. */
 "use client";
 
+import { useCatalogHomeCopy, useCatalogDemoCopy } from "../CatalogHomeTranslations";
 import { useEffect, useState, type CSSProperties } from "react";
 import { membershipExamples } from "@/lib/catalog/membership-examples";
 
@@ -9,7 +10,9 @@ type Language = keyof typeof membershipExamples;
 import { SplitHeading } from "../SplitHeading";
 
 export function MembershipDemo() {
-  const [language, setLanguage] = useState<Language>("pt");
+  const copy = useCatalogDemoCopy("membershipDemo");
+  const { locale } = useCatalogHomeCopy();
+  const [language, setLanguage] = useState<Language>(locale === "pt-BR" ? "pt" : locale);
   const [selected, setSelected] = useState(2);
   const [progress, setProgress] = useState([100, 100, 46, 0]);
   const [playing, setPlaying] = useState(false);
@@ -28,23 +31,23 @@ export function MembershipDemo() {
       <div className="wrap">
         <div className="sec-head sec-head--row">
           <div>
-            <p className="serif eyebrow rv">— Entre como aluno —</p>
-            <SplitHeading id="mbxT" lines={["Pagou às 14:02.", "Às 14:02 estava assistindo."]} />
+            <p className="serif eyebrow rv">{copy.eyebrow}</p>
+            <SplitHeading id="mbxT" lines={[copy.heading, copy.headingAccent]} />
           </div>
-          <p className="lede rv">Clique nos módulos, troque o idioma e veja a área de membros do jeito que o aluno vê: com a marca do produto e na língua dele.</p>
+          <p className="lede rv">{copy.description}</p>
         </div>
         <ol className="mbx__flow rv" id="mbxFlow">
           <li>
             <span>14:02:07</span>
-            <b>Pagamento confirmado</b>
+            <b>{copy.paid}</b>
           </li>
           <li>
             <span>14:02:08</span>
-            <b>E-mail de acesso enviado</b>
+            <b>{copy.accessEmail}</b>
           </li>
           <li>
             <span>14:02:08</span>
-            <b>Aluno dentro</b>
+            <b>{copy.learnerIn}</b>
           </li>
         </ol>
         <div className="mbx__win rv" id="mbx">
@@ -57,20 +60,20 @@ export function MembershipDemo() {
           <div className="mbx__top">
             <span className="mbx__brand">
               <img src="/assets/catalog/brand/symbol-lime.svg" alt="" />
-              Mentoria High Ticket
+              {copy.product}
             </span>
-            <div className="dx__seg dx__seg--sm" id="mbxLang" role="tablist" aria-label="Idioma do aluno">
+            <div className="dx__seg dx__seg--sm" id="mbxLang" role="tablist" aria-label={copy.learnerLanguage}>
               <button role="tab" aria-selected={language === "pt"} onClick={() => setLanguage("pt")}>PT</button>
               <button role="tab" aria-selected={language === "en"} onClick={() => setLanguage("en")}>EN</button>
               <button role="tab" aria-selected={language === "es"} onClick={() => setLanguage("es")}>ES</button>
             </div>
             <span className="mbx__av" aria-hidden="true">EC</span>
           </div>
-          <div className="mbx__body">
+          <div className="mbx__body" lang={language === "pt" ? "pt-BR" : language}>
             <div className="mbx__player">
               <div className={inProgress ? "mbx__screen playing" : "mbx__screen"}>
                 <img src="/assets/catalog/backgrounds/layered-globe.jpg" alt="" loading="lazy" />
-                <button type="button" className="mbx__play" id="mbxPlay" aria-label={inProgress ? "Pausar" : "Assistir"} aria-pressed={inProgress} onClick={() => setPlaying(!playing)}>
+                <button type="button" className="mbx__play" id="mbxPlay" aria-label={inProgress ? copy.pause : copy.watch} aria-pressed={inProgress} onClick={() => setPlaying(!playing)}>
                   <svg viewBox="0 0 10 10">
                     <path d="M3 1.8v6.4L8.4 5z" />
                   </svg>
@@ -115,7 +118,7 @@ export function MembershipDemo() {
             </aside>
           </div>
         </div>
-        <p className="dx__note rv">Área de membros, aluna e aulas ilustrativas.</p>
+        <p className="dx__note rv">{copy.simulation}</p>
       </div>
     </section>
   );

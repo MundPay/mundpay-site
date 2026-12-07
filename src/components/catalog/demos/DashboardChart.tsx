@@ -1,5 +1,6 @@
 "use client";
 
+import { useCatalogDemoCopy } from "../CatalogHomeTranslations";
 import { useState } from "react";
 import type { dashboardSnapshot } from "./dashboardModel";
 
@@ -7,6 +8,7 @@ type Snapshot = ReturnType<typeof dashboardSnapshot>;
 const dateLabel = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short", timeZone: "UTC" });
 
 export function DashboardChart({ series, active, money }: { series: Snapshot["series"]; active: Snapshot["active"]; money: (value: number) => string }) {
+  const copy = useCatalogDemoCopy("dashboardChart");
   const [selected, setSelected] = useState<number | null>(null);
   const count = active.length;
   const width = 620;
@@ -19,7 +21,7 @@ export function DashboardChart({ series, active, money }: { series: Snapshot["se
 
   return (
     <div className="dchart" id="dsChart">
-      <svg viewBox="0 0 620 218" role="img" aria-label="Gráfico de faturamento por dia">
+      <svg viewBox="0 0 620 218" role="img" aria-label={copy.chartLabel}>
         <defs>
           <linearGradient id="catalog-dashboard-fill" x1="0" x2="0" y1="0" y2="1">
             <stop stopColor="#76A324" stopOpacity=".4" /><stop offset="1" stopColor="#76A324" stopOpacity="0" />
@@ -43,7 +45,7 @@ export function DashboardChart({ series, active, money }: { series: Snapshot["se
             {series.map(({ name, values, color }) => <circle key={name} cx={x(hovered)} cy={y(values[hovered])} r={5} className="hp" style={{ fill: color }} />)}
           </>
         )}
-        <rect x={60} y={0} width={width - 80} height={198} fill="transparent" tabIndex={0} aria-label="Explorar valores por dia"
+        <rect x={60} y={0} width={width - 80} height={198} fill="transparent" tabIndex={0} aria-label={copy.explore}
           onFocus={() => select(count - 1)} onBlur={() => setSelected(null)}
           onPointerMove={(event) => {
             const bounds = event.currentTarget.getBoundingClientRect();

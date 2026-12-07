@@ -2,8 +2,9 @@ import type { PaymentType } from "@/lib/catalog/types";
 
 type TextPair = [title: string, description: string];
 
-type PaymentTypeCopy = {
+export type PaymentTypeCopy = {
   name: string;
+  shortName?: string;
   plural: string;
   steps: (method: string) => TextPair[];
   benefits: TextPair[];
@@ -26,6 +27,7 @@ export const paymentTypeCopy: Record<PaymentType, PaymentTypeCopy> = {
   },
   dinheiro: {
     name: "Dinheiro e código de pagamento",
+    shortName: "Dinheiro",
     plural: "Dinheiro e código",
     steps: (method) => [
       [`O comprador escolhe ${method}`, "O checkout gera um código de pagamento na hora."],

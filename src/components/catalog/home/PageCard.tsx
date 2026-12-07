@@ -1,16 +1,18 @@
+import { localizeHref } from "@/lib/site/routes";
+import type { SiteLocale } from "@/lib/site/locales";
 import { catalogHomeSections, type CatalogHomeSections } from "@/lib/site/locales/pt-BR/catalogHomeSections";
 import Link from "next/link";
 import { catalogBySlug } from "@/lib/catalog/pages";
 import { Arrow } from "../CatalogHero";
 import { CatalogIcon } from "./CatalogIcon";
 
-export function PageCard({ slug, title, topics , localized = catalogHomeSections.pageCard }: { slug: string; title: string; topics: string[] ; localized?: CatalogHomeSections["pageCard"] }) {
+export function PageCard({ slug, title, topics, locale = "pt-BR", localized = catalogHomeSections.pageCard }: { slug: string; title: string; topics: string[]; locale?: SiteLocale; localized?: CatalogHomeSections["pageCard"] }) {
   const entry = catalogBySlug.get(slug);
   if (!entry) return null;
 
   return (
     <div className="wrap">
-      <Link className="more rv" href={"/" + slug} prefetch={false}>
+      <Link className="more rv" href={localizeHref("/" + slug, locale)} prefetch={false}>
         <span className="more__ic"><CatalogIcon name={entry.icon} /></span>
         <span className="more__t">
           <small>{localized.fullPage}</small>

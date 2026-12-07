@@ -39,6 +39,6 @@ export type CatalogHomeDetails = {
   > & { hotmartNote: string; hublaNote: string };
 };
 
-export function marketDisplayName(market: Pick<Market, "flag" | "name">, copy?: CatalogHomeDetails) {
-  return copy?.marketNames[market.flag.toLowerCase()] ?? market.name;
+export function marketDisplayName(market: Pick<Market, "flag" | "name"> & Partial<Pick<Market, "slug">>, copy?: CatalogHomeDetails) {
+  return copy?.marketNames[market.slug ?? ""] ?? copy?.marketNames[market.flag.toLowerCase()] ?? market.name;
 }

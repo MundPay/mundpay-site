@@ -5,6 +5,9 @@ import { useCatalogHomeCopy } from "@/components/catalog/CatalogHomeTranslations
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { checkoutLabels, checkoutMarkets, currencyWords } from "@/lib/catalog/checkout-examples";
+import { getCatalogPageUi } from "@/lib/catalog/page-ui";
+import { localizeHref } from "@/lib/site/routes";
+import type { CatalogEntry } from "@/lib/catalog/types";
 import { CatalogSignup } from "./CatalogSignup";
 import { HeroWave } from "./home/HeroWave";
 import { CheckoutMethods, checkoutAmount, type CheckoutCountryCode } from "./demos/CheckoutMethods";
@@ -17,20 +20,17 @@ const currencyLabels = {
   es: { USD: "dólares", BRL: "reales", MXN: "pesos", EUR: "euros", GBP: "libras", JPY: "yenes", AED: "dírhams", COP: "pesos", CLP: "pesos", CAD: "dólares", AUD: "dólares", INR: "rupias", ZAR: "rands" },
 };
 
-export function CheckoutHero({ home = false, extra }: { home?: boolean; extra?: ReactNode }) {
+export function CheckoutHero({ home = false, extra, entry }: { home?: boolean; extra?: ReactNode;
+  entry?: Pick<CatalogEntry, "eyebrow" | "heading" | "introduction" | "cta">;
+}) {
   const { hero, sections, locale } = useCatalogHomeCopy();
   const localized = sections.hero;
+  const copy = getCatalogPageUi(locale);
   const benefits = [
-    localized.checkoutLanguages, "130 moedas", localized.paymentMethods, "Smart Multitry", localized.fraudProtection,
-    localized.payoutTime, "Upsell 1 clique", localized.membersArea, localized.noMonthlyFee,
+    localized.checkoutLanguages, copy.currencyCount, localized.paymentMethods, "Smart Multitry", localized.fraudProtection,
+    localized.payoutTime, copy.oneClickUpsell, localized.membersArea, localized.noMonthlyFee,
   ];
-  const content = home ? hero : {
-    eyebrow: "Checkout global",
-    heading: ["Seu checkout", "cobra em"],
-    accessibleHeading: "Seu checkout cobra em dólar, euro, peso e mais 127 moedas.",
-    introduction: "O comprador vê o preço na moeda dele, o botão na língua dele e o método que ele já usa. Você configura uma vez e o checkout se ajusta a cada país.",
-    cta: "Criar meu checkout",
-  };
+  const content = entry ? { ...entry, accessibleHeading: copy.checkoutHeading } : hero;
   const [index, setIndex] = useState(0);
   const [selectedMethod, setSelectedMethod] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -150,11 +150,11 @@ export function CheckoutHero({ home = false, extra }: { home?: boolean; extra?: 
                 <path d="M1 5h12M9 1l4 4-4 4" />
               </svg>
             </CatalogSignup>
-            <Link prefetch={false} className="btn btn--ghost" href="/direct-response">
+            <Link prefetch={false} className="btn btn--ghost" href={localizeHref("/direct-response", locale)}>
               <span>{localized.viewPaymentFlow}</span>
             </Link>
           </div>
-          <Link prefetch={false} className="hero__fine blur-in" href="/taxas" style={{"--d":"680ms"} as CSSProperties}>
+          <Link prefetch={false} className="hero__fine blur-in" href={localizeHref("/taxas", locale)} style={{"--d":"680ms"} as CSSProperties}>
             {(localized.globalSaleFee + " ")}
             <span aria-hidden="true">→</span>
           </Link>
@@ -194,7 +194,7 @@ export function CheckoutHero({ home = false, extra }: { home?: boolean; extra?: 
               </div>
               <div className="ck__price">
                 <p className="ck__amount" id="ckPrice">{price}</p>
-                <p className="ck__conv" id="ckConv">{market.cur === "USD" ? localized.chargedInUsd : "≈ US$ 2.497,00"}</p>
+                <p className="ck__conv" id="ckConv">{market.cur === "USD" ? localized.chargedInUsd : copy.usdEquivalent}</p>
               </div>
             </div>
             <div className="ck__body">

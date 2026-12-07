@@ -1,7 +1,7 @@
 type ReportMetric = {
   group: "Vendas" | "Global" | "Crescimento";
   label: string;
-  type: string;
+  type: "número" | "linha" | "barras" | "funil" | "tabela";
   columns: number;
 };
 

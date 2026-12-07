@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- These illustration assets are sized by the demo layout. */
 "use client";
 
+import { useCatalogDemoCopy } from "../CatalogHomeTranslations";
 import { useCallback, useState, type CSSProperties } from "react";
 import { paymentLinkExamples } from "@/lib/catalog/payment-link-examples";
 import { useDemoAutoplay } from "./useDemoAutoplay";
@@ -10,6 +11,7 @@ const stepCount = 7;
 import { SplitHeading } from "../SplitHeading";
 
 export function PaymentLinkDemo() {
+  const copy = useCatalogDemoCopy("paymentLinkDemo");
   const [current, setCurrent] = useState(0);
   const [step, setStep] = useState(0);
   const [manual, setManual] = useState(false);
@@ -39,17 +41,17 @@ export function PaymentLinkDemo() {
       <div className="wrap">
         <div className="sec-head sec-head--row">
           <div>
-            <p className="serif eyebrow rv">— Na prática —</p>
-            <SplitHeading id="lkxT" lines={["Um link na conversa.", "O checkout no país de quem clicou."]} />
+            <p className="serif eyebrow rv">{copy.eyebrow}</p>
+            <SplitHeading id="lkxT" lines={[copy.heading, copy.headingAccent]} />
           </div>
-          <p className="lede rv">Escolha quem está comprando. O link é o mesmo; quem abre no México vê peso e OXXO, em Portugal vê euro e MB WAY, nos Estados Unidos vê dólar e Apple Pay.</p>
+          <p className="lede rv">{copy.description}</p>
         </div>
         <div className={"lkx__ui rv" + (step >= 3 ? " opened" : "")} id="lkx" ref={demo}>
           <div className="dx__bar">
-            <div className="dx__chips" role="tablist" aria-label="Quem está comprando">
+            <div className="dx__chips" role="tablist" aria-label={copy.buyer}>
               <button type="button" role="tab" aria-selected={current === 0} onClick={() => select(0)}>
                 <img src="/assets/catalog/flags/mx.svg" alt="" />
-                México
+                {copy.mexico}
               </button>
               <button type="button" role="tab" aria-selected={current === 1} onClick={() => select(1)}>
                 <img src="/assets/catalog/flags/pt.svg" alt="" />
@@ -57,12 +59,12 @@ export function PaymentLinkDemo() {
               </button>
               <button type="button" role="tab" aria-selected={current === 2} onClick={() => select(2)}>
                 <img src="/assets/catalog/flags/us.svg" alt="" />
-                Estados Unidos
+                {copy.unitedStates}
               </button>
             </div>
             <span className="dx__live">
               <i />
-              simulação
+              {copy.simulationLabel}
             </span>
           </div>
           <div className="lkx__grid">
@@ -71,7 +73,7 @@ export function PaymentLinkDemo() {
                 <span className="lkx__av" id="lkxAv">{example.nome[0]}</span>
                 <div>
                   <b id="lkxNome">{example.nome}</b>
-                  <small id="lkxOn">{step >= 3 && !paid ? "abriu o link" : "online"}</small>
+                  <small id="lkxOn">{step >= 3 && !paid ? copy.linkOpened : "online"}</small>
                 </div>
               </div>
                             <div className="lkx__msgs" id="lkxMsgs" aria-live="polite" key={current}>
@@ -89,7 +91,7 @@ export function PaymentLinkDemo() {
                 {step >= 6 && <div className="lkx__m in">{example.ok}</div>}
               </div>
               <div className="lkx__type">
-                <span id="lkxTyping">Mensagem</span>
+                <span id="lkxTyping">{copy.message}</span>
                 <i />
               </div>
             </div>
@@ -97,7 +99,7 @@ export function PaymentLinkDemo() {
               <div className={paid ? "lkx__toast in" : "lkx__toast"} id="lkxToast" hidden={!paid}>
                 <i />
                 <span>
-                  <b>Pagamento confirmado</b>
+                  <b>{copy.confirmed}</b>
                   <small id="lkxToastS">{example.preco} · {example.pnome} · {example.m}</small>
                 </span>
               </div>
@@ -367,12 +369,12 @@ export function PaymentLinkDemo() {
                   <path d="M10 14a4.5 4.5 0 006.4 0l3-3a4.5 4.5 0 00-6.4-6.4l-1.2 1.2" />
                   <path d="M14 10a4.5 4.5 0 00-6.4 0l-3 3a4.5 4.5 0 006.4 6.4l1.2-1.2" />
                 </svg>
-                {"O mesmo link para os três: "}
+                {copy.sameLink}
                 <b>pay.mundpay.com/l/mentoria</b>
               </p>
             </div>
           </div>
-          <p className="fine">Simulação. Pessoas, produto e valores ilustrativos; a disponibilidade de cada método varia por país.</p>
+          <p className="fine">{copy.simulation}</p>
         </div>
       </div>
     </section>

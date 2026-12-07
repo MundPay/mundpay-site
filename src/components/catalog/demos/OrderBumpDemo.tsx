@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- These illustration assets are sized by the demo layout. */
 "use client";
 
+import { useCatalogDemoCopy } from "../CatalogHomeTranslations";
 import { useCallback, useState } from "react";
 import { orderBumpExamples } from "@/lib/catalog/order-bump-examples";
 import { useDemoAutoplay } from "./useDemoAutoplay";
@@ -18,6 +19,7 @@ const sequence = [
 import { SplitHeading } from "../SplitHeading";
 
 export function OrderBumpDemo() {
+  const copy = useCatalogDemoCopy("orderBumpDemo");
   const [language, setLanguage] = useState<Locale>("en");
   const [manual, setManual] = useState<(typeof sequence)[number] | null>(null);
   const [frame, setFrame] = useState(0);
@@ -37,10 +39,10 @@ export function OrderBumpDemo() {
       <div className="wrap">
         <div className="sec-head sec-head--row">
           <div>
-            <p className="serif eyebrow rv">— Na prática —</p>
-            <SplitHeading id="obxT" lines={["Três ofertas.", "Uma compra só."]} />
+            <p className="serif eyebrow rv">{copy.eyebrow}</p>
+            <SplitHeading id="obxT" lines={[copy.heading, copy.headingAccent]} />
           </div>
-          <p className="lede rv">O comprador marca o complemento no checkout, aceita o upsell com um clique e, se recusar, recebe o downsell. Troque o país e veja a mesma jornada na língua e na moeda dele.</p>
+          <p className="lede rv">{copy.description}</p>
         </div>
         <div className="obx__ui rv" id="obx" ref={demo}>
           <div className="dx__bar">
@@ -63,14 +65,14 @@ export function OrderBumpDemo() {
               </li>
             </ol>
             <div className="dx__ctl">
-              <div className="dx__chips" id="obxLoc" role="tablist" aria-label="País do comprador">
+              <div className="dx__chips" id="obxLoc" role="tablist" aria-label={copy.country}>
                 <button role="tab" aria-selected={language === "en"} onClick={() => setLanguage("en")}>
                   <img src="/assets/catalog/flags/us.svg" alt="" />
                   EUA
                 </button>
                 <button role="tab" aria-selected={language === "es"} onClick={() => setLanguage("es")}>
                   <img src="/assets/catalog/flags/mx.svg" alt="" />
-                  México
+                  {copy.mexico}
                 </button>
                 <button role="tab" aria-selected={language === "pt"} onClick={() => setLanguage("pt")}>
                   <img src="/assets/catalog/flags/pt.svg" alt="" />
@@ -81,7 +83,7 @@ export function OrderBumpDemo() {
                 <svg viewBox="0 0 12 12" aria-hidden="true">
                   <path d="M10 6a4 4 0 11-1.2-2.8M10 1.5V4H7.5" />
                 </svg>
-                Repetir
+                {copy.replay}
               </button>
             </div>
           </div>
@@ -197,7 +199,7 @@ export function OrderBumpDemo() {
               </div>
             </div>
             <aside className="obx__side">
-              <p className="dx__k">Ticket desta compra</p>
+              <p className="dx__k">{copy.orderValue}</p>
               <p className="obx__big" id="obxBig">{format.format(total)}</p>
               <div className="obx__stack" id="obxStack" aria-hidden="true">
                 <i className="k0" style={{ width: (chosen[0] ? locale.p[offers[0]] / maxTotal * 100 : 0) + "%" }} />
@@ -208,7 +210,7 @@ export function OrderBumpDemo() {
               <ul className="obx__leg">
                 <li className={chosen[0] ? "on" : undefined}>
                   <i className="k0" />
-                  <span>Produto principal</span>
+                  <span>{copy.primaryProduct}</span>
                   <b>{format.format(locale.p.main)}</b>
                 </li>
                 <li className={chosen[1] ? "on" : undefined}>
@@ -218,7 +220,7 @@ export function OrderBumpDemo() {
                 </li>
                 <li className={chosen[2] ? "on" : undefined}>
                   <i className="k2" />
-                  <span>Upsell de 1 clique</span>
+                  <span>{copy.oneClick}</span>
                   <b>{format.format(locale.p.up)}</b>
                 </li>
                 <li className={chosen[3] ? "on" : undefined}>
@@ -228,10 +230,10 @@ export function OrderBumpDemo() {
                 </li>
               </ul>
               <div className="obx__lift">
-                <span>Sobre o produto sozinho</span>
+                <span>{copy.lift}</span>
                 <b id="obxLift">+{Math.round((total / locale.p.main - 1) * 100)}%</b>
               </div>
-              <p className="dx__note">Produtos, preços e jornada ilustrativos. O cartão é digitado uma vez só, no checkout.</p>
+              <p className="dx__note">{copy.simulation}</p>
             </aside>
           </div>
         </div>

@@ -1,5 +1,7 @@
 "use client";
 
+import { useCatalogHomeCopy } from "../CatalogHomeTranslations";
+import { getCatalogPageUi } from "@/lib/catalog/page-ui";
 import { useEffect, useRef } from "react";
 import { checkoutMarkets } from "@/lib/catalog/checkout-examples";
 import type { CheckoutCountryCode } from "./CheckoutMethods";
@@ -8,6 +10,7 @@ const radians = Math.PI / 180;
 const markers = Object.values(checkoutMarkets).map(({ ll }) => ({ location: ll, size: .045 }));
 
 export function GlobeCanvas({ code, spinning }: { code: CheckoutCountryCode; spinning: boolean }) {
+  const { locale } = useCatalogHomeCopy();
   const canvas = useRef<HTMLCanvasElement>(null);
   const motion = useRef({ code, spinning, dragStart: null as number | null, dragAngle: 0, rotation: 0 });
   useEffect(() => {
@@ -84,7 +87,7 @@ export function GlobeCanvas({ code, spinning }: { code: CheckoutCountryCode; spi
   }
 
   return (
-    <canvas id="globe" ref={canvas} aria-label="Globo com os países atendidos"
+    <canvas id="globe" ref={canvas} aria-label={getCatalogPageUi(locale).globeLabel}
       onPointerDown={(event) => {
         motion.current.dragStart = event.clientX;
         event.currentTarget.setPointerCapture(event.pointerId);

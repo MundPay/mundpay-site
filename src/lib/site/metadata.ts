@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { z } from "zod";
 import type { SiteLocale } from "./locales";
 import { defaultSeo, routeSeoByPath } from "./route-seo";
-import { homeLanguagePaths, type SiteRoute } from "./routes";
+import { getCanonicalSitePath, homeLanguagePaths, isHelpOrLegalRoute, type SiteRoute } from "./routes";
 
 export const siteUrl = new URL(z.string().url().default("https://mundpay.com").parse(process.env.SITE_URL)).origin;
 export const homeLanguageUrls = Object.fromEntries(
@@ -21,12 +21,20 @@ const openGraphLocales: Record<SiteLocale, string> = { "pt-BR": "pt_BR", en: "en
 export function getRouteSeo(pathname: string, route: SiteRoute, locale: SiteLocale) {
   const key = pathname.toLowerCase().replace(/^\/(?:en|pt|es)(?=\/|$)/, "") || "/";
   const seo = routeSeoByPath[key] ?? routeSeoByPath[route.path] ?? defaultSeo;
+  if (route.path === "/seller-agreement" && locale === "pt-BR") {
+    return {
+      ...seo,
+      title: "Contrato do Vendedor | Mundpay",
+      description: "Consulte o Contrato do Vendedor e as responsabilidades de quem vende pela Mundpay.",
+    };
+  }
   return route.kind === "bridge" ? { ...seo, description: bridgeDescriptions[locale] } : seo;
 }
 
 export function createPageMetadata(pathname: string, route: SiteRoute, locale: SiteLocale): Metadata {
   const seo = getRouteSeo(pathname, route, locale);
-  const canonical = new URL(seo.path, siteUrl).href;
+  const canonicalPath = isHelpOrLegalRoute(route) ? getCanonicalSitePath(route, locale) : seo.path;
+  const canonical = new URL(canonicalPath, siteUrl).href;
 
   return {
     title: seo.title,

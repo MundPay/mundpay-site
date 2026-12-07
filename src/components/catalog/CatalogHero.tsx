@@ -2,6 +2,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { Fragment, type CSSProperties } from "react";
 import { contactHref, groupHref } from "@/lib/catalog/links";
+import type { SiteLocale } from "@/lib/site/locales";
+import { localizeHref } from "@/lib/site/routes";
+import { getCatalogPageUi } from "@/lib/catalog/page-ui";
 import { catalogGroupLabels } from "@/lib/catalog/pages";
 import type { CatalogEntry, PaymentMethod } from "@/lib/catalog/types";
 import { BrandMark } from "./BrandMark";
@@ -25,8 +28,10 @@ type HeroContent = Pick<CatalogEntry, "name" | "group" | "eyebrow" | "heading" |
   breadcrumbs?: readonly (readonly [label: string, href: string])[];
 };
 
-export function CatalogHero({ entry }: { entry: HeroContent }) {
-  const breadcrumbs = entry.breadcrumbs ?? [[catalogGroupLabels[entry.group], groupHref(entry.group)]];
+export function CatalogHero({ entry, locale, groupLabel }: { entry: HeroContent; locale?: SiteLocale; groupLabel?: string }) {
+  const copy = getCatalogPageUi(locale ?? "pt-BR");
+  const link = (href: string) => locale ? localizeHref(href, locale) : href;
+  const breadcrumbs = entry.breadcrumbs ?? [[groupLabel ?? catalogGroupLabels[entry.group], groupHref(entry.group)]];
   const lines = entry.heading.map((line) => line.split(" "));
   const delay = 80 + (lines[0].length + lines[1].length) * 55;
   const action = <><span>{entry.cta}</span><Arrow /></>;
@@ -37,10 +42,10 @@ export function CatalogHero({ entry }: { entry: HeroContent }) {
         <div className="hero__grain" />
       </div>
       <div className="wrap phero__in">
-        <nav className="crumbs blur-in" style={animationDelay(0)} aria-label="Você está em">
-          <Link prefetch={false} href="/">Mundpay</Link><i aria-hidden="true">/</i>
+        <nav className="crumbs blur-in" style={animationDelay(0)} aria-label={copy.breadcrumb}>
+          <Link prefetch={false} href={link("/")}>Mundpay</Link><i aria-hidden="true">/</i>
           {breadcrumbs.map(([label, href]) => (
-            <Fragment key={href}><Link prefetch={false} href={href}>{label}</Link><i aria-hidden="true">/</i></Fragment>
+            <Fragment key={href}><Link prefetch={false} href={link(href)}>{label}</Link><i aria-hidden="true">/</i></Fragment>
           ))}
           <span aria-current="page">{entry.name}</span>
         </nav>
@@ -66,11 +71,11 @@ export function CatalogHero({ entry }: { entry: HeroContent }) {
         <p className="hero__sub blur-in" style={animationDelay(delay + 40)}>{entry.introduction}</p>
         <div className="hero__cta blur-in" style={animationDelay(delay + 110)}>
           {entry.ctaHref && entry.ctaHref !== "#criar" ? (
-            <a href={entry.ctaHref === "#contato" ? contactHref : entry.ctaHref} className="btn btn--lima btn--glint">{action}</a>
+            <a href={entry.ctaHref === "#contato" ? contactHref : link(entry.ctaHref)} className="btn btn--lima btn--glint">{action}</a>
           ) : (
             <CatalogSignup className="btn btn--lima btn--glint">{action}</CatalogSignup>
           )}
-          <a href="#demo" className="btn btn--ghost"><span>Ver em ação</span><Arrow down /></a>
+          <a href="#demo" className="btn btn--ghost"><span>{copy.demo}</span><Arrow down /></a>
         </div>
         <dl className="facts blur-in" style={animationDelay(delay + 180)}>
           {entry.facts.map(([value, label]) => (

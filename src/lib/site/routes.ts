@@ -12,7 +12,7 @@ export type SiteRoute = {
 
 const home: SiteRoute = { kind: "home", path: "/" };
 const internationalLocales = [...languages, "es"] as const;
-const portugueseOnly = [defaultLanguage] as const;
+const portugueseOnly = ["pt-BR"] as const;
 const campaign: SiteRoute = { kind: "campaign", path: "/lp" };
 const bridge: SiteRoute = { kind: "bridge", path: "/bridge" };
 const diagnostic: SiteRoute = { kind: "diagnostic", path: "/diagnostico" };
@@ -64,8 +64,14 @@ for (const path of paymentMethodPaths) publicPaths.set(path, { kind: "paymentMet
 const comparisonPaths = comparisonSlugs.map(comparisonPath);
 for (const path of comparisonPaths) publicPaths.set(path, { kind: "comparison", path });
 
+const documentSitemapPaths = [help, ...documents].flatMap((route) =>
+  getRouteLocales(route).map((locale) => getCanonicalSitePath(route, locale)),
+);
+
 export const sitemapPaths = [
-  home.path, help.path, ...documents.map(({ path }) => path), ...catalogPaths, ...marketPaths, ...paymentMethodPaths, ...comparisonPaths,
+  home.path, ...documentSitemapPaths,
+  ...[...catalogPaths, ...marketPaths, ...paymentMethodPaths, ...comparisonPaths]
+    .flatMap((path) => Object.values(catalogLanguagePaths(path))),
 ];
 
 export const homeLanguagePaths = {
@@ -75,29 +81,45 @@ export const homeLanguagePaths = {
   es: prefixLocalePath(home.path, "es"),
 };
 
+export function catalogLanguagePaths(path: string) {
+  return {
+    "pt-BR": prefixLocalePath(path, "pt-BR"),
+    en: prefixLocalePath(path, "en"),
+    es: prefixLocalePath(path, "es"),
+  };
+}
+
 export function resolveSiteRoute(pathname: string) {
   const { path, locale } = splitLocalePath(pathname.toLowerCase());
   const route = publicPaths.get(path.replace(/\/+$/, "") || "/");
-  return route && (!locale || (route.kind !== "diagnostic" && !isCatalogRoute(route) && getRouteLocales(route).includes(locale)))
-    ? route
-    : undefined;
+  return route && (locale !== "es" || getRouteLocales(route).includes(locale)) ? route : undefined;
 }
 
-export function isCatalogRoute(route: SiteRoute | undefined) {
+export function isHelpOrLegalRoute(route: SiteRoute) {
+  return route.kind === "help" || route.kind === "legal";
+}
+
+export function isCatalogRoute(route: SiteRoute | undefined): route is SiteRoute & { kind: "catalog" | "market" | "paymentMethod" | "comparison" } {
   return route?.kind === "catalog" || route?.kind === "market" || route?.kind === "paymentMethod" || route?.kind === "comparison";
 }
 
 export function getRouteLocales(route: SiteRoute): readonly SiteLocale[] {
-  if (route.kind === "home" || route.kind === "bridge") return internationalLocales;
-  if (route.kind === "diagnostic" || isCatalogRoute(route)) return portugueseOnly;
+  if (route.kind === "home" || route.kind === "bridge" || isCatalogRoute(route)) return internationalLocales;
+  if (route.kind === "diagnostic") return portugueseOnly;
   return languages;
 }
 
 export function getLocalizedPath(route: SiteRoute, locale: SiteLocale) {
-  if (route.kind === "diagnostic" || isCatalogRoute(route)) return route.path;
-  const language = getRouteLocales(route).includes(locale) ? locale : defaultLanguage;
+  const supportedLocales = getRouteLocales(route);
+  const language = supportedLocales.includes(locale) ? locale : supportedLocales[0] ?? defaultLanguage;
   const path = language === "es" ? route.path : route.alternate?.[language] ?? route.path;
   return prefixLocalePath(path, language);
+}
+
+export function getCanonicalSitePath(route: SiteRoute, locale: SiteLocale) {
+  if (!isCatalogRoute(route) && !isHelpOrLegalRoute(route)) return route.path;
+
+  return getLocalizedPath(route, locale);
 }
 
 export function localizeHref(href: string, locale: SiteLocale) {
@@ -105,5 +127,7 @@ export function localizeHref(href: string, locale: SiteLocale) {
   const path = suffixIndex < 0 ? href : href.slice(0, suffixIndex);
   if (!path.startsWith("/") || path.startsWith("//")) return href;
   const route = resolveSiteRoute(path);
-  return route ? getLocalizedPath(route, locale) + (suffixIndex < 0 ? "" : href.slice(suffixIndex)) : href;
+  if (!route) return href;
+  const destination = getRouteLocales(route).length === 1 ? route.path : getLocalizedPath(route, locale);
+  return destination + (suffixIndex < 0 ? "" : href.slice(suffixIndex));
 }

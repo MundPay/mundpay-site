@@ -6,6 +6,7 @@ import Image from "next/image";
 import { Fragment, useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { blogHref, contactHref, helpHref, loginHref, ordersHref } from "@/lib/catalog/links";
 import { markets, paymentMethods, regions } from "@/lib/catalog/markets";
+import { localizedPaymentMethodName } from "@/lib/catalog/page-ui";
 import { marketPath, paymentMethodPath } from "@/lib/catalog/paths";
 import { catalogBySlug, catalogGroupLabels } from "@/lib/catalog/pages";
 import type { CatalogGroup } from "@/lib/catalog/types";
@@ -101,9 +102,12 @@ export function CatalogNav({ slug, locale, languageLinks }: { slug: string; loca
   const matchingMarkets = markets.filter((market) =>
     !query || normalize([marketDisplayName(market, details), market.name, market.currency, ...market.codes, ...market.methods].join(" ")).includes(query));
   const matchingMethods = query
-    ? paymentMethods.filter(({ name }) => normalize(name).includes(query)).map(({ name, slug }) => [name, slug])
+    ? paymentMethods
+      .filter((method) => normalize(method.name + " " + localizedPaymentMethodName(method, locale)).includes(query))
+      .map((method) => [localizedPaymentMethodName(method, locale), method.slug])
     : popularMethods;
   const current = "/" + slug;
+  const link = (href: string) => localizeHref(href, locale);
 
   const cancelClose = useCallback(() => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
@@ -198,13 +202,13 @@ export function CatalogNav({ slug, locale, languageLinks }: { slug: string; loca
       <header className={"nav" + (panel || sheet ? " is-open" : "")} ref={header}
         onMouseEnter={cancelClose} onMouseLeave={() => { closeTimer.current = setTimeout(closePanels, 160); }}>
         <div className="nav__bar">
-          <Link prefetch={false} className="nav__logo" href={localizeHref("/", locale)} aria-label={localized.homeLabel}><Image src="/assets/catalog/brand/logo-cream.svg" alt="Mundpay" width={130} height={23} /></Link>
+          <Link prefetch={false} className="nav__logo" href={link("/")} aria-label={localized.homeLabel}><Image src="/assets/catalog/brand/logo-cream.svg" alt="Mundpay" width={130} height={23} /></Link>
           <nav className="nav__menu" aria-label={localized.mainNavigation} ref={menu}>
             <span className="nav__ink" style={{ width: ink.width, opacity: ink.width ? 1 : 0, transform: "translate(" + ink.left + "px,-50%)" }} aria-hidden="true" />
             {menuButton("produto")}
             {menuButton("global")}
             {[["/taxas", localized.fees], ["/awards", "Awards"], [slug ? "/awards#sellers" : "#sellers", "Sellers"]].map(([href, text]) => (
-              <a className="nav__item" href={href} aria-current={currentPage(href)} key={text}
+              <a className="nav__item" href={link(href)} aria-current={currentPage(href)} key={text}
                 onMouseEnter={(event) => { setPanel(null); moveInk(event.currentTarget); }}>{text}</a>
             ))}
             {menuButton("empresa")}
@@ -235,7 +239,7 @@ export function CatalogNav({ slug, locale, languageLinks }: { slug: string; loca
                     {slugs.map((key, index) => {
                       const entry = catalogBySlug.get(key);
                       return entry && (
-                        <Link prefetch={false} key={key} href={"/" + key} aria-current={currentPage("/" + key)} style={{ "--k": index } as CSSProperties}>
+                        <Link prefetch={false} key={key} href={link("/" + key)} aria-current={currentPage("/" + key)} style={{ "--k": index } as CSSProperties}>
                           <b>{details?.entries[key]?.[0] ?? entry.name}</b><span>{details?.entries[key]?.[1] ?? entry.summary}</span>
                         </Link>
                       );
@@ -243,7 +247,7 @@ export function CatalogNav({ slug, locale, languageLinks }: { slug: string; loca
                   </Fragment>
                 ))}
                 {column[0][0] === "integrate" && (
-                  <Link prefetch={false} className="mega__feature" href="/awards">
+                  <Link prefetch={false} className="mega__feature" href={link("/awards")}>
                     {panel === "produto" && <video src="/assets/catalog/media/globe-540.mp4" muted loop autoPlay playsInline preload="none" aria-hidden="true" />}
                     <span className="serif">— Mundpay Awards —</span><b>{localized.awardTeaser}</b><i>{localized.viewAwards + " "}<span aria-hidden="true">→</span></i>
                   </Link>
@@ -251,7 +255,7 @@ export function CatalogNav({ slug, locale, languageLinks }: { slug: string; loca
               </div>
             ))}
           </div>
-          <div className="mega__foot"><span>{localized.everythingIncluded}</span><Link prefetch={false} href="/taxas">{localized.viewFees + " "}<span aria-hidden="true">→</span></Link></div>
+          <div className="mega__foot"><span>{localized.everythingIncluded}</span><Link prefetch={false} href={link("/taxas")}>{localized.viewFees + " "}<span aria-hidden="true">→</span></Link></div>
         </div>
         <div className={"mega" + (panel === "global" ? " show" : "")} id="catalog-menu-global" hidden={panel !== "global"}>
           <div className="mega__search">
@@ -264,7 +268,7 @@ export function CatalogNav({ slug, locale, languageLinks }: { slug: string; loca
               return items.length > 0 && (
                 <div key={key}><p className="mcol__h">{details?.regions[key] ?? name}</p>
                   {items.map((market) => (
-                    <Link prefetch={false} className="mcountry" href={marketPath(market.slug)} aria-current={currentPage(marketPath(market.slug))} key={market.slug} onClick={closePanels}>
+                    <Link prefetch={false} className="mcountry" href={link(marketPath(market.slug))} aria-current={currentPage(marketPath(market.slug))} key={market.slug} onClick={closePanels}>
                       <Flag code={market.flag} />{marketDisplayName(market, details)}<small>{market.currency}</small>
                     </Link>
                   ))}
@@ -273,20 +277,20 @@ export function CatalogNav({ slug, locale, languageLinks }: { slug: string; loca
             })}
             {matchingMethods.length > 0 && (
               <div><p className="mcol__h">{localized.localMethods}</p>
-                {matchingMethods.map(([name, id]) => <Link prefetch={false} className="mcountry" href={paymentMethodPath(id)} aria-current={currentPage(paymentMethodPath(id))} key={id} onClick={closePanels}>{name}</Link>)}
-                <Link prefetch={false} className="mcountry mcountry--all" href="/metodos-de-pagamento">{localized.allMethods}</Link>
+                {matchingMethods.map(([name, id]) => <Link prefetch={false} className="mcountry" href={link(paymentMethodPath(id))} aria-current={currentPage(paymentMethodPath(id))} key={id} onClick={closePanels}>{name}</Link>)}
+                <Link prefetch={false} className="mcountry mcountry--all" href={link("/metodos-de-pagamento")}>{localized.allMethods}</Link>
               </div>
             )}
             {!matchingMarkets.length && !matchingMethods.length && (
               <p className="mega__empty">{localized.noMarketsPrefix}{search}{localized.noMarketsSuffix + " "}<a href={contactHref} className="lima">{localized.talkToTeam}</a>.</p>
             )}
           </div>
-          <div className="mega__foot"><span>{localized.globalReach}</span><Link prefetch={false} href="/cobertura">{localized.exploreGlobe + " "}<span aria-hidden="true">→</span></Link></div>
+          <div className="mega__foot"><span>{localized.globalReach}</span><Link prefetch={false} href={link("/cobertura")}>{localized.exploreGlobe + " "}<span aria-hidden="true">→</span></Link></div>
         </div>
         <div className={"mega" + (panel === "empresa" ? " show" : "")} id="catalog-menu-empresa" hidden={panel !== "empresa"}>
           <div className="mega__grid mega__grid--empresa">
             {companyLinks.map(([href, title, description], index) => (
-              <a className="mega__card" href={localizeHref(href, locale)} aria-current={currentPage(href)} key={title} style={{ "--k": index } as CSSProperties}>
+              <a className="mega__card" href={link(href)} aria-current={currentPage(href)} key={title} style={{ "--k": index } as CSSProperties}>
                 <b>{title}</b><span>{description}</span>
                 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6" /></svg>
               </a>
@@ -297,15 +301,15 @@ export function CatalogNav({ slug, locale, languageLinks }: { slug: string; loca
           onClick={(event) => { if (event.target instanceof Element && event.target.closest("a")) setSheet(false); }}>
           <details><summary>{localized.product}</summary>
             {productColumns.flatMap((column) => column.flatMap(([, slugs]) => slugs)).map((key) => (
-              <Link prefetch={false} key={key} href={"/" + key} aria-current={currentPage("/" + key)}>{details?.entries[key]?.[0] ?? catalogBySlug.get(key)?.name}</Link>
+              <Link prefetch={false} key={key} href={link("/" + key)} aria-current={currentPage("/" + key)}>{details?.entries[key]?.[0] ?? catalogBySlug.get(key)?.name}</Link>
             ))}
-            <Link prefetch={false} href="/checkout#segmentos">{localized.whoItIsFor}</Link>
+            <Link prefetch={false} href={link("/checkout#segmentos")}>{localized.whoItIsFor}</Link>
           </details>
-          <details><summary>Global</summary><Link prefetch={false} href="/cobertura#paises">{localized.exploreCountries}</Link><Link prefetch={false} href="/metodos-de-pagamento">{localized.paymentMethods}</Link></details>
+          <details><summary>Global</summary><Link prefetch={false} href={link("/cobertura#paises")}>{localized.exploreCountries}</Link><Link prefetch={false} href={link("/metodos-de-pagamento")}>{localized.paymentMethods}</Link></details>
           {[["/taxas", localized.fees], ["/performance", localized.performance], ["/awards", "Awards"], [slug ? "/awards#sellers" : "#sellers", "Sellers"]].map(([href, label]) => (
-            <a key={label} href={href} aria-current={currentPage(href)}>{label}</a>
+            <a key={label} href={link(href)} aria-current={currentPage(href)}>{label}</a>
           ))}
-          <details><summary>{localized.company}</summary>{companyLinks.map(([href, label]) => <a key={label} href={localizeHref(href, locale)}>{label}</a>)}</details>
+          <details><summary>{localized.company}</summary>{companyLinks.map(([href, label]) => <a key={label} href={link(href)}>{label}</a>)}</details>
           {languageLinks.length > 0 && <details><summary>{localized.language}</summary><ul className="catalog-sheet-languages"><LanguageLinks links={languageLinks} locale={locale} close={() => setSheet(false)} /></ul></details>}
           <a href={ordersHref}>{localized.buyerArea}</a><a href={loginHref}>{localized.logIn}</a>
           <CatalogSignup className="btn btn--lima">{localized.createFreeAccount}</CatalogSignup>

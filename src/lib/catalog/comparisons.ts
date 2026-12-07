@@ -1,3 +1,5 @@
+import type { SiteLocale } from "@/lib/site/locales";
+
 type CardFee = { rate: number; fixed: number };
 
 export const mundpayCardFee = { rate: 7.99, fixed: 1.5 };
@@ -33,19 +35,26 @@ export type ComparisonSlug = keyof typeof comparisonPlatforms;
 export const comparisonSlugs = Object.keys(comparisonPlatforms) as ComparisonSlug[];
 
 const comparisonSlugSet = new Set<string>(comparisonSlugs);
-const real = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const locales: SiteLocale[] = ["pt-BR", "en", "es"];
+const moneyFormatters = new Map(locales.map((locale) => [
+  locale, new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+]));
+const rateFormatters = new Map(locales.map((locale) => [
+  locale, new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }),
+]));
 
 export function isComparisonSlug(slug: string): slug is ComparisonSlug {
   return comparisonSlugSet.has(slug);
 }
 
-export function formatReais(amount: number, whole = false) {
-  const number = real.format(amount);
+export function formatReais(amount: number, whole = false, locale: SiteLocale = "pt-BR") {
+  const number = moneyFormatters.get(locale)!.format(amount);
   return "R$ " + (whole && Number.isInteger(amount) ? number.slice(0, -3) : number);
 }
 
-export function formatCardFee({ rate, fixed }: CardFee) {
-  return String(rate).replace(".", ",") + "% + " + formatReais(fixed);
+export function formatCardFee({ rate, fixed }: CardFee, locale: SiteLocale = "pt-BR") {
+  const rateText = rateFormatters.get(locale)!.format(rate) + (locale === "es" ? " %" : "%");
+  return rateText + " + " + formatReais(fixed, false, locale);
 }
 
 export function compareCardSale(price: number, competitor: CardFee) {

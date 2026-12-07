@@ -1,15 +1,9 @@
 /* eslint-disable @next/next/no-img-element -- Report rows use fixed-size illustrative flags. */
+import { useCatalogHomeCopy, useCatalogDemoCopy } from "../CatalogHomeTranslations";
 import { reportMetrics, type ReportMetricKey } from "./reportMetrics";
 import { formatMoney } from "./fees";
 
-const format = (value: number) => Math.round(value).toLocaleString("pt-BR");
-const usd = (value: number) => formatMoney(value, "USD", 0);
-const approval = (value: number) => value.toLocaleString("pt-BR") + "%";
-const chartRows = {
-  countries: [["Estados Unidos", 51600, "us"], ["México", 35020, "mx"], ["Portugal", 25800, "pt"], ["Brasil", 22120, "br"], ["Espanha", 16590, "es"], ["Colômbia", 12900, "co"]],
-  methods: [["Pix", 98.9], ["Apple Pay", 98.6], ["MB WAY", 98.1], ["SPEI", 97.2], ["Cartão", 95.8], ["OXXO", 91.4]],
-  currencies: [["USD · dólar", 75570], ["EUR · euro", 42390], ["MXN · peso", 35020], ["BRL · real", 22120], ["COP · peso", 9220]],
-} as const;
+
 const affiliates = [["Diego R.", "mx", 142], ["Sofía L.", "co", 96], ["Mark T.", "us", 71], ["Inês C.", "pt", 58]] as const;
 
 function seriesPath(values: readonly number[], width: number, height: number, max: number, baseline = 0) {
@@ -18,6 +12,16 @@ function seriesPath(values: readonly number[], width: number, height: number, ma
 }
 
 function MetricBody({ metric, days }: { metric: ReportMetricKey; days: number }) {
+  const copy = useCatalogDemoCopy("reportCard");
+  const { locale } = useCatalogHomeCopy();
+  const format = (value: number) => Math.round(value).toLocaleString(locale);
+  const usd = (value: number) => formatMoney(value, "USD", 0, locale);
+  const approval = (value: number) => value.toLocaleString(locale) + "%";
+  const chartRows = {
+    countries: [[copy.unitedStates, 51600, "us"], [copy.mexico, 35020, "mx"], ["Portugal", 25800, "pt"], [copy.brazil, 22120, "br"], [copy.spain, 16590, "es"], [copy.colombia, 12900, "co"]],
+    methods: [["Pix", 98.9], ["Apple Pay", 98.6], ["MB WAY", 98.1], ["SPEI", 97.2], [copy.card, 95.8], ["OXXO", 91.4]],
+    currencies: [[copy.usd, 75570], [copy.eur, 42390], [copy.mxn, 35020], [copy.brl, 22120], [copy.cop, 9220]],
+  } as const;
   const multiplier = days / 30;
   if (metric === "countries" || metric === "methods" || metric === "currencies") {
     const rows = chartRows[metric];
@@ -44,7 +48,7 @@ function MetricBody({ metric, days }: { metric: ReportMetricKey; days: number })
     const main = seriesPath(international, 600, 170, max, recurring ? 28 : 0);
     return (
       <div className="ln">
-        {recurring ? <p className="rw__v">US$ 48.920 <span className="rw__d">▲ 4,5% no mês</span></p> :
+        {recurring ? <p className="rw__v">{copy.revenue + " "}<span className="rw__d">{copy.monthlyChange}</span></p> :
           <div className="ln__lg"><span><i style={{ background: "var(--s1)" }} />Internacional</span><span><i style={{ background: "var(--s2)" }} />Brasil</span></div>}
         <svg viewBox="0 0 600 180" preserveAspectRatio="none" aria-hidden="true">
           <g className="g">{[15, 90, 165].map((y) => <line key={y} x1={0} x2={600} y1={y} y2={y} />)}</g>
@@ -56,14 +60,14 @@ function MetricBody({ metric, days }: { metric: ReportMetricKey; days: number })
   }
 
   if (metric === "funnel") {
-    const steps = [["Visitas", 18400], ["Checkout", 2246], ["Aprovado", 1078], ["Upsell", 334]] as const;
+    const steps = [[copy.visits, 18400], ["Checkout", 2246], ["Aprovado", 1078], ["Upsell", 334]] as const;
     return <div className="fnl">{steps.map(([label, value]) => <div key={label}><b>{format(value * multiplier)}</b><i style={{ height: Math.max(3, value / 18400 * 100) + "%" }} />{label}</div>)}</div>;
   }
 
   if (metric === "affiliates") {
     return (
       <table className="tb">
-        <thead><tr><th scope="col">Afiliado</th><th scope="col">Vendas</th><th scope="col">Comissão</th></tr></thead>
+        <thead><tr><th scope="col">{copy.affiliate}</th><th scope="col">{copy.sales}</th><th scope="col">{copy.commission}</th></tr></thead>
         <tbody>{affiliates.map(([name, code, sales]) => (
           <tr key={name}><td><img src={"/assets/catalog/flags/" + code + ".svg"} alt="" />{name}</td><td>{format(sales * multiplier)}</td><td>{usd(sales * multiplier * 74.25)}</td></tr>
         ))}</tbody>
@@ -74,8 +78,8 @@ function MetricBody({ metric, days }: { metric: ReportMetricKey; days: number })
   const values = {
     revenue: [usd(184320 * multiplier), "12,4%"],
     sales: [format(1284 * multiplier), "8,1%"],
-    ticket: [formatMoney(143.55 + (days - 30) * .04, "USD"), "3,9%"],
-    refunds: ["1,8%", "0,4 p.p."],
+    ticket: [formatMoney(143.55 + (days - 30) * .04, "USD", undefined, locale), "3,9%"],
+    refunds: ["1,8%", copy.approvalIncrease],
     marketplace: [usd(31870 * multiplier), "27%"],
   };
   const [value, change] = values[metric];
@@ -85,8 +89,8 @@ function MetricBody({ metric, days }: { metric: ReportMetricKey; days: number })
   return (
     <>
       <p className="rw__v">{value}</p>
-      <span className="rw__d">{metric === "refunds" ? "▼" : "▲"} {change} <span>vs. período anterior</span></span>
-      {metric === "marketplace" ? <p className="fine">{format(214 * multiplier)} vendas orgânicas, sem anúncio</p> : (
+      <span className="rw__d">{metric === "refunds" ? "▼" : "▲"} {change} <span>{copy.priorPeriod}</span></span>
+      {metric === "marketplace" ? <p className="fine">{format(214 * multiplier)}{" " + copy.organicSales}</p> : (
         <svg className="rw__spark" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
           <path className="ar" d={path + " L100,32 L0,32 Z"} /><path d={path} />
         </svg>
@@ -96,10 +100,11 @@ function MetricBody({ metric, days }: { metric: ReportMetricKey; days: number })
 }
 
 export function ReportCard({ metric, days }: { metric: ReportMetricKey; days: number }) {
+  const copy = useCatalogDemoCopy("reportsDemo");
   const definition = reportMetrics[metric];
   return (
     <article className={"rw rw--" + definition.columns}>
-      <div className="rw__h"><b>{definition.label}</b><span>{days} dias</span></div>
+      <div className="rw__h"><b>{copy.metrics[metric]}</b><span>{days} dias</span></div>
       <MetricBody metric={metric} days={days} />
     </article>
   );

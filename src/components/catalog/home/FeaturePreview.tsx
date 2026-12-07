@@ -12,7 +12,7 @@ function Roll({ values }: { values: string[] }) {
 }
 
 export function FeaturePreview({ slug, icon }: { slug: string; icon: string }) {
-  const localized = useCatalogHomeCopy().sections.featurePreview;
+  const { featurePreview: localized, fees } = useCatalogHomeCopy().sections;
   switch (slug) {
     case "checkout":
       return <div className="vz-ck">
@@ -34,7 +34,7 @@ export function FeaturePreview({ slug, icon }: { slug: string; icon: string }) {
     case "seguranca":
       return <div className="vz-sh"><span className="vz-sh__ic"><CatalogIcon name={icon} /></span><span className="vz-sh__l"><em>{localized.risk}</em><b /></span><span className="vz-roll vz-sh__t">{["analisando…", "baixo · aprovada", "analisando…", "alto · barrada", "analisando…"].map((label, index) => <i key={index}>{label}</i>)}</span></div>;
     case "taxas":
-      return <div className="vz-tx"><b>9,90%</b><span>+ US$ 0,50</span><small>{localized.noMonthlyFee}</small></div>;
+      return <div className="vz-tx"><b>{fees.internationalRate}</b><span>{fees.internationalFixedFee}</span><small>{localized.noMonthlyFee}</small></div>;
     case "assinaturas":
       return <div className="vz-sub">{Array.from({ length: 12 }, (_, index) => <i key={index} style={{ "--i": index } as CSSProperties} />)}<b>{localized.month + " "}<Roll values={["3", "4", "5"]} />{localized.outOfTwelve}</b></div>;
     case "area-de-membros":

@@ -3,6 +3,7 @@
 import { useCatalogHomeCopy } from "@/components/catalog/CatalogHomeTranslations";
 import Image from "next/image";
 import Link from "next/link";
+import { localizeHref } from "@/lib/site/routes";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import type { CentralSearchItem } from "@/lib/catalog/central-search";
@@ -32,7 +33,7 @@ function ResultIcon({ item }: { item: CentralSearchItem }) {
 }
 
 export function CentralSearch({ index, suggestions }: { index: CentralSearchItem[]; suggestions: readonly (readonly [string, string])[] }) {
-  const localized = useCatalogHomeCopy().sections.search;
+  const { sections: { search: localized }, locale } = useCatalogHomeCopy();
   const examples = [localized.mexico, "Apple Pay", localized.subscription, "Portugal", localized.cardDeclined, "UPI", "order bump", localized.japan, "Hotmart", "OXXO"];
   const exampleCount = examples.length;
   const router = useRouter();
@@ -113,7 +114,7 @@ export function CentralSearch({ index, suggestions }: { index: CentralSearchItem
     }
     if (event.key === "Enter" && open && results[active]) {
       event.preventDefault();
-      router.push(results[active].href);
+      router.push(localizeHref(results[active].href, locale));
     }
   }
 
@@ -142,7 +143,7 @@ export function CentralSearch({ index, suggestions }: { index: CentralSearchItem
         <p className="cxs__foot"><span><kbd>↑</kbd><kbd>↓</kbd>{localized.navigate}</span><span><kbd>Enter</kbd>{localized.open}</span><span><kbd>Esc</kbd>{localized.close}</span></p>
       </div>
       <div className="cxs__sug" aria-label={localized.suggestions}>
-        {suggestions.map(([title, href]) => <Link href={href} prefetch={false} key={href}>{title}</Link>)}
+        {suggestions.map(([title, href]) => <Link href={localizeHref(href, locale)} prefetch={false} key={href}>{title}</Link>)}
       </div>
     </div>
   );
@@ -151,7 +152,7 @@ export function CentralSearch({ index, suggestions }: { index: CentralSearchItem
 function SearchGroup({ title, items, total, results, active, onActivate }: {
   title: string; items: CentralSearchItem[]; total: number; results: CentralSearchItem[]; active: number; onActivate: (index: number) => void;
 }) {
-  const localized = useCatalogHomeCopy().sections.search;
+  const { sections: { search: localized }, locale } = useCatalogHomeCopy();
   return (
     <>
       <li className="cxs__h" role="presentation">{title}{total > items.length && <small>{total}{localized.resultCount}</small>}</li>
@@ -160,7 +161,7 @@ function SearchGroup({ title, items, total, results, active, onActivate }: {
         return (
           <li role="option" key={item.href} id={"central-result-" + position} aria-selected={position === active}
             onPointerMove={() => { if (position !== active) onActivate(position); }}>
-            <Link href={item.href} prefetch={false} tabIndex={-1} onMouseDown={(event) => { if (event.button === 0) event.preventDefault(); }}>
+            <Link href={localizeHref(item.href, locale)} prefetch={false} tabIndex={-1} onMouseDown={(event) => { if (event.button === 0) event.preventDefault(); }}>
               <ResultIcon item={item} />
               <span className="cxs__t"><b>{item.name}</b><small>{item.detail}</small></span><em>{item.group}</em>
             </Link>

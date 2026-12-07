@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { marketCheckoutCopy } from "@/lib/catalog/market-checkout";
 import { paymentMethodPath } from "@/lib/catalog/paths";
+import type { SiteLocale } from "@/lib/site/locales";
+import { localizeHref } from "@/lib/site/routes";
 import type { Market, PaymentMethod } from "@/lib/catalog/types";
 import { BrandMark } from "../BrandMark";
 import { useDemoVisibility } from "../demos/useDemoAutoplay";
@@ -18,6 +20,7 @@ type MarketCheckoutProps = {
   copy: ReturnType<typeof marketCheckoutCopy>;
   methods: CheckoutMethod[];
   fixedMethod: boolean;
+  siteLocale: SiteLocale;
 };
 
 type CheckoutFrame = {
@@ -67,7 +70,7 @@ function Lock() {
   );
 }
 
-export function MarketCheckout({ language, currency, price, copy, methods, fixedMethod }: MarketCheckoutProps) {
+export function MarketCheckout({ language, currency, price, copy, methods, fixedMethod, siteLocale }: MarketCheckoutProps) {
   const { ref, visible } = useDemoVisibility<HTMLDivElement>(.35);
   const [frame, setFrame] = useState(initialFrame);
   const [hovered, setHovered] = useState(false);
@@ -137,7 +140,7 @@ export function MarketCheckout({ language, currency, price, copy, methods, fixed
             if (fixedMethod) {
               return selected
                 ? <span className={className} aria-current="true" key={method.slug}>{label}</span>
-                : <Link prefetch={false} href={paymentMethodPath(method.slug)} className={className} key={method.slug}>{label}</Link>;
+                : <Link prefetch={false} href={localizeHref(paymentMethodPath(method.slug), siteLocale)} className={className} key={method.slug}>{label}</Link>;
             }
             return (
               <button type="button" className={className} aria-pressed={selected} key={method.slug} onClick={() => choose(index)}>

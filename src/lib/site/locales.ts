@@ -1,4 +1,4 @@
-export const defaultLanguage = "pt-BR";
+export const defaultLanguage = "en";
 export const languages = ["pt-BR", "en"] as const;
 export type Language = (typeof languages)[number];
 export type SiteLocale = Language | "es";
@@ -44,6 +44,10 @@ export function resolveLocale(
   const host = hostname.split(":")[0]?.toLowerCase();
   const domainLanguage: Language | undefined = host?.endsWith(".com.br") ? "pt-BR" : host?.endsWith(".com") ? "en" : undefined;
 
-  const candidates = [prefix, normalizeSiteLocale(queryLanguage), domainLanguage, normalizeSiteLocale(savedLanguage)];
-  return candidates.find((locale): locale is SiteLocale => locale !== undefined && supportedLocales.includes(locale)) ?? defaultLanguage;
+  const candidates: (SiteLocale | undefined)[] = [
+    prefix, normalizeSiteLocale(queryLanguage), normalizeSiteLocale(savedLanguage), domainLanguage, defaultLanguage,
+  ];
+  return candidates.find((locale): locale is SiteLocale => locale !== undefined && supportedLocales.includes(locale))
+    ?? supportedLocales[0]
+    ?? defaultLanguage;
 }
