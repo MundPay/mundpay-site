@@ -7,6 +7,7 @@ import { useState, type CSSProperties, type KeyboardEvent } from "react";
 import { featureGroups } from "@/lib/catalog/central-groups";
 import type { CatalogEntry, CatalogGroup } from "@/lib/catalog/types";
 import { Arrow } from "../CatalogHero";
+import { CatalogSignup } from "../CatalogSignup";
 import { useDemoVisibility } from "../demos/useDemoAutoplay";
 import { CatalogIcon } from "./CatalogIcon";
 import { FeaturePreview } from "./FeaturePreview";
@@ -62,11 +63,11 @@ export function FeatureCards({ entries }: { entries: Feature[] }) {
             <span className="cxc__go" aria-hidden="true">{localized.open + " "}<Arrow /></span>
           </Link>
         ))}
-        <a className="cxc cxc--cta rv" href="#criar" hidden={group !== "all"}>
+        <CatalogSignup className="cxc cxc--cta rv" hidden={group !== "all"}>
           <span className="cxc__cta-k">{localized.allInOne}</span>
           <b>{localized.noMonthlyFee}</b>
           <span className="btn btn--lima btn--sm"><span>{localized.signUp}</span><Arrow /></span>
-        </a>
+        </CatalogSignup>
       </div>
     </>
   );

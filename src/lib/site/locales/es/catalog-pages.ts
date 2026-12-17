@@ -1169,13 +1169,13 @@ export const catalogPages = {
     name: "Mundpay Awards",
     summary: "Placas por metas de ventas de US$ 10.000 a US$ 200.000.",
     title: "Mundpay Awards: placas de US$ 10.000 a US$ 200.000 en ventas | Mundpay",
-    description: "Cuatro metas en dólares, cuatro premios. La placa llega a tu casa con dinero real enmarcado. Conoce a quienes ya venden en todo el mundo.",
+    description: "Cuatro metas en dólares, cuatro premios. La placa llega a tu casa con dinero enmarcado. Conoce a quienes ya venden en todo el mundo.",
     eyebrow: "Mundpay Awards",
     heading: [
       "Mundpay Awards.",
       "Las ventas globales tienen su trofeo."
     ],
-    introduction: "Cuatro metas en dólares, cuatro premios. La placa llega a tu casa con dinero real enmarcado, por metas de ventas de US$ 10.000 a US$ 200.000.",
+    introduction: "Cuatro metas en dólares, cuatro premios. La placa llega a tu casa con dinero enmarcado, por metas de ventas de US$ 10.000 a US$ 200.000.",
     facts: [
       ["US$ 10.000", "la primera placa"],
       ["4", "metas"],
@@ -1199,7 +1199,7 @@ export const catalogPages = {
         },
         {
           title: "Recibe tu placa",
-          description: "Llega a tu casa con dinero real enmarcado."
+          description: "Llega a tu casa con dinero enmarcado."
         }
       ]
     }

@@ -144,7 +144,7 @@ export function CheckoutHero({ home = false, extra, entry }: { home?: boolean; e
           </h1>
           <p className="hero__sub blur-in" style={{"--d":"520ms"} as CSSProperties}>{content.introduction}</p>
           <div className="hero__cta blur-in" style={{"--d":"600ms"} as CSSProperties}>
-            <CatalogSignup href={home ? "#criar" : undefined} className="btn btn--lima btn--glint">
+            <CatalogSignup className="btn btn--lima btn--glint">
               <span>{content.cta}</span>
               <svg className="arr" viewBox="0 0 14 10" aria-hidden="true">
                 <path d="M1 5h12M9 1l4 4-4 4" />

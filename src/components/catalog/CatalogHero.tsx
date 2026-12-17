@@ -70,7 +70,7 @@ export function CatalogHero({ entry, locale, groupLabel }: { entry: HeroContent;
         </h1>
         <p className="hero__sub blur-in" style={animationDelay(delay + 40)}>{entry.introduction}</p>
         <div className="hero__cta blur-in" style={animationDelay(delay + 110)}>
-          {entry.ctaHref && entry.ctaHref !== "#criar" ? (
+          {entry.ctaHref ? (
             <a href={entry.ctaHref === "#contato" ? contactHref : link(entry.ctaHref)} className="btn btn--lima btn--glint">{action}</a>
           ) : (
             <CatalogSignup className="btn btn--lima btn--glint">{action}</CatalogSignup>

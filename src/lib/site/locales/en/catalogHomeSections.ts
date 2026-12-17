@@ -176,7 +176,7 @@ export const catalogHomeSections = {
     approvalRate: "approval rate",
     awardsTitle: "Every border you cross",
     awardsAccent: "earns an award.",
-    awardsDescription: "Four milestones in US dollars, four awards. Each award arrives with real money framed inside.",
+    awardsDescription: "Four milestones in US dollars, four awards. Each award arrives with money framed inside.",
     awardsLink: "See the awards",
     awardAlt: "Plaque",
     milestone: "Milestone",

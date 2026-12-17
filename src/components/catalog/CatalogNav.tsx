@@ -220,7 +220,9 @@ export function CatalogNav({ slug, locale, languageLinks }: { slug: string; loca
               </button>
               <ul className="lang__list" hidden={!languages}><LanguageLinks links={languageLinks} locale={locale} close={() => setLanguages(false)} /></ul>
             </div>}
-            <a className="pill-search" href={ordersHref}><SearchIcon />{localized.buyerArea}</a>
+            <a className="pill-search" href={ordersHref} aria-label={localized.buyerArea} title={localized.buyerArea}>
+              <SearchIcon /><span>{localized.buyerArea}</span>
+            </a>
             <a className="nav__link" href={loginHref}>{localized.logIn}</a>
             <CatalogSignup className="btn btn--lima btn--sm btn--glint">
               <span>{localized.signUp}</span><svg className="arr" viewBox="0 0 14 10" aria-hidden="true"><path d="M1 5h12M9 1l4 4-4 4" /></svg>

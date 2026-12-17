@@ -4,14 +4,14 @@ import type { ComponentProps } from "react";
 import { captureCampaignParams, withCampaignParams } from "@/libs/campaignParams";
 import { signupHref } from "@/lib/catalog/links";
 
-export function CatalogSignup({ href = signupHref, ...props }: ComponentProps<"a">) {
+export function CatalogSignup(props: Omit<ComponentProps<"a">, "href" | "onClick">) {
   return (
     <a
       {...props}
-      href={href}
+      href={signupHref}
       onClick={(event) => {
         captureCampaignParams();
-        if (!href.startsWith("#")) event.currentTarget.href = withCampaignParams(href);
+        event.currentTarget.href = withCampaignParams(signupHref);
       }}
     />
   );

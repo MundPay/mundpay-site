@@ -1565,7 +1565,6 @@ export const catalogEntries: CatalogEntry[] = [
       ]
     ],
     "cta": "Começar a vender global",
-    "ctaHref": "#criar",
     "benefits": {
       "eyebrow": "Por que local",
       "heading": [
@@ -1788,13 +1787,13 @@ export const catalogEntries: CatalogEntry[] = [
     "icon": "trophy",
     "summary": "Placas de US$ 10K a 200K.",
     "title": "Mundpay Awards: placas de US$ 10K a US$ 200K | Mundpay",
-    "description": "Quatro marcos em dólar, quatro prêmios. A placa chega em casa com dinheiro de verdade emoldurado. Conheça quem já vende pelo mapa inteiro.",
+    "description": "Quatro marcos em dólar, quatro prêmios. A placa chega em casa com dinheiro emoldurado. Conheça quem já vende pelo mapa inteiro.",
     "eyebrow": "Mundpay Awards",
     "heading": [
       "Mundpay Awards.",
       "A venda global tem troféu."
     ],
-    "introduction": "Quatro marcos em dólar, quatro prêmios. A placa chega em casa com dinheiro de verdade emoldurado, de US$ 10 mil a US$ 200 mil em vendas.",
+    "introduction": "Quatro marcos em dólar, quatro prêmios. A placa chega em casa com dinheiro emoldurado, de US$ 10 mil a US$ 200 mil em vendas.",
     "facts": [
       [
         "US$ 10K",
@@ -1836,7 +1835,7 @@ export const catalogEntries: CatalogEntry[] = [
         },
         {
           "title": "Receba a placa",
-          "description": "Com dinheiro de verdade emoldurado, na sua casa."
+          "description": "Com dinheiro emoldurado, na sua casa."
         }
       ]
     }

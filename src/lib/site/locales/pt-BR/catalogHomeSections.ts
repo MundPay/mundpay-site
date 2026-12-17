@@ -174,7 +174,7 @@ export const catalogHomeSections = {
     approvalRate: "de aprovação",
     awardsTitle: "Cada fronteira cruzada",
     awardsAccent: "vira uma placa.",
-    awardsDescription: "Quatro marcos em dólar, quatro prêmios. A placa chega em casa com dinheiro de verdade emoldurado.",
+    awardsDescription: "Quatro marcos em dólar, quatro prêmios. A placa chega em casa com dinheiro emoldurado.",
     awardsLink: "Conhecer as placas",
     awardAlt: "Placa",
     milestone: "Marco",

@@ -176,7 +176,7 @@ export const catalogHomeSections = {
     approvalRate: "de aprobación",
     awardsTitle: "Cada frontera que cruzas",
     awardsAccent: "se convierte en un premio.",
-    awardsDescription: "Cuatro hitos en dólares, cuatro premios. Cada placa llega con dinero real enmarcado.",
+    awardsDescription: "Cuatro hitos en dólares, cuatro premios. Cada placa llega con dinero enmarcado.",
     awardsLink: "Ver los premios",
     awardAlt: "Placa",
     milestone: "Hito",

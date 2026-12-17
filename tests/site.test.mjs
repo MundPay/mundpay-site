@@ -193,6 +193,33 @@ test("o diagnóstico aceita PT e redireciona EN enquanto a tradução está pend
   await english.text();
 });
 
+test("a home dá acesso aos pedidos e ao cadastro direto e mantém o texto de Awards nos três idiomas", async (context) => {
+  const { origin } = await startNext(context);
+  for (const [prefix, buyerArea, awardText] of [
+    ["pt", "Comprei pela Mundpay", "dinheiro emoldurado"],
+    ["en", "I bought through Mundpay", "money framed inside"],
+    ["es", "Compré a través de Mundpay", "dinero enmarcado"],
+  ]) {
+    const [home, awards] = await Promise.all(["", "/awards"].map(async (suffix) => {
+      const response = await fetch(origin + "/" + prefix + suffix);
+      assert.equal(response.status, 200);
+      return response.text();
+    }));
+    const buyerLink = home.match(/<a\b[^>]*class="pill-search"[^>]*>/)?.[0];
+    assert.ok(buyerLink?.includes('href="https://orders.mundpay.com/"'), prefix);
+    assert.ok(buyerLink.includes('aria-label="' + buyerArea + '"'), prefix);
+    assert.doesNotMatch(home, /href="#criar"/, prefix);
+    const signup = 'href="https://login.mundpay.com/register"';
+    assert.ok(home.match(/class="hero__cta[^"]*"[^>]*>\s*<a\b[^>]*>/)?.[0].includes(signup), prefix);
+    assert.ok(home.match(/<a\b[^>]*class="[^"]*\bcxc--cta\b[^"]*"[^>]*>/)?.[0].includes(signup), prefix);
+    for (const html of [home, awards]) {
+      assert.ok(html.includes(awardText), prefix);
+      assert.doesNotMatch(html, /dinheiro de verdade emoldurado|real money framed|dinero real enmarcado/i, prefix);
+    }
+    assert.ok(awards.match(/<meta name="description"[^>]*>/)?.[0].includes(awardText), prefix);
+  }
+});
+
 async function assertLocalizedCatalogRoutes(origin, paths) {
   const languages = [["pt", "pt-BR"], ["en", "en"], ["es", "es"]];
   const domain = "https://mundpay.example.test";

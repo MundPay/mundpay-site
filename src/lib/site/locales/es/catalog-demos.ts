@@ -26,7 +26,7 @@ export const catalogDemoCopy = {
   awardsGallery: {
     heading: "Cada frontera cruzada ",
     headingAccent: "se convierte en una placa.",
-    description: "Cuatro metas en dólares, cuatro premios. La placa llega a tu casa con dinero real enmarcado.",
+    description: "Cuatro metas en dólares, cuatro premios. La placa llega a tu casa con dinero enmarcado.",
     firstAlt: "Placa de Mundpay de US$ 10.000 con avión y pasaporte",
     firstMilestone: "Meta 01 · US$ 10.000",
     firstDescription: "La primera venta despegó.",

@@ -24,7 +24,7 @@ export const catalogDemoCopy = {
   awardsGallery: {
     heading: "Cada fronteira cruzada ",
     headingAccent: "vira uma placa.",
-    description: "Quatro marcos em dólar, quatro prêmios. A placa chega em casa com dinheiro de verdade emoldurado.",
+    description: "Quatro marcos em dólar, quatro prêmios. A placa chega em casa com dinheiro emoldurado.",
     firstAlt: "Placa Mundpay de US$ 10 mil com avião e passaporte",
     firstMilestone: "Marco 01 · US$ 10K",
     firstDescription: "A primeira venda que decolou.",

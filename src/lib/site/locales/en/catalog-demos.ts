@@ -26,7 +26,7 @@ export const catalogDemoCopy = {
   awardsGallery: {
     heading: "Every border you cross ",
     headingAccent: "earns a plaque.",
-    description: "Four milestones in US dollars, four awards. The plaque is delivered to your home with real money framed inside.",
+    description: "Four milestones in US dollars, four awards. The plaque is delivered to your home with money framed inside.",
     firstAlt: "Mundpay US$10,000 plaque with an airplane and passport",
     firstMilestone: "Milestone 01 · US$10K",
     firstDescription: "The first sale took flight.",

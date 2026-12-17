@@ -1169,13 +1169,13 @@ export const catalogPages = {
     name: "Mundpay Awards",
     summary: "Plaques for sales milestones from US$10K to US$200K.",
     title: "Mundpay Awards: plaques for US$10K to US$200K in sales | Mundpay",
-    description: "Four milestones in US dollars, four awards. The plaque is delivered to your home with real money framed inside. Meet sellers already reaching buyers around the world.",
+    description: "Four milestones in US dollars, four awards. The plaque is delivered to your home with money framed inside. Meet sellers already reaching buyers around the world.",
     eyebrow: "Mundpay Awards",
     heading: [
       "Mundpay Awards.",
       "Global sales deserve a trophy."
     ],
-    introduction: "Four milestones in US dollars, four awards. The plaque is delivered to your home with real money framed inside, for sales milestones from US$10,000 to US$200,000.",
+    introduction: "Four milestones in US dollars, four awards. The plaque is delivered to your home with money framed inside, for sales milestones from US$10,000 to US$200,000.",
     facts: [
       ["US$10K", "the first plaque"],
       ["4", "milestones"],
@@ -1199,7 +1199,7 @@ export const catalogPages = {
         },
         {
           title: "Get your plaque",
-          description: "Delivered to your home with real money framed inside."
+          description: "Delivered to your home with money framed inside."
         }
       ]
     }
