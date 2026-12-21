@@ -14,6 +14,10 @@ export const offices = [
     flag: "eu",
     text: "MundP Tech OÜ - 17270502 | Address: Harju maakond, Tallinn, Lasnamäe linnaosa, Ruunaoja tn 3, 11415",
   },
+  {
+    flag: "us",
+    text: "Mund USA LLC | EIN: 32-0819366 | Address: 2295 S Hiawassee Rd, Ste 401, Orlando, FL 32835",
+  },
 ] as const;
 
 export const socialLinks = [
