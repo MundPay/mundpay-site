@@ -1,5 +1,6 @@
 export const appStoreHref = "https://apps.apple.com/br/app/mundpay-mobile/id6744820317?l=en-GB";
 export const playStoreHref = "https://play.google.com/store/apps/details?id=com.mundpay.mundpay";
+export const mundUsaOfficeAddress = "2295 S Hiawassee Rd, Ste 401, Orlando, FL 32835";
 
 export const offices = [
   {
@@ -13,6 +14,10 @@ export const offices = [
   {
     flag: "eu",
     text: "MundP Tech OÜ - 17270502 | Address: Harju maakond, Tallinn, Lasnamäe linnaosa, Ruunaoja tn 3, 11415",
+  },
+  {
+    flag: "us",
+    text: `Mund USA LLC | EIN: 32-0819366 | Address: ${mundUsaOfficeAddress}`,
   },
 ] as const;
 

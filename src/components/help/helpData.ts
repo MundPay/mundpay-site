@@ -61,17 +61,4 @@ export const helpStoreLinks = [
   { label: 'Play Store', href: 'https://play.google.com/store/apps/details?id=com.mundpay.mundpay', icon: 'play' },
 ] as const
 
-export const helpOffices = [
-  {
-    flag: 'us',
-    text: 'MUND USA LLC | EIN: 32-0819366 | Address: 1160 HERON SOUND DR STE 50 APOPKA, FL 32703',
-  },
-  {
-    flag: 'us',
-    text: 'MUNDPAY LLC EIN: 36-5099929 | Address: 169 Madison Avenue - New York, NY 10016 US',
-  },
-  {
-    flag: 'eu',
-    text: 'MundP Tech OÜ - 17270502 | Address: Harju maakond, Tallinn, Lasnamäe linnaosa, Ruunaoja tn 3, 11415',
-  },
-] as const
+export { offices as helpOffices } from '@/components/site/footer/footerData'

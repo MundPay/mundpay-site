@@ -1,7 +1,7 @@
 import { catalogHomeSections, type CatalogHomeSections } from "@/lib/site/locales/pt-BR/catalogHomeSections";
 import Image from "next/image";
 import { FooterSocialLink } from "@/components/site/footer/FooterSocialLink";
-import { appStoreHref, playStoreHref, socialLinks } from "@/components/site/footer/footerData";
+import { appStoreHref, mundUsaOfficeAddress, playStoreHref, socialLinks } from "@/components/site/footer/footerData";
 import { comparisonPlatforms, comparisonSlugs } from "@/lib/catalog/comparisons";
 import { comparisonPath } from "@/lib/catalog/paths";
 import { blogHref, contactHref, helpHref, ordersHref, supportEmailHref } from "@/lib/catalog/links";
@@ -44,6 +44,7 @@ export function CatalogFooter({ slug, localized = catalogHomeSections.footer, lo
     { name: "Mundpay LLC", flag: "us", info: "EIN 36-5099929 · 169 Madison Avenue, New York, NY 10016", zone: "America/New_York", city: localized.newYork },
     { name: "Mund USA LLC", flag: "us", info: "EIN 32-0819366 · 1160 Heron Sound Dr Ste 50, Apopka, FL 32703", zone: "America/New_York", city: localized.florida },
     { name: "MundP Tech OÜ", flag: "ee", info: "17270502 · Harju maakond, Tallinn, Lasnamäe linnaosa, Ruunaoja tn 3, 11415", zone: "Europe/Tallinn", city: "Tallinn" },
+    { name: "Mund USA LLC", flag: "us", info: `EIN 32-0819366 · ${mundUsaOfficeAddress}`, zone: "America/New_York", city: "Orlando" },
   ];
   return (
     <footer className="foot" id="rodape">
@@ -70,7 +71,7 @@ export function CatalogFooter({ slug, localized = catalogHomeSections.footer, lo
           <p className="fe__h">{localized.operationalFootprint}</p>
           <div className="fe__row">
             {entities.map(({ name, flag, info, zone, city }) => (
-              <span className="fe" key={name}>
+              <span className="fe" key={info}>
                 <Image src={"/assets/catalog/flags/" + flag + ".svg"} alt="" width={20} height={14} />
                 <span><b>{name}</b> · {info}</span>
                 <CatalogClocks zone={zone} city={city} />

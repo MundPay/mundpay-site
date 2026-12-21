@@ -485,7 +485,7 @@
 @keyframes pnHero{from{opacity:0;transform:translateY(-24px) scale(.92)}}
 :where(.catalog-page) .foot__legal .fe__h{font-size:11.5px;color:var(--t3);margin-bottom:6px}
 :where(.catalog-page) .fe__row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 28px}
-:where(.catalog-page) .fe{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;font-size:11px;color:var(--t4);line-height:1.6}
+:where(.catalog-page) .fe{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;font-size:11px;color:var(--t2);line-height:1.6}
 :where(.catalog-page) .fe > img{width:14px;height:10px;border-radius:2px;object-fit:cover;opacity:.75}
 :where(.catalog-page) .fe > b{color:var(--t3);font-weight:600}
 :where(.catalog-page) .fe .ent__clock{color:var(--t4)}
