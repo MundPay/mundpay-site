@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 
 import { LegalDocument } from "../LegalDocument";
 import { LegalLayout } from "../LegalLayout";
+import { TermsFeesList } from "../TermsFeesList";
 
 function EnglishLegalContent() {
   const { t } = useTranslation();
@@ -303,6 +304,7 @@ function EnglishLegalContent() {
       <p>{t("legal.pages.termsOfUse.blocks.theUserAcknowledgesAndAgreesThatAnyFees")}</p>
       <p>{t("legal.pages.termsOfUse.blocks.theUserFurtherAcknowledgesThatTheFeesApplicable")}</p>
       <p>{t("legal.pages.termsOfUse.blocks.continuedUseOfThePlatformFollowingTheImplementation")}</p>
+      <TermsFeesList />
       <h3>{t("legal.pages.termsOfUse.blocks.minimumWithdrawalThreshold")}</h3>
       <p>{t("legal.pages.termsOfUse.blocks.withdrawalsOnThePlatformAreSubjectToMinimum")}</p>
       <p>{t("legal.pages.termsOfUse.blocks.forAccountsOperatingExclusivelyWithinBrazilianTerritoryThe")}</p>
@@ -680,6 +682,7 @@ function PortugueseLegalContent() {
       <p>{t("legal.pages.termsOfUse.blocks.oUsuarioReconheceEConcordaQueAsTaxas")}</p>
       <p>{t("legal.pages.termsOfUse.blocks.oUsuarioDeclaraAindaEstarCienteDeQue")}</p>
       <p>{t("legal.pages.termsOfUse.blocks.aPermanenciaEAContinuidadeDoUsoDa")}</p>
+      <TermsFeesList />
       <h3>{t("legal.pages.termsOfUse.blocks.limiteMinimoParaSolicitacaoDeSaques")}</h3>
       <p>{t("legal.pages.termsOfUse.blocks.aRealizacaoDeSaquesNaPlataformaEstaCondicionada")}</p>
       <p>{t("legal.pages.termsOfUse.blocks.paraContasOperandoExclusivamenteNoTerritorioBrasileiroO")}</p>

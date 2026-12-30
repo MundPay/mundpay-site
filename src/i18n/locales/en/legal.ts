@@ -850,6 +850,14 @@ export const legal = {
       },
     },
     termsOfUse: {
+      fees: {
+        title: 'Our fees:',
+        globalSale: 'Global sales: {{amount}}',
+        brazilCard: 'Card payments in Brazil: {{amount}}',
+        pix: 'Pix: {{amount}}',
+        domesticWithdrawal: 'Domestic withdrawal: {{amount}} per withdrawal',
+        internationalWithdrawal: 'International withdrawal: {{amount}} per withdrawal',
+      },
       blocks: {
         generalTermsOfUse: 'GENERAL TERMS OF USE',
         generalAspects: 'GENERAL ASPECTS',

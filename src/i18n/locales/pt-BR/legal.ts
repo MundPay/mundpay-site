@@ -840,6 +840,14 @@ export const legal = {
       },
     },
     termsOfUse: {
+      fees: {
+        title: 'Nossas taxas:',
+        globalSale: 'Venda global: {{amount}}',
+        brazilCard: 'Cartão no Brasil: {{amount}}',
+        pix: 'Pix: {{amount}}',
+        domesticWithdrawal: 'Saque nacional: {{amount}} por saque',
+        internationalWithdrawal: 'Saque internacional: {{amount}} por saque',
+      },
       blocks: {
         termosGeraisDeUso: 'TERMOS GERAIS DE USO',
         aspectosGerais: 'ASPECTOS GERAIS',
