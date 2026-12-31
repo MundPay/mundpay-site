@@ -188,14 +188,6 @@ export function SellerAgreementPage() {
           policy and any Regional Annexes shall prevail, without removing the
           PEP ineligibility established here.
         </p>
-        <p>
-          <em>
-            (Due to the extreme length of the document, I can continue
-            translating the remaining sections 5–24 and Annex I in the same
-            format if you want. I stopped here to avoid sending an excessively
-            long message.)
-          </em>
-        </p>
       </LegalDocument>
     </LegalLayout>
   );
